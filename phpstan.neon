@@ -4,8 +4,4 @@ parameters:
     paths:
         - stick/System
         - tests
-    excludePaths:
-        - stick/System/php-mac
-        - stick/System/php-windows
-        - stick/System/lizenzen
     tmpDir: .phpstan-cache

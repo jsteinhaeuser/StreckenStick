@@ -31,12 +31,13 @@ function daten_ordner(): string
 /**
  * Adresse der Datenbank fuer PDO.
  * macOS: Der exFAT-Treiber (FSKit) unterstuetzt die ueblichen POSIX-Dateisperren von SQLite nicht richtig,
- * jeder zweite Schreibvorgang scheitert mit "attempt to write a readonly database". Deshalb ausserhalb von
- * Windows die Sperr-Variante "unix-flock"; flock-Sperren gibt das System auch nach einem Absturz frei.
+ * jeder zweite Schreibvorgang scheitert mit "attempt to write a readonly database". Deshalb auf macOS
+ * die Sperr-Variante "unix-flock"; flock-Sperren gibt das System auch nach einem Absturz frei.
+ * "unix-flock" gibt es in SQLite nur auf Apple-Systemen, Windows und Linux nutzen die Standard-Sperre.
  */
 function db_adresse(string $pfad): string
 {
-    if (PHP_OS_FAMILY === 'Windows') {
+    if (PHP_OS_FAMILY !== 'Darwin') {
         return $pfad;
     }
     return 'file:' . implode('/', array_map('rawurlencode', explode('/', $pfad))) . '?vfs=unix-flock';
