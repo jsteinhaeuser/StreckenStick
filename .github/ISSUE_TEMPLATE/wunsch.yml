@@ -1,6 +1,6 @@
 name: Idee oder Wunsch
 description: Vorschlag für eine neue Funktion oder Verbesserung
-labels: [Wunsch]
+labels: [enhancement]
 body:
   - type: textarea
     id: wunsch

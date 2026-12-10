@@ -1,6 +1,6 @@
 name: Fehler melden
 description: Etwas funktioniert nicht wie erwartet
-labels: [Fehler]
+labels: [bug]
 body:
   - type: markdown
     attributes:
