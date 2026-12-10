@@ -1,0 +1,45 @@
+name: Prüfung
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Syntax und PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, mbstring, zip, openssl
+          tools: phpstan
+          coverage: none
+      - name: PHP-Syntax
+        run: find stick tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: JavaScript-Syntax
+        run: node --check stick/System/app/public/app.js
+      - name: PHPStan
+        run: phpstan analyse --no-progress --error-format=github
+
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, mbstring, zip, openssl
+          coverage: none
+      - name: Gesamttest
+        run: php tests/test.php

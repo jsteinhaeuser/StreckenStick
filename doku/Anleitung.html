@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>StreckenStick – Anleitung</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0f172a; }
+  h1 { color: #1e40af; font-size: 22pt; margin: 0 0 2mm; }
+  .unter { color: #64748b; margin: 0 0 8mm; }
+  h2 { color: #1e40af; font-size: 13.5pt; margin: 8mm 0 2mm; border-bottom: 1.5px solid #dbe4fb; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+  p, li { margin: 1mm 0; }
+  ol, ul { padding-left: 6mm; margin: 1mm 0; }
+  .kasten { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 2.5mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { border-left-color: #b45309; background: #fef3c7; }
+  code, .datei { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 1mm; border-radius: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0; break-inside: avoid; }
+  td, th { border-bottom: 1px solid #e2e8f0; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { color: #64748b; font-size: 9pt; }
+  .klein { font-size: 9pt; color: #64748b; }
+  .seite { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>🚗 StreckenStick</h1>
+<p class="unter">Das Fahrtenbuch zum Mitnehmen · Anleitung · Version 1.0 · für Mac und Windows</p>
+
+<p>Mit dem StreckenStick hältst du deine Fahrten mit dem eigenen Auto fest, zum Beispiel für ein Ehrenamt,
+die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft direkt vom USB-Stick. Du musst nichts
+installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben auf dem Stick.</b></p>
+
+<h2>Was ist auf dem Stick?</h2>
+<table>
+  <tr><td class="datei">StreckenStick starten (Mac).command</td><td>Doppelklick startet den StreckenStick auf dem Mac</td></tr>
+  <tr><td class="datei">StreckenStick starten (Windows).bat</td><td>Doppelklick startet den StreckenStick unter Windows</td></tr>
+  <tr><td class="datei">Anleitung.pdf</td><td>diese Anleitung</td></tr>
+  <tr><td class="datei">LIZENZ.txt</td><td>Lizenz (MIT, freie Software)</td></tr>
+  <tr><td class="datei">Daten</td><td>deine Fahrten und die Sicherungen (entsteht beim ersten Start)</td></tr>
+  <tr><td class="datei">System</td><td>das Programm selbst – bitte nichts darin ändern</td></tr>
+</table>
+
+<h2>Starten auf dem Mac</h2>
+<ol>
+  <li>Stick einstecken und im Finder öffnen.</li>
+  <li>Doppelklick auf <b>StreckenStick starten (Mac)</b>.</li>
+  <li>Es öffnet sich ein Terminal-Fenster mit Text und kurz danach der Browser mit dem StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  <b>Beim allerersten Start</b> meldet macOS, dass die Datei „nicht geöffnet werden kann“, weil sie von einem
+  unbekannten Entwickler stammt. Das ist bei kostenloser Software ohne Apple-Bezahlkonto normal. So geht es weiter:
+  <ol>
+    <li>Die Meldung mit <b>Fertig</b> bzw. <b>OK</b> schließen.</li>
+    <li><b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b> öffnen und nach unten scrollen.</li>
+    <li>Bei „StreckenStick starten (Mac).command wurde blockiert“ auf <b>Trotzdem öffnen</b> klicken und bestätigen.</li>
+  </ol>
+  Bei älteren macOS-Versionen reicht stattdessen: Rechtsklick auf die Datei → <b>Öffnen</b> → <b>Öffnen</b>.
+  Das ist nur einmal pro Mac nötig.
+</div>
+
+<h2>Starten unter Windows</h2>
+<ol>
+  <li>Stick einstecken und im Explorer öffnen.</li>
+  <li>Doppelklick auf <b>StreckenStick starten (Windows)</b>.</li>
+  <li>Es öffnet sich ein schwarzes Fenster und kurz danach der Browser mit dem StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  Erscheint <b>„Der Computer wurde durch Windows geschützt“</b>, auf <b>Weitere Informationen</b> und dann auf
+  <b>Trotzdem ausführen</b> klicken. Fragt die Windows-Firewall nach dem Zugriff für „PHP“, kannst du <b>Abbrechen</b>
+  wählen: Der StreckenStick braucht nur den eigenen Rechner.
+</div>
+
+<div class="kasten">
+  <b>Wichtig:</b> Das Fenster mit dem Text (Terminal bzw. schwarzes Fenster) bitte offen lassen, solange du den
+  StreckenStick benutzt. Es ist der kleine Motor im Hintergrund.
+</div>
+
+<h2>Beenden und Stick abziehen</h2>
+<ol>
+  <li>Im StreckenStick oben rechts auf <b>⏻ Beenden</b> klicken.</li>
+  <li>Im Textfenster erscheint „StreckenStick beendet“. Das Browserfenster und das Textfenster schließen.</li>
+  <li>Den Stick <b>auswerfen</b> (Mac: Auswerfen-Symbol im Finder; Windows: „Hardware sicher entfernen“) und abziehen.</li>
+</ol>
+<p class="klein">Vergessen? Ist 20 Minuten lang kein StreckenStick-Fenster im Browser geöffnet, beendet es sich von selbst.</p>
+
+<h2 class="seite">Beim ersten Start: Einrichtung</h2>
+<ol>
+  <li><b>Deine Angaben:</b> Name, Anschrift, Telefon und E-Mail. Sie stehen oben auf jedem Export.</li>
+  <li><b>Dein Fahrzeug:</b> Bezeichnung (z. B. „VW Golf“), Kennzeichen und der heutige Tachostand.</li>
+  <li><b>Passwort:</b> mindestens 6 Zeichen. Damit öffnest du künftig den StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  Danach zeigt der StreckenStick einen <b>Wiederherstellungs-Code</b> (z. B. <code>AB3D-7KMN-Q2RT</code>).
+  Bitte <b>ausdrucken oder aufschreiben</b> und nicht beim Stick aufbewahren. Mit dem Code legst du ein neues
+  Passwort fest, falls du es vergessen hast.
+</div>
+
+<h2>Eine Fahrt erfassen</h2>
+<ol>
+  <li><b>Datum, Fahrzeug, Kategorie</b> wählen (z. B. Ehrenamt, Dienstlich, Privat).</li>
+  <li><b>Start und Ziel</b> eintragen. Bereits benutzte Orte werden vorgeschlagen.</li>
+  <li><b>Kilometer</b>: entweder die gefahrenen km oder Tachostand am Start und am Ende. Der Start-Tachostand wird
+      aus der letzten Fahrt vorgeschlagen.</li>
+  <li><b>Zweck</b> (z. B. „Vorstandssitzung“) und auf Wunsch eine <b>Notiz</b>.</li>
+  <li><b>Fahrt speichern</b>.</li>
+</ol>
+<h3>Hilfen</h3>
+<ul>
+  <li><b>🔍 Adresssuche:</b> Straße, Hausnummer und Ort eintippen, dann auf 🔍 klicken und die Adresse wählen.
+      Danach darfst du den Text umbenennen, z. B. in „Zuhause“. Sind Start und Ziel so gewählt, schlägt der StreckenStick
+      die Kilometer laut Karte vor (Internet nötig).</li>
+  <li><b>🗺 Route in Google Maps</b> zeigt die Strecke im Browser.</li>
+  <li><b>Rückfahrt</b> bei einer gespeicherten Fahrt füllt das Formular mit vertauschtem Start und Ziel.</li>
+  <li><b>★ Favoriten</b> für Strecken, die du oft fährst: einmal mit „Als Favorit merken“ anlegen, später oben antippen.</li>
+  <li><b>Lückenprüfung:</b> Passt der Tachostand nicht zur vorigen Fahrt, fragt der StreckenStick nach. Du kannst trotzdem speichern.</li>
+</ul>
+
+<h2>Übersicht und Export</h2>
+<p>Unter <b>Übersicht &amp; Export</b> wählst du Zeitraum, Fahrzeug und Kategorie. Du siehst die Summen je Monat und
+je Kategorie und alle Fahrten. Fahrten lassen sich dort auch ändern oder löschen.</p>
+<table>
+  <tr><th>Knopf</th><th>Ergebnis</th></tr>
+  <tr><td><b>PDF</b></td><td>zum Ausdrucken und Abgeben, mit deinen Angaben, Übersicht und Unterschriftszeile</td></tr>
+  <tr><td><b>Excel (XLSX)</b></td><td>Tabelle für Microsoft Excel oder Numbers</td></tr>
+  <tr><td><b>LibreOffice (ODS)</b></td><td>Tabelle für LibreOffice oder OpenOffice</td></tr>
+  <tr><td><b>CSV</b></td><td>einfache Textdatei, z. B. für andere Programme</td></tr>
+  <tr><td><b>✉ Per E-Mail senden</b></td><td>verschickt die Auswahl als Anhang (siehe „E-Mail-Versand“)</td></tr>
+</table>
+<p>Die Dateien landen im Download-Ordner deines Browsers.</p>
+
+<h2 class="seite">Einstellungen</h2>
+<ul>
+  <li><b>Persönliche Daten</b> ändern.</li>
+  <li><b>Fahrzeuge:</b> weitere anlegen, bearbeiten oder als „nicht mehr in Gebrauch“ markieren.</li>
+  <li><b>Kategorien</b> anlegen, umbenennen oder löschen (nur wenn keine Fahrt sie nutzt).</li>
+  <li><b>Kilometerpauschale:</b> zeigt in Übersicht und Export den Erstattungsbetrag, z. B. 0,30 € pro km.</li>
+  <li><b>Passwort ändern</b> und einen neuen Wiederherstellungs-Code erzeugen.</li>
+  <li><b>Fahrten importieren</b> aus einer CSV-Datei, z. B. aus dem CSV-Export eines anderen Fahrtenbuchs.</li>
+</ul>
+
+<h2>E-Mail-Versand (freiwillig)</h2>
+<p>Der StreckenStick kann Exporte direkt per E-Mail schicken und dir bei vergessenem Passwort einen Code senden.
+Dazu verschickt es über dein eigenes E-Mail-Postfach:</p>
+<ol>
+  <li>Unter <b>Einstellungen → E-Mail-Versand</b> deinen Anbieter wählen (GMX, WEB.DE, T-Online, Gmail …).</li>
+  <li>Benutzername (meist deine E-Mail-Adresse) und Passwort eintragen. Gmail, iCloud und manche andere verlangen ein
+      eigenes <b>App-Passwort</b>, das du in den Sicherheitseinstellungen deines Postfachs erzeugst.
+      Bei GMX und WEB.DE muss in den Postfach-Einstellungen „POP3/IMAP/SMTP“ erlaubt sein.</li>
+  <li><b>Speichern</b> und mit <b>Test-Mail an mich</b> prüfen.</li>
+</ol>
+<p>Ohne eingerichteten Versand speichert „Per E-Mail senden“ die Datei und öffnet dein Mail-Programm. Den Anhang fügst
+du dann selbst hinzu.</p>
+<div class="kasten warn">Das Mail-Passwort wird auf dem Stick gespeichert. Bevor du den Stick weitergibst, den Zugang mit
+<b>Zugang entfernen</b> löschen.</div>
+
+<h2>Passwort vergessen</h2>
+<p>In der Anmeldung auf <b>Passwort vergessen?</b> klicken. Dann entweder den <b>Wiederherstellungs-Code</b> eingeben
+oder, wenn der E-Mail-Versand eingerichtet ist, einen <b>Code per E-Mail</b> anfordern (gilt 15 Minuten). Danach ein
+neues Passwort festlegen. Du bekommst dabei einen neuen Wiederherstellungs-Code, der alte gilt nicht mehr.</p>
+
+<h2 class="seite">Datensicherung</h2>
+<ul>
+  <li>Bei jedem Start legt der StreckenStick automatisch eine Sicherung im Ordner <span class="datei">Daten/Sicherungen</span> an.
+      Die letzten 10 bleiben erhalten. Mit <b>Jetzt sichern</b> geht es auch zwischendurch.</li>
+  <li>Ein USB-Stick kann verloren gehen oder kaputtgehen. Kopiere deshalb ab und zu den ganzen Ordner
+      <span class="datei">Daten</span> auf deinen Computer, zum Beispiel nach jedem Export.</li>
+  <li><b>Zurückholen:</b> StreckenStick beenden, die Datei <span class="datei">Daten/fahrtenbuch.sqlite</span> umbenennen
+      und die gewünschte Sicherung aus <span class="datei">Daten/Sicherungen</span> als <span class="datei">fahrtenbuch.sqlite</span>
+      in den Ordner <span class="datei">Daten</span> kopieren.</li>
+</ul>
+
+<h2>Den Stick weitergeben</h2>
+<p>Der StreckenStick ist freie Software. Du darfst es kostenlos an andere weitergeben.</p>
+<ul>
+  <li><b>Leerer Stick für jemand anderen:</b> alles außer dem Ordner <span class="datei">Daten</span> auf einen neuen
+      Stick kopieren. Beim ersten Start beginnt die Einrichtung von vorn.</li>
+  <li><b>Neuer Stick für dich selbst:</b> den ganzen Inhalt einschließlich <span class="datei">Daten</span> kopieren.</li>
+  <li>Damit Mac und Windows den Stick lesen und beschreiben können, sollte er als <b>exFAT</b> formatiert sein
+      (bei neuen Sticks meist schon so).</li>
+</ul>
+
+<h2>Datenschutz</h2>
+<p>Deine Fahrten und persönlichen Daten bleiben auf dem Stick. Der StreckenStick hat kein Konto im Internet und schickt keine
+Daten an den Autor. Ins Internet geht es nur, wenn du es auslöst:</p>
+<ul>
+  <li>bei der <b>Adresssuche</b> (Suchtext an Nominatim/OpenStreetMap) und beim <b>km-Vorschlag</b> (Koordinaten an OSRM),</li>
+  <li>bei <b>Route in Google Maps</b> (Start und Ziel an Google),</li>
+  <li>beim <b>E-Mail-Versand</b> über dein eigenes Postfach.</li>
+</ul>
+<p>Die Daten auf dem Stick sind nicht verschlüsselt. Das Passwort schützt vor neugierigen Blicken, nicht aber vor jemandem,
+der den Stick mitnimmt und die Datenbank-Datei mit anderen Programmen öffnet.</p>
+
+<h2>Wenn etwas nicht klappt</h2>
+<table>
+  <tr><th>Problem</th><th>Lösung</th></tr>
+  <tr><td>Der Browser öffnet sich nicht</td><td>Die Adresse aus dem Textfenster (z. B. <code>http://127.0.0.1:52665/</code>) im Browser eingeben.</td></tr>
+  <tr><td>„Der StreckenStick läuft nicht mehr“</td><td>Das Textfenster wurde geschlossen oder der StreckenStick hat sich nach 20 Minuten beendet. Einfach neu starten.</td></tr>
+  <tr><td>„Auf den Stick kann nicht geschrieben werden“</td><td>Stick schreibgeschützt (Schiebeschalter?) oder voll.</td></tr>
+  <tr><td>Adresssuche oder km-Vorschlag geht nicht</td><td>Keine Internetverbindung. Kilometer einfach selbst eintragen.</td></tr>
+  <tr><td>Test-Mail schlägt fehl</td><td>Benutzername und (App-)Passwort prüfen; beim Anbieter SMTP-Versand erlauben.</td></tr>
+  <tr><td>Mac: Datei „beschädigt“ oder „kann nicht geöffnet werden“</td><td>Siehe Kasten „Beim allerersten Start“ auf Seite 1.</td></tr>
+</table>
+
+<h2>Über den StreckenStick</h2>
+<p>Autor: Jörg Steinhäuser · Freie Software unter der MIT-Lizenz, siehe <span class="datei">LIZENZ.txt</span>.<br>
+Vom selben Autor: <b>ValuSafe</b>, die Inventar-Verwaltung für Haushalt und Versicherung – https://valusafe.palindrom.de</p>
+<p class="klein">Enthält PHP (PHP License) und weitere freie Bestandteile, siehe <span class="datei">System/DRITTANBIETER.txt</span>.
+Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Diese Software wird ohne jede Gewährleistung bereitgestellt.</p>
+
+</body>
+</html>

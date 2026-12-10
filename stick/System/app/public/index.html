@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreckenStick</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>🚗 StreckenStick</h1>
+  <nav id="navigation" class="versteckt">
+    <button type="button" data-tab="fahrt" class="aktiv">Fahrt erfassen</button>
+    <button type="button" data-tab="uebersicht">Übersicht &amp; Export</button>
+    <button type="button" data-tab="einstellungen">⚙ Einstellungen</button>
+  </nav>
+  <span style="flex:1" id="abstand"></span>
+  <button type="button" class="kopfknopf" id="beenden" title="StreckenStick beenden, danach kann der Stick abgezogen werden">⏻ Beenden</button>
+</header>
+
+<main>
+
+<!-- ======================================================= Ersteinrichtung -->
+<section id="v-einrichtung" class="versteckt">
+  <div class="karte schmal">
+    <div class="schritte"><span data-s="1"></span><span data-s="2"></span><span data-s="3"></span></div>
+    <form id="einrichtungForm" autocomplete="off">
+      <div data-schritt="1">
+        <h2>Willkommen! Wer führt das Fahrtenbuch?</h2>
+        <p class="hinweis">Diese Angaben erscheinen oben in jedem Export. Du kannst sie später in den Einstellungen ändern.</p>
+        <div class="feld"><label for="e-name">Name *</label><input id="e-name" maxlength="100" required></div>
+        <div class="feld"><label for="e-strasse">Straße und Hausnummer</label><input id="e-strasse" maxlength="120"></div>
+        <div class="zwei">
+          <div class="feld"><label for="e-plz">PLZ</label><input id="e-plz" maxlength="10" inputmode="numeric"></div>
+          <div class="feld"><label for="e-ort">Ort</label><input id="e-ort" maxlength="80"></div>
+        </div>
+        <div class="zwei">
+          <div class="feld"><label for="e-telefon">Telefon</label><input id="e-telefon" maxlength="40" type="tel"></div>
+          <div class="feld"><label for="e-email">E-Mail</label><input id="e-email" maxlength="150" type="email"></div>
+        </div>
+      </div>
+      <div data-schritt="2" class="versteckt">
+        <h2>Mit welchem Fahrzeug fährst du?</h2>
+        <p class="hinweis">Weitere Fahrzeuge kannst du später in den Einstellungen anlegen.</p>
+        <div class="feld"><label for="e-fz">Bezeichnung *</label><input id="e-fz" maxlength="80" placeholder="z. B. VW Golf"></div>
+        <div class="zwei">
+          <div class="feld"><label for="e-kz">Kennzeichen</label><input id="e-kz" maxlength="20" placeholder="z. B. H-AB 123"></div>
+          <div class="feld"><label for="e-tacho">Tachostand heute (km)</label><input id="e-tacho" inputmode="decimal" placeholder="z. B. 45120"></div>
+        </div>
+      </div>
+      <div data-schritt="3" class="versteckt">
+        <h2>Passwort festlegen</h2>
+        <p class="hinweis">Mit dem Passwort öffnest du den StreckenStick. Mindestens 6 Zeichen.</p>
+        <div class="feld"><label for="e-pw">Passwort *</label><input id="e-pw" type="password" autocomplete="new-password"></div>
+        <div class="feld"><label for="e-pw2">Passwort wiederholen *</label><input id="e-pw2" type="password" autocomplete="new-password"></div>
+      </div>
+      <p class="fehler" id="e-fehler"></p>
+      <div class="knopfreihe">
+        <button type="button" id="e-zurueck" class="versteckt">Zurück</button>
+        <span style="flex:1"></span>
+        <button type="submit" class="primaer" id="e-weiter">Weiter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================== Wiederherstellungs-Code zeigen -->
+<section id="v-code" class="versteckt">
+  <div class="karte schmal" id="druckbereich">
+    <h2>Dein Wiederherstellungs-Code</h2>
+    <p>Falls du dein Passwort vergisst, kannst du mit diesem Code ein neues festlegen.
+       <b>Bitte aufschreiben oder ausdrucken</b> und getrennt vom Stick aufbewahren.</p>
+    <div class="code" id="code-anzeige"></div>
+    <p class="hinweis">Fahrtenbuch von <span id="code-name"></span>, erstellt am <span id="code-datum"></span>.
+       Der Code wird nur jetzt angezeigt.</p>
+    <div class="nicht-drucken">
+      <p><label style="color:var(--text);font-weight:400"><input type="checkbox" id="code-ok"> Ich habe den Code notiert oder ausgedruckt.</label></p>
+      <div class="knopfreihe">
+        <button type="button" id="code-drucken">🖨 Drucken</button>
+        <span style="flex:1"></span>
+        <button type="button" class="primaer" id="code-weiter" disabled>Los geht’s</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= Anmeldung -->
+<section id="v-anmeldung" class="versteckt">
+  <div class="karte schmal">
+    <h2>Anmeldung</h2>
+    <form id="anmeldeForm">
+      <label for="a-pw">Passwort</label>
+      <input type="password" id="a-pw" autocomplete="current-password" required>
+      <button type="submit" class="primaer voll">Anmelden</button>
+      <p class="fehler" id="a-fehler"></p>
+    </form>
+    <p><a href="#" id="a-vergessen">Passwort vergessen?</a></p>
+  </div>
+  <div class="karte schmal versteckt" id="vergessen">
+    <h2>Neues Passwort festlegen</h2>
+    <div class="umschalter" id="v-art">
+      <button type="button" data-art="code" class="aktiv">Mit Wiederherstellungs-Code</button>
+      <button type="button" data-art="mail" id="v-art-mail">Code per E-Mail</button>
+    </div>
+    <div id="v-mailbox" class="versteckt">
+      <p class="hinweis">Ein 6-stelliger Code wird an deine hinterlegte E-Mail-Adresse geschickt. Er gilt 15 Minuten.</p>
+      <button type="button" id="v-senden">Code senden</button>
+      <p class="hinweis ok" id="v-gesendet"></p>
+    </div>
+    <form id="vergessenForm">
+      <div class="feld"><label for="v-code" id="v-code-label">Wiederherstellungs-Code</label><input id="v-code" autocomplete="off" placeholder="XXXX-XXXX-XXXX"></div>
+      <div class="zwei">
+        <div class="feld"><label for="v-pw">Neues Passwort</label><input id="v-pw" type="password" autocomplete="new-password"></div>
+        <div class="feld"><label for="v-pw2">Wiederholen</label><input id="v-pw2" type="password" autocomplete="new-password"></div>
+      </div>
+      <button type="submit" class="primaer voll">Passwort ändern</button>
+      <p class="fehler" id="v-fehler"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================================================================ Beendet -->
+<section id="v-beendet" class="versteckt">
+  <div class="karte schmal">
+    <h2>StreckenStick beendet</h2>
+    <p>Alle Daten sind gespeichert. Du kannst dieses Browserfenster jetzt schließen.</p>
+    <p>Den Stick bitte erst abziehen, wenn das Startfenster „StreckenStick beendet“ anzeigt
+       (oder sich geschlossen hat), und ihn vorher <b>auswerfen</b>.</p>
+  </div>
+</section>
+
+<!-- =========================================================== Fahrt (Tab) -->
+<section id="t-fahrt" class="versteckt">
+  <div class="raster">
+    <div class="karte">
+      <h2><span id="formTitel">Neue Fahrt</span><button type="button" class="klein versteckt" id="abbrechen">Abbrechen</button></h2>
+      <div class="chips" id="favoritenChips"></div>
+      <form id="fahrtForm" autocomplete="off">
+        <div class="drei">
+          <div class="feld"><label for="f-datum">Datum</label><input type="date" id="f-datum" required></div>
+          <div class="feld"><label for="f-fahrzeug">Fahrzeug</label><select id="f-fahrzeug"></select></div>
+          <div class="feld"><label for="f-kategorie">Kategorie</label><select id="f-kategorie"></select></div>
+        </div>
+        <div class="feld">
+          <label for="start">Start</label>
+          <div class="ort-zeile">
+            <div class="ort-feld"><input id="start" required maxlength="200" placeholder="Ort oder Adresse – 🔍 sucht die Adresse">
+              <div class="vorschlaege versteckt" id="vorschlaege-start"></div></div>
+            <button type="button" class="suchen" data-feld="start" title="Adresse suchen">🔍</button>
+          </div>
+          <p class="hinweis" id="info-start"></p>
+        </div>
+        <div class="feld">
+          <label for="ziel">Ziel</label>
+          <div class="ort-zeile">
+            <div class="ort-feld"><input id="ziel" required maxlength="200" placeholder="Ort oder Adresse – 🔍 sucht die Adresse">
+              <div class="vorschlaege versteckt" id="vorschlaege-ziel"></div></div>
+            <button type="button" class="suchen" data-feld="ziel" title="Adresse suchen">🔍</button>
+          </div>
+          <p class="hinweis" id="info-ziel"></p>
+        </div>
+        <div class="knopfreihe" style="margin-top:8px">
+          <button type="button" class="klein" id="tauschen">⇅ Tauschen</button>
+          <button type="button" class="klein" id="karteOeffnen" disabled>🗺 Route in Google Maps</button>
+        </div>
+        <div class="feld">
+          <label>Kilometer</label>
+          <div class="umschalter">
+            <button type="button" id="modusDirekt" class="aktiv">Gefahrene km</button>
+            <button type="button" id="modusTacho">Tachostand</button>
+          </div>
+        </div>
+        <div id="boxDirekt" class="feld"><input id="f-km" inputmode="decimal" placeholder="z. B. 24,5" aria-label="Gefahrene Kilometer"></div>
+        <div id="boxTacho" class="zwei versteckt">
+          <div class="feld"><label for="f-kmstart">Tacho Start</label><input id="f-kmstart" inputmode="decimal"></div>
+          <div class="feld"><label for="f-kmende">Tacho Ende</label><input id="f-kmende" inputmode="decimal"></div>
+        </div>
+        <p class="hinweis" id="kmHinweis"></p>
+        <p class="hinweis ok versteckt" id="routeHinweis"></p>
+        <div class="feld"><label for="f-zweck">Zweck / Anlass</label>
+          <input id="f-zweck" list="zwecke" required maxlength="300" placeholder="z. B. Vorstandssitzung"><datalist id="zwecke"></datalist></div>
+        <div class="feld"><label for="f-notiz">Notiz (optional)</label><textarea id="f-notiz" maxlength="2000" rows="2"></textarea></div>
+        <button type="submit" class="primaer voll" id="speichern">Fahrt speichern</button>
+        <div class="knopfreihe"><button type="button" class="klein" id="alsFavorit">★ Als Favorit merken</button></div>
+      </form>
+    </div>
+    <div class="karte">
+      <h2>Letzte Fahrten</h2>
+      <div id="letzteFahrten"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== Übersicht (Tab) -->
+<section id="t-uebersicht" class="versteckt">
+  <div class="karte">
+    <h2>Auswahl</h2>
+    <div class="drei">
+      <div class="feld"><label for="u-schnell">Zeitraum</label>
+        <select id="u-schnell">
+          <option value="monat">Dieser Monat</option><option value="vormonat">Letzter Monat</option>
+          <option value="quartal">Dieses Quartal</option><option value="vorquartal">Letztes Quartal</option>
+          <option value="jahr">Dieses Jahr</option><option value="vorjahr">Letztes Jahr</option>
+          <option value="alles">Alle Fahrten</option><option value="frei">Frei wählen …</option>
+        </select></div>
+      <div class="feld"><label for="u-von">Von</label><input type="date" id="u-von"></div>
+      <div class="feld"><label for="u-bis">Bis</label><input type="date" id="u-bis"></div>
+    </div>
+    <div class="zwei">
+      <div class="feld"><label for="u-fahrzeug">Fahrzeug</label><select id="u-fahrzeug"></select></div>
+      <div class="feld"><label for="u-kategorie">Kategorie</label><select id="u-kategorie"></select></div>
+    </div>
+    <div class="werte" id="u-werte"></div>
+    <div class="knopfreihe">
+      <button type="button" class="primaer" data-export="pdf">PDF</button>
+      <button type="button" data-export="xlsx">Excel (XLSX)</button>
+      <button type="button" data-export="ods">LibreOffice (ODS)</button>
+      <button type="button" data-export="csv">CSV</button>
+      <span style="flex:1"></span>
+      <button type="button" id="u-mail">✉ Per E-Mail senden</button>
+    </div>
+  </div>
+  <div class="raster">
+    <div class="karte"><h2>Je Monat</h2><table id="u-monate"></table></div>
+    <div class="karte"><h2>Je Kategorie</h2><table id="u-kategorien"></table></div>
+  </div>
+  <div class="karte"><h2><span>Fahrten</span><span class="meta" id="u-anzahl"></span></h2><div id="u-liste"></div></div>
+</section>
+
+<!-- ================================================== Einstellungen (Tab) -->
+<section id="t-einstellungen" class="versteckt">
+  <div class="raster">
+    <div>
+      <div class="karte">
+        <h2>Persönliche Daten</h2>
+        <form id="s-person">
+          <div class="feld"><label for="s-name">Name</label><input id="s-name" name="name" maxlength="100"></div>
+          <div class="feld"><label for="s-strasse">Straße und Hausnummer</label><input id="s-strasse" name="strasse" maxlength="120"></div>
+          <div class="zwei">
+            <div class="feld"><label for="s-plz">PLZ</label><input id="s-plz" name="plz" maxlength="10"></div>
+            <div class="feld"><label for="s-ort">Ort</label><input id="s-ort" name="ort" maxlength="80"></div>
+          </div>
+          <div class="zwei">
+            <div class="feld"><label for="s-telefon">Telefon</label><input id="s-telefon" name="telefon" maxlength="40"></div>
+            <div class="feld"><label for="s-email">E-Mail</label><input id="s-email" name="email" type="email" maxlength="150"></div>
+          </div>
+          <button type="submit" class="primaer voll">Speichern</button>
+        </form>
+      </div>
+
+      <div class="karte">
+        <h2>Fahrzeuge <button type="button" class="klein" id="fz-neu">+ Fahrzeug</button></h2>
+        <div id="fz-liste"></div>
+      </div>
+
+      <div class="karte">
+        <h2>Kategorien <button type="button" class="klein" id="kat-neu">+ Kategorie</button></h2>
+        <div id="kat-liste"></div>
+      </div>
+
+      <div class="karte">
+        <h2>Favoriten</h2>
+        <p class="hinweis">Neue Favoriten legst du bei „Fahrt erfassen“ mit „★ Als Favorit merken“ an.</p>
+        <div id="fav-liste"></div>
+      </div>
+
+      <div class="karte">
+        <h2>Kilometerpauschale</h2>
+        <form id="s-pauschale">
+          <label style="color:var(--text);font-weight:400"><input type="checkbox" id="s-p-aktiv"> Erstattungsbetrag in Übersicht und Export ausweisen</label>
+          <div class="feld"><label for="s-p-satz">Satz in € pro km</label><input id="s-p-satz" inputmode="decimal" placeholder="0,30" style="max-width:140px"></div>
+          <button type="submit" class="primaer voll">Speichern</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="karte">
+        <h2>E-Mail-Versand</h2>
+        <p class="hinweis">Damit kann der StreckenStick PDFs verschicken und dir beim vergessenen Passwort einen Code senden.
+          Es verschickt über dein eigenes Postfach. Bei vielen Anbietern brauchst du dafür ein eigenes <b>App-Passwort</b>
+          (in den Sicherheitseinstellungen des Postfachs).</p>
+        <form id="s-mail" autocomplete="off">
+          <div class="feld"><label for="s-anbieter">Anbieter</label>
+            <select id="s-anbieter">
+              <option value="">– bitte wählen –</option>
+              <option value="mail.gmx.net|587|starttls">GMX</option>
+              <option value="smtp.web.de|587|starttls">WEB.DE</option>
+              <option value="securesmtp.t-online.de|465|ssl">T-Online</option>
+              <option value="smtp.gmail.com|587|starttls">Gmail (App-Passwort nötig)</option>
+              <option value="smtp.mail.me.com|587|starttls">iCloud (App-Passwort nötig)</option>
+              <option value="smtp.ionos.de|465|ssl">IONOS (1&amp;1)</option>
+              <option value="smtp.strato.de|465|ssl">STRATO</option>
+              <option value="posteo.de|587|starttls">Posteo</option>
+              <option value="smtp.mailbox.org|465|ssl">mailbox.org</option>
+              <option value="anderer">Anderer Anbieter …</option>
+            </select></div>
+          <div class="kasten-hinweis versteckt" id="s-anbieter-hinweis"></div>
+          <div class="drei">
+            <div class="feld"><label for="s-smtp-server">Server</label><input id="s-smtp-server" name="smtp_server"></div>
+            <div class="feld"><label for="s-smtp-port">Port</label><input id="s-smtp-port" name="smtp_port" inputmode="numeric"></div>
+            <div class="feld"><label for="s-smtp-sicherheit">Verschlüsselung</label>
+              <select id="s-smtp-sicherheit" name="smtp_sicherheit"><option value="starttls">STARTTLS</option><option value="ssl">SSL/TLS</option></select></div>
+          </div>
+          <div class="zwei">
+            <div class="feld"><label for="s-smtp-benutzer">Benutzername (meist die E-Mail-Adresse)</label><input id="s-smtp-benutzer" name="smtp_benutzer"></div>
+            <div class="feld"><label for="s-smtp-passwort">Passwort / App-Passwort</label><input id="s-smtp-passwort" type="password" autocomplete="new-password">
+              <p class="hinweis ok versteckt" id="s-pw-bereinigt">Leerzeichen aus dem App-Passwort entfernt.</p></div>
+          </div>
+          <div class="feld"><label for="s-smtp-absender">Absender-Adresse (leer = deine E-Mail-Adresse)</label><input id="s-smtp-absender" name="smtp_absender" type="email"></div>
+          <p class="hinweis" id="s-mail-status"></p>
+          <div class="knopfreihe">
+            <button type="submit" class="primaer">Speichern</button>
+            <button type="button" id="s-mail-test">Test-Mail an mich</button>
+            <button type="button" id="s-mail-loeschen" class="gefahr">Zugang entfernen</button>
+          </div>
+          <p class="hinweis warn">Das Mail-Passwort wird auf dem Stick gespeichert. Gib den Stick nicht mit eingerichtetem Mail-Zugang weiter.</p>
+        </form>
+      </div>
+
+      <div class="karte">
+        <h2>Passwort und Wiederherstellung</h2>
+        <form id="s-passwort" autocomplete="off">
+          <div class="feld"><label for="s-pw-alt">Bisheriges Passwort</label><input id="s-pw-alt" type="password" autocomplete="current-password"></div>
+          <div class="zwei">
+            <div class="feld"><label for="s-pw-neu">Neues Passwort</label><input id="s-pw-neu" type="password" autocomplete="new-password"></div>
+            <div class="feld"><label for="s-pw-neu2">Wiederholen</label><input id="s-pw-neu2" type="password" autocomplete="new-password"></div>
+          </div>
+          <div class="knopfreihe">
+            <button type="submit" class="primaer">Passwort ändern</button>
+            <button type="button" id="s-code-neu">Neuen Wiederherstellungs-Code erzeugen</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="karte">
+        <h2>Datensicherung</h2>
+        <p class="hinweis">Bei jedem Start wird automatisch eine Sicherung angelegt, die letzten 10 bleiben erhalten.
+          Sie liegen auf dem Stick im Ordner <code>Daten/Sicherungen</code>. Für mehr Sicherheit ab und zu den
+          ganzen Ordner <code>Daten</code> auf den Computer kopieren.</p>
+        <div id="s-sicherungen"></div>
+        <div class="knopfreihe"><button type="button" id="s-sichern">Jetzt sichern</button></div>
+      </div>
+
+      <div class="karte">
+        <h2>Fahrten importieren</h2>
+        <p class="hinweis">Aus einer CSV-Datei, z. B. dem CSV-Export eines anderen Fahrtenbuchs. Gleiche Fahrten werden nicht doppelt übernommen.
+          Vorher wird automatisch gesichert.</p>
+        <form id="s-import">
+          <div class="feld"><label for="s-imp-datei">CSV-Datei</label><input id="s-imp-datei" type="file" accept=".csv,text/csv"></div>
+          <div class="zwei">
+            <div class="feld"><label for="s-imp-fz">Fahrzeug</label><select id="s-imp-fz"></select></div>
+            <div class="feld"><label for="s-imp-kat">Kategorie (falls nicht in der Datei)</label><select id="s-imp-kat"></select></div>
+          </div>
+          <button type="submit" class="primaer voll">Importieren</button>
+          <p class="hinweis" id="s-imp-ergebnis"></p>
+        </form>
+      </div>
+
+      <div class="karte">
+        <h2>Adresssuche</h2>
+        <form id="s-karte">
+          <div class="feld"><label for="s-laender">Länder (Kürzel, durch Komma getrennt)</label><input id="s-laender" name="karte_laender" placeholder="de,at,ch"></div>
+          <p class="hinweis">Adresssuche und km-Vorschlag nutzen die kostenlosen Dienste von OpenStreetMap und brauchen Internet.
+            Dabei werden nur der Suchtext bzw. die Koordinaten übertragen, keine Fahrten.</p>
+          <button type="submit" class="primaer voll">Speichern</button>
+        </form>
+      </div>
+
+      <div class="karte ueber">
+        <h2>Über</h2>
+        <p><b id="ueber-name">StreckenStick</b> – das Fahrtenbuch zum Mitnehmen, Version <span id="ueber-version"></span></p>
+        <p>Autor: <span id="ueber-autor"></span></p>
+        <p>Freie Software unter der MIT-Lizenz (siehe <code>LIZENZ.txt</code> auf dem Stick).
+           Du darfst den Stick und das Programm kostenlos weitergeben.</p>
+        <p>Vom selben Autor: <a href="https://valusafe.palindrom.de" target="_blank" rel="noopener">ValuSafe</a>,
+           die Inventar-Verwaltung für Haushalt und Versicherung.</p>
+        <p class="hinweis">Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Adresssuche: Nominatim, Strecken: OSRM.
+           Enthält PHP (PHP License) und weitere freie Bestandteile, siehe <code>System/DRITTANBIETER.txt</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Dialoge -->
+<dialog id="d-fahrzeug">
+  <form method="dialog" id="d-fz-form">
+    <h2 id="d-fz-titel">Fahrzeug</h2>
+    <input type="hidden" id="d-fz-id">
+    <div class="feld"><label for="d-fz-bez">Bezeichnung</label><input id="d-fz-bez" maxlength="80" required></div>
+    <div class="zwei">
+      <div class="feld"><label for="d-fz-kz">Kennzeichen</label><input id="d-fz-kz" maxlength="20"></div>
+      <div class="feld"><label for="d-fz-tacho">Tachostand bei Beginn</label><input id="d-fz-tacho" inputmode="decimal"></div>
+    </div>
+    <p><label style="color:var(--text);font-weight:400"><input type="checkbox" id="d-fz-aktiv" checked> In Gebrauch (bei neuen Fahrten auswählbar)</label></p>
+    <p class="fehler" id="d-fz-fehler"></p>
+    <div class="knopfreihe"><button type="button" class="gefahr versteckt" id="d-fz-loeschen">Löschen</button><span style="flex:1"></span>
+      <button type="button" data-schliessen>Abbrechen</button><button type="submit" class="primaer">Speichern</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-mail">
+  <form method="dialog" id="d-mail-form">
+    <h2>Per E-Mail senden</h2>
+    <p class="hinweis" id="d-mail-auswahl"></p>
+    <div class="feld"><label for="d-mail-an">An</label><input id="d-mail-an" type="email" required></div>
+    <div class="feld"><label for="d-mail-betreff">Betreff</label><input id="d-mail-betreff" maxlength="150"></div>
+    <div class="feld"><label for="d-mail-text">Nachricht</label><textarea id="d-mail-text" rows="4"></textarea></div>
+    <div class="feld"><label for="d-mail-format">Anhang</label>
+      <select id="d-mail-format"><option value="pdf">PDF</option><option value="xlsx">Excel (XLSX)</option><option value="ods">LibreOffice (ODS)</option><option value="csv">CSV</option></select></div>
+    <p class="hinweis warn versteckt" id="d-mail-ohne">Der E-Mail-Versand ist nicht eingerichtet. Der StreckenStick speichert die Datei
+      und öffnet dein Mail-Programm. Die Datei bitte dort selbst anhängen (sie liegt im Download-Ordner).</p>
+    <p class="fehler" id="d-mail-fehler"></p>
+    <div class="knopfreihe"><span style="flex:1"></span><button type="button" data-schliessen>Abbrechen</button>
+      <button type="submit" class="primaer" id="d-mail-senden">Senden</button></div>
+  </form>
+</dialog>
+
+<div id="meldung" class="meldung versteckt" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

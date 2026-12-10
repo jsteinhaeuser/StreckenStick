@@ -1,0 +1,55 @@
+name: Fehler melden
+description: Etwas funktioniert nicht wie erwartet
+labels: [Fehler]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung! Bitte **keine persönlichen Daten**, Fahrten oder die Datei `fahrtenbuch.sqlite` hochladen.
+  - type: dropdown
+    id: system
+    attributes:
+      label: Betriebssystem
+      options:
+        - macOS (Apple-Chip)
+        - macOS (Intel)
+        - Windows 11
+        - Windows 10
+        - anderes
+    validations:
+      required: true
+  - type: input
+    id: systemversion
+    attributes:
+      label: Version des Betriebssystems
+      placeholder: z. B. macOS 26.1 oder Windows 11 24H2
+  - type: input
+    id: version
+    attributes:
+      label: StreckenStick-Version
+      description: steht unter Einstellungen → Über
+      placeholder: z. B. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: ablauf
+    attributes:
+      label: Was hast du gemacht?
+      placeholder: |
+        1. StreckenStick gestartet
+        2. Auf „Übersicht & Export“ geklickt
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: fehler
+    attributes:
+      label: Was ist passiert? Genaue Fehlermeldung
+      description: Text der Meldung oder ein Screenshot. Gern auch die letzten Zeilen aus Daten/fehler.log auf dem Stick.
+    validations:
+      required: true
+  - type: input
+    id: stick
+    attributes:
+      label: Wo liegt der StreckenStick?
+      placeholder: z. B. USB-Stick (exFAT), Festplatte, Netzlaufwerk

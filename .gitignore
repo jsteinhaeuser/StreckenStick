@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+._*
+
+# Bau-Ergebnisse
+Pakete/
+stick/Anleitung.pdf
+
+# PHP-Programmdateien und deren Lizenztexte: werden mit ./php-holen.sh geladen
+stick/System/php-mac/
+stick/System/php-windows/
+stick/System/lizenzen/
+
+# Daten der Nutzer, niemals ins Repository
+stick/Daten/
+Daten/
+
+# Werkzeuge
+vendor/
+.phpstan-cache/
+
+# interne Notizen
+KONZEPT.md

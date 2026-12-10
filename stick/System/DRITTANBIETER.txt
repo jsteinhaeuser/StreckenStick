@@ -1,0 +1,40 @@
+StreckenStick – Bestandteile von Dritten
+========================================
+
+Der StreckenStick selbst steht unter der MIT-Lizenz (siehe LIZENZ.txt im
+Hauptordner des Sticks). Es enthält bzw. nutzt folgende freie Bestandteile
+anderer Autoren. Die vollständigen Lizenztexte liegen im Ordner
+System/lizenzen.
+
+Mitgeliefert auf dem Stick
+--------------------------
+PHP 8.4 (Programmiersprache und Webserver)
+  The PHP License 3.01, The PHP Group – lizenzen/src_php-src.txt
+  Fertige, eigenständige Programmdateien von static-php-cli
+  (https://github.com/crazywhalecc/static-php-cli, MIT-Lizenz),
+  bezogen von https://dl.static-php.dev
+  - System/php-mac/php:          PHP 8.4.23, macOS (Apple-Chip und Intel)
+  - System/php-windows/php.exe:  PHP 8.4.20, Windows 64 Bit
+
+In den PHP-Programmdateien enthaltene Bibliotheken, u. a.:
+  SQLite (gemeinfrei)                       lizenzen/lib_sqlite.txt
+  OpenSSL (Apache License 2.0)              lizenzen/lib_openssl.txt
+  libzip (BSD-Lizenz)                       lizenzen/lib_libzip.txt
+  zlib (zlib-Lizenz)                        lizenzen/lib_zlib.txt
+  Oniguruma (BSD-Lizenz)                    lizenzen/lib_onig.txt
+  libxml2 (MIT-Lizenz)                      lizenzen/lib_libxml2.txt
+  sowie weitere, siehe Ordner lizenzen.
+
+Zertifikatsliste (System/cacert.pem)
+  CA-Zertifikate aus dem Mozilla-Zertifikatsspeicher,
+  Mozilla Public License 2.0
+
+Online-Dienste (nur bei Adresssuche und km-Vorschlag, Internet nötig)
+---------------------------------------------------------------------
+Nominatim – Adresssuche, https://nominatim.openstreetmap.org
+OSRM – Streckenberechnung, https://router.project-osrm.org
+Kartendaten © OpenStreetMap-Mitwirkende, Open Database License (ODbL),
+https://www.openstreetmap.org/copyright
+
+Übertragen werden dabei nur der eingegebene Suchtext bzw. die Koordinaten
+von Start und Ziel, keine Fahrten und keine persönlichen Daten.

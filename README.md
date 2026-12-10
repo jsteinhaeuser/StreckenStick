@@ -1,0 +1,86 @@
+# 🚗 StreckenStick – das Fahrtenbuch zum Mitnehmen
+
+Ein einfaches Fahrtenbuch für Fahrten mit dem eigenen Auto, zum Beispiel für ein Ehrenamt,
+die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft **direkt vom USB-Stick**
+auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten bleiben auf dem Stick.
+
+## Funktionen
+
+- Ersteinrichtung mit Name, Anschrift, Fahrzeug mit Kennzeichen und Passwort
+- Fahrten mit Datum, Start, Ziel, Kilometern oder Tachostand, Zweck, Kategorie und Notiz
+- Adresssuche und Kilometer-Vorschlag über OpenStreetMap (Nominatim, OSRM), Route in Google Maps
+- Favoriten für häufige Strecken, Rückfahrt mit einem Klick, Prüfung auf Lücken im Tachostand
+- Mehrere Fahrzeuge und frei wählbare Kategorien
+- Übersicht je Monat und Kategorie, Kilometerpauschale in Euro
+- Export als **PDF** (mit Unterschriftszeile), **Excel (XLSX)**, **LibreOffice (ODS)** und **CSV**
+- Versand per E-Mail über das eigene Postfach (freiwillig)
+- Passwort vergessen: Wiederherstellungs-Code oder Code per E-Mail
+- Automatische Sicherung bei jedem Start, CSV-Import
+
+## Herunterladen und benutzen
+
+Das fertige Paket gibt es unter [Releases](../../releases). ZIP entpacken, den Inhalt auf einen
+USB-Stick (exFAT) kopieren und **StreckenStick starten (Mac)** bzw. **StreckenStick starten (Windows)**
+doppelklicken. Alles Weitere steht in der `Anleitung.pdf` im Paket.
+
+Beim ersten Start warnen macOS und Windows, weil das Programm nicht kostenpflichtig signiert ist:
+
+- **Mac:** Systemeinstellungen → Datenschutz & Sicherheit → *Trotzdem öffnen*
+- **Windows:** *Weitere Informationen* → *Trotzdem ausführen*
+
+## Fehler melden
+
+Bitte über [Issues](../../issues) → *New issue* → *Fehler melden*. Hilfreich sind: Mac oder Windows,
+Version (Einstellungen → Über), was du gemacht hast und die genaue Fehlermeldung oder ein Screenshot.
+Technische Fehler stehen außerdem in `Daten/fehler.log` auf dem Stick.
+
+**Bitte keine persönlichen Daten, Fahrten oder die Datei `fahrtenbuch.sqlite` hochladen.**
+
+## Aufbau
+
+```
+stick/                       Inhalt des USB-Sticks
+├── StreckenStick starten (Mac).command
+├── StreckenStick starten (Windows).bat
+└── System/
+    ├── start.php            Startprogramm: Webserver starten, Browser öffnen, beenden
+    ├── cacert.pem           Zertifikate für HTTPS (Adresssuche, E-Mail)
+    └── app/
+        ├── router.php       Router für den eingebauten PHP-Webserver
+        ├── lib/             Datenbank, Fahrten, Export (PDF/CSV/ODS/XLSX), E-Mail, Karte
+        └── public/          Oberfläche (HTML, CSS, JavaScript) und api.php
+doku/Anleitung.html          Quelle der Anleitung
+tests/                       automatische Tests
+php-holen.sh                 lädt die PHP-Programme für Mac und Windows
+bau.sh                       erzeugt Anleitung.pdf und das ZIP in Pakete/
+```
+
+Technik: PHP 8.4 mit SQLite, ohne fremde PHP-Bibliotheken. Der eingebaute PHP-Webserver lauscht nur
+auf `127.0.0.1`. PDF, XLSX, ODS und der SMTP-Versand sind selbst geschrieben.
+Die eigenständigen PHP-Programme stammen von [static-php-cli](https://github.com/crazywhalecc/static-php-cli).
+
+## Selbst bauen (macOS)
+
+```bash
+./php-holen.sh   # PHP für Mac und Windows laden (geprüft per SHA-256)
+./bau.sh         # Anleitung.pdf erzeugen und Pakete/StreckenStick_<Version>.zip bauen
+```
+
+`bau.sh` braucht Google Chrome für die PDF-Anleitung.
+
+## Tests
+
+```bash
+php tests/test.php
+```
+
+Startet die App mit einem leeren Datenordner und spielt Einrichtung, Anmeldung, Fahrten, Exporte,
+Import, Sicherung und Beenden durch. Die Tests laufen bei jeder Änderung auch automatisch auf GitHub
+(Linux und Windows), zusammen mit einer Syntaxprüfung und [PHPStan](https://phpstan.org).
+
+## Lizenz
+
+MIT-Lizenz, Copyright (c) 2026 Jörg Steinhäuser, siehe [LICENSE](LICENSE).
+Bestandteile von Dritten: siehe `stick/System/DRITTANBIETER.txt`.
+
+Vom selben Autor: [ValuSafe](https://valusafe.palindrom.de), die Inventar-Verwaltung für Haushalt und Versicherung.

@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+*.command text eol=lf
+*.sh text eol=lf
+*.php text eol=lf
+*.pem text eol=lf
+stick/**/*.txt text eol=crlf
+*.pdf binary
+*.zip binary
