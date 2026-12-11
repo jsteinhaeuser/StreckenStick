@@ -1,0 +1,160 @@
+﻿<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size">🚗 <strong>StreckenStick</strong> – das Fahrtenbuch zum Mitnehmen</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ein einfaches Fahrtenbuch für Fahrten mit dem eigenen Auto – zum Beispiel für ein Ehrenamt, die Steuererklärung oder die Abrechnung mit einem Verein. Der StreckenStick läuft <strong>direkt vom USB-Stick</strong> auf <strong>Windows und Mac</strong>: nichts installieren, kein Konto im Internet, alle Daten bleiben auf dem Stick. Kostenlos und Open Source unter MIT-Lizenz.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://github.com/jsteinhaeuser/StreckenStick/releases/latest">⬇️ StreckenStick herunterladen</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size">Aktuelle Version 1.1.0 · ZIP-Datei, ca. 38 MB · für Windows 10/11 und macOS (Apple-Chip und Intel) · Download über GitHub: Dort unter „Assets“ die Datei <code>StreckenStick_….zip</code> anklicken.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Was kann der StreckenStick?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Fahrten erfassen mit Datum, Start, Ziel, Kilometern oder Tachostand, Zweck, Kategorie und Notiz</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Adresssuche und Kilometer-Vorschlag über OpenStreetMap, Route auf Wunsch in Google Maps</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Favoriten für häufige Strecken, Rückfahrt mit einem Klick, Prüfung auf Lücken im Tachostand</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Mehrere Fahrzeuge mit Kennzeichen und frei wählbare Kategorien (z. B. Ehrenamt, Dienstlich, Privat)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Übersicht je Monat und Kategorie, auf Wunsch mit Kilometerpauschale in Euro</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Export als <strong>PDF</strong> mit Unterschriftszeile, als <strong>Excel</strong>, <strong>LibreOffice</strong> und <strong>CSV</strong> – mit frei wählbarem Zeitraum</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Versand der Auswertung per E-Mail über das eigene Postfach (freiwillig)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Passwortschutz mit Wiederherstellungs-Code, automatische Datensicherung bei jedem Start</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">So sieht es aus</h2>
+<!-- /wp:heading -->
+
+<!-- wp:gallery {"columns":3,"imageCrop":false,"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-3">
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-1-fahrt-erfassen.png" alt="Formular „Neue Fahrt“ mit Datum, Fahrzeug, Kategorie, Start, Ziel, Kilometern, Zweck und Notiz" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrt erfassen</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-2-uebersicht-export.png" alt="Übersicht mit Zeitraum, Summen, Kilometerpauschale und Knöpfen für PDF-, Excel-, LibreOffice- und CSV-Export" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Übersicht &amp; Export</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-3-persoenliche-daten.png" alt="Einstellungen mit persönlichen Daten und zwei Fahrzeugen mit Kennzeichen" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Persönliche Daten und Fahrzeuge</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-4-fahrzeug.png" alt="Dialog zum Bearbeiten eines Fahrzeugs mit Bezeichnung, Kennzeichen und Tachostand" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrzeug bearbeiten</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-5-kilometerpauschale.png" alt="Einstellung der Kilometerpauschale in Euro pro Kilometer" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Kilometerpauschale</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-6-datensicherung.png" alt="Liste der automatischen Sicherungen mit Knopf „Jetzt sichern“" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Automatische Datensicherung</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-7-passwort.png" alt="Passwort ändern und neuen Wiederherstellungs-Code erzeugen" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Passwort und Wiederherstellung</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-8-import.png" alt="Import von Fahrten aus einer CSV-Datei" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrten importieren</figcaption></figure>
+<!-- /wp:image -->
+
+</figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">So geht's</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>ZIP-Datei herunterladen und entpacken.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Den Inhalt des Ordners „StreckenStick“ auf einen USB-Stick kopieren. Der Stick sollte als <strong>exFAT</strong> formatiert sein, damit Windows und Mac ihn lesen und beschreiben können – bei neuen Sticks ist das meist schon so.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Auf dem Stick <strong>StreckenStick starten (Windows)</strong> bzw. <strong>StreckenStick starten (Mac)</strong> doppelklicken. Der Browser öffnet sich mit dem Fahrtenbuch.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Beim ersten Start Name, Anschrift, Fahrzeug und Passwort eingeben – fertig.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Eine ausführliche Anleitung (PDF) liegt dem Download bei.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Hinweis zum ersten Start</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Weil der StreckenStick kostenlos ist und nicht kostenpflichtig signiert wird, warnen Windows und macOS beim allerersten Start:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Windows:</strong> „Der Computer wurde durch Windows geschützt“ → <em>Weitere Informationen</em> → <em>Trotzdem ausführen</em>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Mac:</strong> Meldung schließen, dann <em>Systemeinstellungen → Datenschutz &amp; Sicherheit</em> öffnen und bei „StreckenStick starten (Mac).command wurde blockiert“ auf <em>Trotzdem öffnen</em> klicken.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Datenschutz</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Fahrten und persönliche Angaben bleiben auf dem Stick. Der StreckenStick hat kein Konto im Internet und schickt keine Daten an mich. Ins Internet geht er nur, wenn Sie es auslösen: bei der Adresssuche und dem Kilometer-Vorschlag (OpenStreetMap), bei „Route in Google Maps“ und beim E-Mail-Versand über Ihr eigenes Postfach.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Open Source, Fehler und Ideen</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Der Quellcode liegt auf <a href="https://github.com/jsteinhaeuser/StreckenStick">GitHub</a> und wird bei jeder Änderung automatisch unter Windows, macOS und Linux geprüft. Fehler gefunden oder eine Idee? Gern als <a href="https://github.com/jsteinhaeuser/StreckenStick/issues/new/choose">Meldung auf GitHub</a> (dafür ist ein kostenloses GitHub-Konto nötig). Den StreckenStick dürfen Sie kostenlos an andere weitergeben.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Vom selben Autor: <a href="https://joerg-steinhaeuser.de/valusafe/">ValuSafe &amp; Valu-Basic</a> – die Inventarverwaltung für Ihre Wertsachen.</p>
+<!-- /wp:paragraph -->

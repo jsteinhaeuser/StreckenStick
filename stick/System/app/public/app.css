@@ -38,6 +38,7 @@ button:disabled { opacity: .5; cursor: default; }
 .hinweis.warn { color: var(--orange); }
 .kasten-hinweis { font-size: .85rem; background: var(--blau-hell); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
 .kasten-hinweis p { margin: 4px 0; }
+.ort-warnung { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 auto 14px; max-width: 1100px; font-size: .9rem; }
 .fehler { color: var(--rot); font-size: .88rem; margin: 8px 0 0; min-height: 1em; }
 .versteckt { display: none !important; }
 .umschalter { display: flex; background: #e2e8f0; padding: 3px; border-radius: 9px; gap: 3px; }
@@ -84,7 +85,30 @@ dialog::backdrop { background: rgba(15,23,42,.45); }
 a { color: var(--blau); }
 @media (max-width: 820px) { .raster { grid-template-columns: 1fr; } nav button { padding: 8px 9px; } }
 @media (max-width: 520px) { .zwei, .drei { grid-template-columns: 1fr; } header { flex-wrap: wrap; } }
+#druckseite { display: none; }
+@page quer { size: A4 landscape; margin: 12mm; }
 @media print {
+  body.drucken > *:not(#druckseite) { display: none !important; }
+  body.drucken { background: #fff; }
+  body.drucken #druckseite { display: block; page: quer; font-size: 9pt; color: #000; }
+  body.drucken #druckseite, body.drucken #druckseite * { visibility: visible; }
+  #druckseite h1 { font-size: 16pt; margin: 0 0 8pt; }
+  #druckseite h2 { font-size: 12pt; margin: 0 0 6pt; color: #000; display: block; }
+  .dk-kopf { display: flex; justify-content: space-between; gap: 24pt; margin-bottom: 10pt; line-height: 1.35; }
+  #druckseite table { border-collapse: collapse; width: 100%; }
+  #druckseite th { background: #1e40af; color: #fff; text-align: left; padding: 3pt 4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #druckseite td { padding: 2.5pt 4pt; border-bottom: .5pt solid #999; vertical-align: top; }
+  #druckseite th, #druckseite td { font-size: 8.5pt; line-height: 1.25; }
+  #druckseite tr { break-inside: avoid; }
+  #druckseite .z { text-align: right; white-space: nowrap; }
+  #druckseite td.nw { white-space: nowrap; }
+  .dk-summe { font-weight: 700; font-size: 10pt; margin: 8pt 0 14pt; }
+  .dk-block { break-inside: avoid; }
+  .dk-uebersicht { display: flex; gap: 18pt; align-items: flex-start; }
+  #druckseite .dk-uebersicht table { width: auto; min-width: 220pt; }
+  .dk-unterschrift { display: flex; gap: 60pt; margin-top: 40pt; break-inside: avoid; }
+  .dk-unterschrift div { width: 220pt; border-top: .8pt solid #000; padding-top: 3pt; font-size: 8pt; color: #444; }
+  .dk-fuss { margin-top: 18pt; font-size: 7.5pt; color: #666; }
   body * { visibility: hidden; }
   #druckbereich, #druckbereich * { visibility: visible; }
   #druckbereich { position: absolute; left: 0; top: 0; width: 100%; }

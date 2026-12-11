@@ -12,7 +12,7 @@ auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten
 - Favoriten für häufige Strecken, Rückfahrt mit einem Klick, Prüfung auf Lücken im Tachostand
 - Mehrere Fahrzeuge und frei wählbare Kategorien
 - Übersicht je Monat und Kategorie, Kilometerpauschale in Euro
-- Export als **PDF** (mit Unterschriftszeile), **Excel (XLSX)**, **LibreOffice (ODS)** und **CSV**
+- Direkt **drucken** oder exportieren als **PDF** (mit Unterschriftszeile), **Excel (XLSX)**, **LibreOffice (ODS)** und **CSV**
 - Versand per E-Mail über das eigene Postfach (freiwillig)
 - Passwort vergessen: Wiederherstellungs-Code oder Code per E-Mail
 - Automatische Sicherung bei jedem Start, CSV-Import

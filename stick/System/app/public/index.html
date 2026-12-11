@@ -213,6 +213,7 @@
     </div>
     <div class="werte" id="u-werte"></div>
     <div class="knopfreihe">
+      <button type="button" id="u-drucken" title="Die Auswertung direkt ausdrucken">🖨 Drucken</button>
       <button type="button" class="primaer" data-export="pdf">PDF</button>
       <button type="button" data-export="xlsx">Excel (XLSX)</button>
       <button type="button" data-export="ods">LibreOffice (ODS)</button>
@@ -420,5 +421,6 @@
 
 <div id="meldung" class="meldung versteckt" role="status"></div>
 <script src="app.js"></script>
+<div id="druckseite" aria-hidden="true"></div>
 </body>
 </html>

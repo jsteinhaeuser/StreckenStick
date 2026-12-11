@@ -515,6 +515,15 @@ async function herunterladen(format) {
   } catch (e) { melden(e.message); return null; }
 }
 document.querySelectorAll('[data-export]').forEach(b => b.onclick = () => herunterladen(b.dataset.export));
+$('u-drucken').onclick = async () => {
+  try {
+    const r = await api(exportUrl('druck').replace('api.php?a=export', 'drucken'));
+    $('druckseite').innerHTML = r.html;
+    document.body.classList.add('drucken');
+    window.print();
+  } catch (e) { melden(e.message); }
+};
+window.addEventListener('afterprint', () => { document.body.classList.remove('drucken'); $('druckseite').innerHTML = ''; });
 
 $('u-mail').onclick = () => {
   const ohne = !D.einstellungen.mail_eingerichtet;
@@ -734,6 +743,10 @@ setInterval(() => { if (!$('v-beendet').classList.contains('versteckt')) return;
 (async function start() {
   try { status = await api('status'); } catch (e) { document.querySelector('main').innerHTML = `<div class="karte schmal"><p class="fehler">${esc(e.message)}</p></div>`; return; }
   $('ueber-name').textContent = status.name;
+  if (status.ortHinweis) {
+    const k = document.createElement('div'); k.className = 'ort-warnung'; k.textContent = '⚠ ' + status.ortHinweis;
+    document.querySelector('main').prepend(k);
+  }
   if (!status.eingerichtet) { zeige('einrichtung'); zeigeSchritt(1); return; }
   if (!status.angemeldet) { zeige('anmeldung'); return; }
   await api('daten');

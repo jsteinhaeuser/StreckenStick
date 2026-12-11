@@ -217,6 +217,21 @@ try {
     $r = anfrage('export&format=csv&von=2026-12-01&bis=2026-12-31');
     pruefe(!str_contains($r['roh'], 'Sitzung') && str_contains($r['roh'], 'Ausgabe'), 'Export mit Zeitraum filtert');
     pruefe(anfrage('export&format=exe')['status'] === 400, 'unbekanntes Format wird abgewiesen');
+    $r = anfrage('drucken&von=2026-01-01&bis=2026-12-31');
+    $html = (string) ($r['json']['html'] ?? '');
+    pruefe($r['status'] === 200 && str_contains($html, '<table class="dk-fahrten">') && str_contains($html, 'Erika Muster')
+        && str_contains($html, 'Summe:') && str_contains($html, 'Unterschrift'), 'Druckansicht mit Kopf, Tabelle, Summe und Unterschrift');
+    pruefe(!str_contains($html, '<script'), 'Druckansicht enthält kein Skript');
+
+    require_once $system . '/app/lib/ort.php';
+    $win = ['ProgramFiles' => 'C:\\Program Files', 'ProgramFiles(x86)' => 'C:\\Program Files (x86)', 'OneDrive' => 'C:\\Users\\Erika\\OneDrive'];
+    pruefe(speicherort_pruefen('C:\\Program Files\\StreckenStick', 'Windows', $win)[0] === 'fehler', 'Ort: Programme wird abgewiesen');
+    pruefe(speicherort_pruefen('c:\\program files (x86)\\StreckenStick', 'Windows', $win)[0] === 'fehler', 'Ort: Programme (x86) wird abgewiesen, Groß-/Kleinschreibung egal');
+    pruefe(speicherort_pruefen('C:\\Users\\Erika\\OneDrive\\Dokumente\\StreckenStick', 'Windows', $win)[0] === 'warnung', 'Ort: OneDrive gibt eine Warnung');
+    pruefe(speicherort_pruefen('C:\\StreckenStick', 'Windows', $win)[0] === null && speicherort_pruefen('E:\\StreckenStick', 'Windows', $win)[0] === null, 'Ort: C:\\StreckenStick und Stick sind in Ordnung');
+    pruefe(speicherort_pruefen('C:\\Program Files Extra\\StreckenStick', 'Windows', $win)[0] === null, 'Ort: ähnlicher Ordnername ist kein Fehlalarm');
+    pruefe(speicherort_pruefen('/Users/erika/Library/Mobile Documents/com~apple~CloudDocs/StreckenStick', 'Darwin', [])[0] === 'warnung'
+        && speicherort_pruefen('/Volumes/STICK/StreckenStick', 'Darwin', [])[0] === null, 'Ort: iCloud Drive warnt, Stick am Mac ist in Ordnung');
 
     /* -------------------------------------------------------- Import und Sicherung */
     echo "Import und Sicherung\n";

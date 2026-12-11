@@ -220,6 +220,79 @@ function export_pdf(array $d): string
     return $pdf->ausgabe();
 }
 
+/* ------------------------------------------------------------------- Drucken */
+
+/** Dieselbe Auswertung wie im PDF, als HTML-Baustein zum Drucken im Browser. */
+function export_druck(array $d): string
+{
+    $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $e = $d['auswertung'];
+    $mitEuro = $e['betrag'] !== null;
+    $o = '<h1>Fahrtenbuch</h1><div class="dk-kopf"><div>';
+    foreach ($d['person'] as $i => $z) {
+        $o .= $i === 0 ? '<b>' . $h($z) . '</b><br>' : $h($z) . '<br>';
+    }
+    $o .= '</div><div>Fahrzeug: ' . $h($d['fahrzeug'] !== '' ? $d['fahrzeug'] : 'alle') . '<br>Zeitraum: ' . $h($d['zeitraum']);
+    if ($d['kategorie'] !== '') {
+        $o .= '<br>Kategorie: ' . $h($d['kategorie']);
+    }
+    $o .= '</div></div>';
+
+    $spalten = ['Datum'];
+    if ($d['mehrereFahrzeuge']) {
+        $spalten[] = 'Fahrzeug';
+    }
+    array_push($spalten, 'Start', 'Ziel', 'Tachostand', 'km', 'Kategorie', 'Zweck', 'Notiz');
+    $o .= '<table class="dk-fahrten"><thead><tr>';
+    foreach ($spalten as $s) {
+        $o .= '<th' . ($s === 'km' ? ' class="z"' : '') . '>' . $s . '</th>';
+    }
+    $o .= '</tr></thead><tbody>';
+    if (!$d['fahrten']) {
+        $o .= '<tr><td colspan="' . count($spalten) . '">Keine Fahrten in diesem Zeitraum.</td></tr>';
+    }
+    foreach ($d['fahrten'] as $f) {
+        $werte = [datum_de($f['datum'])];
+        if ($d['mehrereFahrzeuge']) {
+            $werte[] = $f['fahrzeug'];
+        }
+        array_push($werte, $f['start'], $f['ziel'], tacho_text($f), km_de($f['km']), $f['kategorie'], $f['zweck'], $f['notiz']);
+        $o .= '<tr>';
+        foreach ($werte as $k => $w) {
+            $klasse = match ($spalten[$k]) { 'km' => ' class="z"', 'Datum', 'Tachostand' => ' class="nw"', default => '' };
+            $o .= '<td' . $klasse . '>' . nl2br($h((string) $w)) . '</td>';
+        }
+        $o .= '</tr>';
+    }
+    $o .= '</tbody></table>';
+
+    $o .= '<p class="dk-summe">' . $h(sprintf('Summe: %d %s, %s km', $e['anzahl'], $e['anzahl'] === 1 ? 'Fahrt' : 'Fahrten', km_de($e['km'])));
+    if ($mitEuro) {
+        $o .= '<br>' . $h(sprintf('Kilometerpauschale %s €/km: %s', number_format($e['pauschale_cent'] / 100, 2, ',', '.'), euro_de($e['betrag'])));
+    }
+    $o .= '</p>';
+
+    $bloecke = [['Monat', array_combine(array_map('monat_text', array_keys($e['monate'])), $e['monate']) ?: []],
+                ['Kategorie', $e['kategorien']]];
+    if (count($e['fahrzeuge']) > 1) {
+        $bloecke[] = ['Fahrzeug', $e['fahrzeuge']];
+    }
+    $o .= '<div class="dk-block"><h2>Übersicht</h2><div class="dk-uebersicht">';
+    foreach ($bloecke as [$titel, $zeilen]) {
+        $o .= '<table><thead><tr><th>' . $titel . '</th><th class="z">Fahrten</th><th class="z">km</th>'
+            . ($mitEuro ? '<th class="z">Betrag</th>' : '') . '</tr></thead><tbody>';
+        foreach ($zeilen as $name => $w) {
+            $o .= '<tr><td>' . $h((string) $name) . '</td><td class="z">' . $w['anzahl'] . '</td><td class="z">' . km_de($w['km']) . '</td>'
+                . ($mitEuro ? '<td class="z">' . $h(euro_de($w['km'] * $e['pauschale_cent'] / 100)) . '</td>' : '') . '</tr>';
+        }
+        $o .= '</tbody></table>';
+    }
+    $o .= '</div></div>';
+    $o .= '<div class="dk-unterschrift"><div>Ort, Datum</div><div>Unterschrift</div></div>';
+    $o .= '<p class="dk-fuss">Fahrtenbuch – erstellt am ' . date('d.m.Y, H:i') . ' Uhr</p>';
+    return $o;
+}
+
 /* ---------------------------------------------------------------------- CSV */
 
 function export_csv(array $d): string

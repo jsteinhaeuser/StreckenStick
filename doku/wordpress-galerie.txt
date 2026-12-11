@@ -1,0 +1,41 @@
+﻿<!-- wp:heading -->
+<h2 class="wp-block-heading">So sieht es aus</h2>
+<!-- /wp:heading -->
+
+<!-- wp:gallery {"columns":3,"imageCrop":false,"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-3">
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-1-fahrt-erfassen.png" alt="Formular „Neue Fahrt“ mit Datum, Fahrzeug, Kategorie, Start, Ziel, Kilometern, Zweck und Notiz" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrt erfassen</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-2-uebersicht-export.png" alt="Übersicht mit Zeitraum, Summen, Kilometerpauschale und Knöpfen für PDF-, Excel-, LibreOffice- und CSV-Export" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Übersicht &amp; Export</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-3-persoenliche-daten.png" alt="Einstellungen mit persönlichen Daten und zwei Fahrzeugen mit Kennzeichen" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Persönliche Daten und Fahrzeuge</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-4-fahrzeug.png" alt="Dialog zum Bearbeiten eines Fahrzeugs mit Bezeichnung, Kennzeichen und Tachostand" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrzeug bearbeiten</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-5-kilometerpauschale.png" alt="Einstellung der Kilometerpauschale in Euro pro Kilometer" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Kilometerpauschale</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-6-datensicherung.png" alt="Liste der automatischen Sicherungen mit Knopf „Jetzt sichern“" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Automatische Datensicherung</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-7-passwort.png" alt="Passwort ändern und neuen Wiederherstellungs-Code erzeugen" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Passwort und Wiederherstellung</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"lightbox":{"enabled":true},"aspectRatio":"4/3","scale":"contain","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://joerg-steinhaeuser.de/wp-content/uploads/2026/12/streckenstick-8-import.png" alt="Import von Fahrten aus einer CSV-Datei" style="aspect-ratio:4/3;object-fit:contain"/><figcaption class="wp-element-caption">Fahrten importieren</figcaption></figure>
+<!-- /wp:image -->
+
+</figure>
+<!-- /wp:gallery -->
+

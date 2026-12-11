@@ -120,6 +120,7 @@ try {
                 'angemeldet' => eingerichtet() && ist_angemeldet(),
                 'mailEingerichtet' => eingerichtet() && mail_eingerichtet(),
                 'name' => APP_NAME, 'version' => APP_VERSION, 'autor' => APP_AUTOR,
+                'ortHinweis' => (string) getenv('FB_ORT_HINWEIS'),
             ]);
 
         case 'einrichten':
@@ -299,6 +300,10 @@ try {
             $d = export_daten(filter_aus($_GET));
             [$typ, $fn] = EXPORT_TYPEN[$format];
             datei_senden($fn($d), $typ, $d['dateiname'] . '.' . $format);
+
+        case 'drucken':
+            nur_angemeldet();
+            antwort(['html' => export_druck(export_daten(filter_aus($_GET)))]);
 
         case 'export_mail':
             nur_post();

@@ -68,6 +68,18 @@ sag('  StreckenStick – das Fahrtenbuch zum Mitnehmen');
 sag('==============================================');
 sag();
 
+// Liegt der StreckenStick an einem ungeeigneten Ort (Programme, OneDrive, iCloud)?
+require $app . '/lib/ort.php';
+[$ortArt, $ortText] = speicherort_pruefen($stick, PHP_OS_FAMILY, getenv());
+if ($ortArt === 'fehler') {
+    abbruch($ortText);
+}
+if ($ortArt === 'warnung') {
+    sag('ACHTUNG: ' . $ortText);
+    sag();
+    putenv('FB_ORT_HINWEIS=' . str_replace(PHP_EOL, ' ', $ortText));
+}
+
 if (!is_dir($daten) && !@mkdir($daten, 0775, true)) {
     abbruch('Der Ordner "Daten" kann nicht angelegt werden in:' . PHP_EOL . '  ' . $stick . PHP_EOL . OHNE_SCHREIBRECHT);
 }
