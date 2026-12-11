@@ -1,0 +1,10 @@
+# Dependabot: schlägt einmal im Monat Updates für die GitHub Actions in .github/workflows vor.
+# Der StreckenStick selbst hat keine PHP- oder JavaScript-Abhängigkeiten.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "Prüfung"

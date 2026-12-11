@@ -36,6 +36,8 @@ Technische Fehler stehen außerdem in `Daten/fehler.log` auf dem Stick.
 
 **Bitte keine persönlichen Daten, Fahrten oder die Datei `fahrtenbuch.sqlite` hochladen.**
 
+Sicherheitslücken bitte nicht als Issue, sondern vertraulich melden, siehe [SECURITY.md](SECURITY.md).
+
 ## Aufbau
 
 ```
