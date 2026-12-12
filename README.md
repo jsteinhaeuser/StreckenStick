@@ -80,6 +80,25 @@ Startet die App mit einem leeren Datenordner und spielt Einrichtung, Anmeldung, 
 Import, Sicherung und Beenden durch. Die Tests laufen bei jeder Änderung auch automatisch auf GitHub
 (Linux und Windows), zusammen mit einer Syntaxprüfung und [PHPStan](https://phpstan.org).
 
+## Wie der StreckenStick entstanden ist
+
+Der StreckenStick ist KI-gestützt entwickelt. Idee, Funktionsumfang und Entscheidungen stammen von mir,
+den Code hat größtenteils Claude (Anthropic) nach meinen Vorgaben geschrieben.
+
+Ich habe nicht jede Zeile selbst geprüft. Stattdessen sichern mehrere Stufen die Qualität ab:
+
+- Ich probiere das Programm selbst auf Mac und Windows aus.
+- Automatische Tests spielen den Ablauf von der Einrichtung bis zum Beenden durch, bei jeder Änderung
+  unter Windows, macOS und Linux.
+- PHPStan prüft den PHP-Code, CodeQL das JavaScript.
+
+Die Arbeitsweise kommt aus meinem Projekt [ValuSafe](https://github.com/jsteinhaeuser/valusafe). Dessen
+erste Version habe ich von Hand geschrieben und den KI-Code danach lange Zeile für Zeile kontrollieren müssen.
+
+Wer PHP kann und einen kritischen Blick auf den Code werfen möchte, ist herzlich eingeladen, vor allem bei
+`api.php`, `router.php` und der Anmeldung. Hinweise gern als [Issue](../../issues), Sicherheitslücken bitte
+vertraulich, siehe [SECURITY.md](SECURITY.md).
+
 ## Lizenz
 
 MIT-Lizenz, Copyright (c) 2026 Jörg Steinhäuser, siehe [LICENSE](LICENSE).
