@@ -2,9 +2,10 @@
 
 🇩🇪 [Deutsche Fassung](README.md)
 
-A simple mileage logbook for trips in your own car, for example for volunteering, your tax return
-or claiming expenses from a club or employer. It runs **straight from a USB stick** on **Mac and Windows**:
-nothing to install, no online account, all data stays on the stick.
+A simple mileage logbook for trips in your own car, for example for volunteering, claiming
+expenses from a club or employer, or as a record of travel costs for your tax return. It runs **straight from a USB stick**
+on **Mac and Windows**: nothing to install, no online account, all data stays on the stick.
+It is not intended as a logbook for a company car.
 
 ## Features
 

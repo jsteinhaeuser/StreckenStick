@@ -3,8 +3,9 @@
 🇬🇧 [English version](README.en.md)
 
 Ein einfaches Fahrtenbuch für Fahrten mit dem eigenen Auto, zum Beispiel für ein Ehrenamt,
-die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft **direkt vom USB-Stick**
+die Abrechnung mit einem Verein oder als Nachweis der Fahrtkosten in der Steuererklärung. Es läuft **direkt vom USB-Stick**
 auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten bleiben auf dem Stick.
+Als Fahrtenbuch für einen Firmenwagen (statt der 1-%-Regelung) ist der StreckenStick nicht gedacht.
 
 ## Funktionen
 
