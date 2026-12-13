@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>StreckenStick – Handleiding</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0f172a; }
+  h1 { color: #1e40af; font-size: 22pt; margin: 0 0 2mm; }
+  .unter { color: #64748b; margin: 0 0 8mm; }
+  h2 { color: #1e40af; font-size: 13.5pt; margin: 8mm 0 2mm; border-bottom: 1.5px solid #dbe4fb; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+  p, li { margin: 1mm 0; }
+  ol, ul { padding-left: 6mm; margin: 1mm 0; }
+  .kasten { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 2.5mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { border-left-color: #b45309; background: #fef3c7; }
+  code, .datei { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 1mm; border-radius: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0; break-inside: avoid; }
+  td, th { border-bottom: 1px solid #e2e8f0; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { color: #64748b; font-size: 9pt; }
+  .klein { font-size: 9pt; color: #64748b; }
+  .seite { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>🚗 StreckenStick</h1>
+<p class="unter">De rittenregistratie om mee te nemen · Handleiding · Versie 1.2 · voor Mac en Windows</p>
+
+<p>Met de StreckenStick houd je de ritten bij die je met je eigen auto maakt, bijvoorbeeld voor vrijwilligerswerk,
+je belastingaangifte of de onkostenvergoeding van een vereniging of werkgever. Hij draait direct vanaf een USB-stick.
+Je hoeft niets te installeren en hebt geen online account nodig. <b>Alle gegevens blijven op de stick.</b></p>
+
+<p class="klein">Het programma is er in het Nederlands, Engels, Duits en Zweeds. Sommige bestands- en mapnamen op de stick
+zijn Duits (<span class="datei">Daten</span> = gegevens, <span class="datei">Sicherungen</span> = back-ups,
+<span class="datei">starten</span> = starten).</p>
+
+<h2>Wat staat er op de stick?</h2>
+<table>
+  <tr><td class="datei">StreckenStick starten (Mac).command</td><td>dubbelklik om de StreckenStick op een Mac te starten</td></tr>
+  <tr><td class="datei">StreckenStick starten (Windows).bat</td><td>dubbelklik om de StreckenStick op Windows te starten</td></tr>
+  <tr><td class="datei">Handleiding (Nederlands).pdf</td><td>deze handleiding (ook in het Engels, Duits en Zweeds)</td></tr>
+  <tr><td class="datei">LIZENZ.txt</td><td>licentie (MIT, vrije software)</td></tr>
+  <tr><td class="datei">Daten</td><td>je ritten en de back-ups (ontstaat bij de eerste start)</td></tr>
+  <tr><td class="datei">System</td><td>het programma zelf – verander hier alsjeblieft niets aan</td></tr>
+</table>
+
+<h2>Starten op een Mac</h2>
+<ol>
+  <li>Steek de stick in de computer en open hem in de Finder.</li>
+  <li>Dubbelklik op <b>StreckenStick starten (Mac)</b>.</li>
+  <li>Er opent een Terminal-venster met tekst en kort daarna toont je browser de StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  <b>De allereerste keer</b> meldt macOS dat het bestand „niet kan worden geopend” omdat het van een onbekende ontwikkelaar
+  komt. Dat is normaal bij gratis software zonder betaald Apple-ontwikkelaarsaccount. Zo ga je verder:
+  <ol>
+    <li>Sluit de melding met <b>Gereed</b> of <b>OK</b>.</li>
+    <li>Open <b>Systeeminstellingen → Privacy en beveiliging</b> en scrol naar beneden.</li>
+    <li>Klik bij „StreckenStick starten (Mac).command is geblokkeerd” op <b>Toch openen</b> en bevestig.</li>
+  </ol>
+  Bij oudere macOS-versies volstaat: rechtsklik op het bestand → <b>Open</b> → <b>Open</b>.
+  Dit hoeft maar één keer per Mac.
+</div>
+
+<h2>Starten op Windows</h2>
+<ol>
+  <li>Steek de stick in de computer en open hem in Verkenner.</li>
+  <li>Dubbelklik op <b>StreckenStick starten (Windows)</b>.</li>
+  <li>Er opent een zwart venster en kort daarna toont je browser de StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  Verschijnt <b>„Uw pc is beveiligd door Windows”</b>, klik dan op <b>Meer informatie</b> en daarna op <b>Toch uitvoeren</b>.
+  Vraagt Windows Firewall om toegang voor „PHP”, dan kun je <b>Annuleren</b> kiezen: de StreckenStick heeft alleen je eigen computer nodig.
+</div>
+
+<div class="kasten">
+  <b>Belangrijk:</b> laat het tekstvenster (Terminal of zwart venster) open zolang je de StreckenStick gebruikt.
+  Het is het motortje op de achtergrond.
+</div>
+
+<h2>Afsluiten en de stick uittrekken</h2>
+<ol>
+  <li>Klik in de StreckenStick rechtsboven op <b>⏻ Afsluiten</b>.</li>
+  <li>Het tekstvenster toont „StreckenStick afgesloten”. Sluit het browservenster en het tekstvenster.</li>
+  <li><b>Werp de stick uit</b> (Mac: uitwerpsymbool in de Finder; Windows: „Hardware veilig verwijderen”) en trek hem uit.</li>
+</ol>
+<p class="klein">Vergeten? Als er 20 minuten lang geen StreckenStick-venster in de browser open is, sluit hij zichzelf af.</p>
+
+<h2 class="seite">Bij de eerste start: instellen</h2>
+<ol>
+  <li><b>Je gegevens:</b> naam, adres, telefoon en e-mail. Ze staan bovenaan elke export.</li>
+  <li><b>Je voertuig:</b> naam (bijv. „VW Golf”), kenteken en de tellerstand van vandaag. Hier kies je ook of de teller
+      <b>kilometers of mijlen</b> aangeeft en in welke <b>valuta</b> (€, £, $, kr, CHF) een vergoeding wordt uitbetaald.</li>
+  <li><b>Wachtwoord:</b> minstens 6 tekens. Daarmee open je voortaan de StreckenStick.</li>
+</ol>
+<p>De <b>taal</b> (Nederlands, Engels, Duits, Zweeds) kies je op elk moment in het menu rechtsboven.
+Bij de eerste start volgt de StreckenStick de taal van je browser.</p>
+<div class="kasten warn">
+  Daarna toont de StreckenStick een <b>herstelcode</b> (bijv. <code>AB3D-7KMN-Q2RT</code>).
+  <b>Druk hem af of schrijf hem op</b> en bewaar hem niet bij de stick. Met deze code stel je een nieuw wachtwoord in
+  als je het vergeten bent.
+</div>
+
+<h2>Een rit invoeren</h2>
+<ol>
+  <li>Kies <b>datum, voertuig en categorie</b> (bijv. Vrijwilligerswerk, Zakelijk, Privé).</li>
+  <li>Vul <b>start en bestemming</b> in. Plaatsen die je eerder hebt gebruikt, worden voorgesteld.</li>
+  <li><b>Afstand</b>: ofwel de gereden kilometers (of mijlen), ofwel de tellerstand bij start en einde.
+      De begintellerstand wordt uit de vorige rit voorgesteld.</li>
+  <li>Vul het <b>doel</b> in (bijv. „bestuursvergadering”) en eventueel een <b>notitie</b>.</li>
+  <li>Klik op <b>Rit opslaan</b>.</li>
+</ol>
+<h3>Hulpmiddelen</h3>
+<ul>
+  <li><b>🔍 Adres zoeken:</b> typ straat, huisnummer en plaats, klik op 🔍 en kies het adres.
+      Daarna mag je de tekst hernoemen, bijv. in „Thuis”. Zijn start en bestemming zo gekozen, dan stelt de StreckenStick
+      de afstand volgens de kaart voor (internet nodig).</li>
+  <li><b>🗺 Route in Google Maps</b> toont de route in je browser.</li>
+  <li><b>Terugrit</b> bij een opgeslagen rit vult het formulier met omgewisselde start en bestemming.</li>
+  <li><b>★ Favorieten</b> voor routes die je vaak rijdt: één keer aanmaken met „Als favoriet bewaren”, later bovenaan aantikken.</li>
+  <li><b>Controle op gaten:</b> past de tellerstand niet bij de vorige rit, dan vraagt de StreckenStick het na. Je kunt toch opslaan.</li>
+</ul>
+
+<h2>Overzicht en export</h2>
+<p>Onder <b>Overzicht &amp; export</b> kies je periode, voertuig en categorie. Je ziet de totalen per maand en per
+categorie en alle ritten. Ritten kun je daar ook wijzigen of verwijderen.</p>
+<table>
+  <tr><th>Knop</th><th>Resultaat</th></tr>
+  <tr><td><b>🖨 Afdrukken</b></td><td>drukt de selectie direct af, opgebouwd zoals de pdf</td></tr>
+  <tr><td><b>PDF</b></td><td>om op te slaan en in te leveren, met je gegevens, overzicht en handtekeningregel</td></tr>
+  <tr><td><b>Excel (XLSX)</b></td><td>spreadsheet voor Microsoft Excel of Numbers</td></tr>
+  <tr><td><b>LibreOffice (ODS)</b></td><td>spreadsheet voor LibreOffice of OpenOffice</td></tr>
+  <tr><td><b>CSV</b></td><td>eenvoudig tekstbestand, bijv. voor andere programma's</td></tr>
+  <tr><td><b>✉ Per e-mail versturen</b></td><td>verstuurt de selectie als bijlage (zie „E-mail versturen”)</td></tr>
+</table>
+<p>De bestanden komen in de map Downloads van je browser. Bij afdrukken opent het afdrukvenster van de browser;
+daar kun je ook „Opslaan als pdf” kiezen. Exports gebruiken de taal die op dat moment is gekozen.</p>
+
+<h2 class="seite">Instellingen</h2>
+<ul>
+  <li><b>Persoonlijke gegevens</b> wijzigen.</li>
+  <li><b>Taal, eenheid en valuta:</b> kilometers of mijlen; €, £, $, kr of CHF. Bij het wisselen van eenheid worden
+      al ingevoerde waarden <b>niet omgerekend</b>; ze gelden daarna gewoon in de nieuwe eenheid.</li>
+  <li><b>Voertuigen:</b> meer toevoegen, bewerken of als „niet meer in gebruik” markeren.</li>
+  <li><b>Categorieën</b> toevoegen, hernoemen of verwijderen (alleen als geen rit ze gebruikt).</li>
+  <li><b>Kilometervergoeding:</b> toont het vergoedingsbedrag in overzicht en export, bijv. € 0,23 per km.</li>
+  <li><b>Wachtwoord wijzigen</b> en een nieuwe herstelcode maken.</li>
+  <li><b>Ritten importeren</b> uit een CSV-bestand, bijv. uit de CSV-export van een andere rittenregistratie.
+      De StreckenStick herkent zijn eigen exports in alle vier talen.</li>
+</ul>
+
+<h2>E-mail versturen (optioneel)</h2>
+<p>De StreckenStick kan exports direct per e-mail versturen en je een code sturen als je je wachtwoord vergeten bent.
+Hij verstuurt via je eigen mailbox:</p>
+<ol>
+  <li>Kies onder <b>Instellingen → E-mail versturen</b> je provider (Gmail, iCloud, Yahoo …) of „Andere provider”
+      en vul de SMTP-server en poort van je provider in.</li>
+  <li>Vul gebruikersnaam (meestal je e-mailadres) en wachtwoord in. Gmail, iCloud, Yahoo en sommige andere vragen om een
+      apart <b>app-wachtwoord</b>, dat je in de beveiligingsinstellingen van je mailbox aanmaakt.</li>
+  <li>Klik op <b>Opslaan</b> en controleer met <b>Testmail naar mij</b>.</li>
+</ol>
+<p>Zonder ingestelde e-mail slaat „Per e-mail versturen” het bestand op en opent je mailprogramma. Je voegt de bijlage
+dan zelf toe.</p>
+<div class="kasten warn">Het mailwachtwoord wordt op de stick opgeslagen. Verwijder de toegang met <b>Toegang verwijderen</b>
+voordat je de stick doorgeeft.</div>
+
+<h2>Wachtwoord vergeten</h2>
+<p>Klik op de inlogpagina op <b>Wachtwoord vergeten?</b>. Vul dan de <b>herstelcode</b> in of vraag, als e-mail versturen
+is ingesteld, een <b>code per e-mail</b> aan (15 minuten geldig). Stel daarna een nieuw wachtwoord in. Je krijgt dan een
+nieuwe herstelcode; de oude geldt niet meer.</p>
+
+<h2 class="seite">Back-ups</h2>
+<ul>
+  <li>Bij elke start maakt de StreckenStick automatisch een back-up in de map <span class="datei">Daten/Sicherungen</span>.
+      De laatste 10 blijven bewaard. Met <b>Nu back-up maken</b> kan het ook tussendoor.</li>
+  <li>Een USB-stick kan kwijtraken of kapotgaan. Kopieer daarom af en toe de hele map <span class="datei">Daten</span>
+      naar je computer, bijvoorbeeld na elke export.</li>
+  <li><b>Terugzetten:</b> sluit de StreckenStick af, hernoem het bestand <span class="datei">Daten/fahrtenbuch.sqlite</span>
+      en kopieer de gewenste back-up uit <span class="datei">Daten/Sicherungen</span> als <span class="datei">fahrtenbuch.sqlite</span>
+      naar de map <span class="datei">Daten</span>.</li>
+</ul>
+
+<h2>De stick doorgeven</h2>
+<p>De StreckenStick is vrije software. Je mag hem gratis aan anderen doorgeven.</p>
+<ul>
+  <li><b>Lege stick voor iemand anders:</b> kopieer alles behalve de map <span class="datei">Daten</span> naar een nieuwe
+      stick. Bij de eerste start begint het instellen opnieuw.</li>
+  <li><b>Nieuwe stick voor jezelf:</b> kopieer de hele inhoud inclusief <span class="datei">Daten</span>.</li>
+  <li>Om de stick op Mac en Windows te kunnen lezen en beschrijven, moet hij als <b>exFAT</b> geformatteerd zijn
+      (bij nieuwe sticks meestal al zo).</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>Je ritten en persoonlijke gegevens blijven op de stick. De StreckenStick heeft geen online account en stuurt geen
+gegevens naar de auteur. Hij gaat alleen online als jij dat doet:</p>
+<ul>
+  <li>bij <b>adres zoeken</b> (zoektekst naar Nominatim/OpenStreetMap) en bij de <b>afstandssuggestie</b> (coördinaten naar OSRM),</li>
+  <li>bij <b>Route in Google Maps</b> (start en bestemming naar Google),</li>
+  <li>bij <b>e-mail versturen</b> via je eigen mailbox.</li>
+</ul>
+<p>De gegevens op de stick zijn niet versleuteld. Het wachtwoord beschermt tegen nieuwsgierige blikken, maar niet tegen iemand
+die de stick meeneemt en het databasebestand met andere programma's opent.</p>
+
+<h2>Als iets niet lukt</h2>
+<table>
+  <tr><th>Probleem</th><th>Oplossing</th></tr>
+  <tr><td>De browser opent niet</td><td>Vul het adres uit het tekstvenster (bijv. <code>http://127.0.0.1:52665/</code>) in de browser in.</td></tr>
+  <tr><td>„De StreckenStick draait niet meer”</td><td>Het tekstvenster is gesloten of de StreckenStick heeft zichzelf na 20 minuten afgesloten. Start hem gewoon opnieuw.</td></tr>
+  <tr><td>„In deze map kan niet worden geschreven”</td><td>De stick is tegen schrijven beveiligd (schuifje?) of vol.</td></tr>
+  <tr><td>Adres zoeken of afstandssuggestie werkt niet</td><td>Geen internetverbinding. Vul de afstand gewoon zelf in.</td></tr>
+  <tr><td>Testmail mislukt</td><td>Controleer gebruikersnaam en (app-)wachtwoord; sta bij je provider verzenden via SMTP toe.</td></tr>
+  <tr><td>Mac: bestand „beschadigd” of „kan niet worden geopend”</td><td>Zie het kader „De allereerste keer” op pagina 1.</td></tr>
+</table>
+
+<h2>Over de StreckenStick</h2>
+<p>Auteur: Jörg Steinhäuser · Vrije software onder de MIT-licentie, zie <span class="datei">LIZENZ.txt</span>.<br>
+Van dezelfde auteur: <b>ValuSafe</b>, het inventarisbeheer voor huishouden en verzekering – https://valusafe.palindrom.de</p>
+<p class="klein">Bevat PHP (PHP License) en andere vrije onderdelen, zie <span class="datei">System/DRITTANBIETER.txt</span>.
+Kaartgegevens © OpenStreetMap-bijdragers (ODbL). Deze software wordt zonder enige garantie geleverd.</p>
+
+</body>
+</html>

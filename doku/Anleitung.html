@@ -25,7 +25,7 @@
 <body>
 
 <h1>🚗 StreckenStick</h1>
-<p class="unter">Das Fahrtenbuch zum Mitnehmen · Anleitung · Version 1.0 · für Mac und Windows</p>
+<p class="unter">Das Fahrtenbuch zum Mitnehmen · Anleitung · Version 1.2 · für Mac und Windows</p>
 
 <p>Mit dem StreckenStick hältst du deine Fahrten mit dem eigenen Auto fest, zum Beispiel für ein Ehrenamt,
 die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft direkt vom USB-Stick. Du musst nichts
@@ -35,7 +35,7 @@ installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben 
 <table>
   <tr><td class="datei">StreckenStick starten (Mac).command</td><td>Doppelklick startet den StreckenStick auf dem Mac</td></tr>
   <tr><td class="datei">StreckenStick starten (Windows).bat</td><td>Doppelklick startet den StreckenStick unter Windows</td></tr>
-  <tr><td class="datei">Anleitung.pdf</td><td>diese Anleitung</td></tr>
+  <tr><td class="datei">Anleitung.pdf</td><td>diese Anleitung (dazu dieselbe Anleitung auf Englisch, Niederländisch und Schwedisch)</td></tr>
   <tr><td class="datei">LIZENZ.txt</td><td>Lizenz (MIT, freie Software)</td></tr>
   <tr><td class="datei">Daten</td><td>deine Fahrten und die Sicherungen (entsteht beim ersten Start)</td></tr>
   <tr><td class="datei">System</td><td>das Programm selbst – bitte nichts darin ändern</td></tr>
@@ -87,9 +87,13 @@ installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben 
 <h2 class="seite">Beim ersten Start: Einrichtung</h2>
 <ol>
   <li><b>Deine Angaben:</b> Name, Anschrift, Telefon und E-Mail. Sie stehen oben auf jedem Export.</li>
-  <li><b>Dein Fahrzeug:</b> Bezeichnung (z. B. „VW Golf“), Kennzeichen und der heutige Tachostand.</li>
+  <li><b>Dein Fahrzeug:</b> Bezeichnung (z. B. „VW Golf“), Kennzeichen und der heutige Tachostand. Hier wählst du auch,
+      ob der Tacho <b>Kilometer oder Meilen</b> zeigt und in welcher <b>Währung</b> (€, £, $, kr, CHF) eine Pauschale
+      abgerechnet wird.</li>
   <li><b>Passwort:</b> mindestens 6 Zeichen. Damit öffnest du künftig den StreckenStick.</li>
 </ol>
+<p>Die <b>Sprache</b> (Deutsch, Englisch, Niederländisch, Schwedisch) wählst du jederzeit oben rechts im Menü.
+Beim ersten Start richtet sich der StreckenStick nach der Sprache deines Browsers.</p>
 <div class="kasten warn">
   Danach zeigt der StreckenStick einen <b>Wiederherstellungs-Code</b> (z. B. <code>AB3D-7KMN-Q2RT</code>).
   Bitte <b>ausdrucken oder aufschreiben</b> und nicht beim Stick aufbewahren. Mit dem Code legst du ein neues
@@ -100,7 +104,7 @@ installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben 
 <ol>
   <li><b>Datum, Fahrzeug, Kategorie</b> wählen (z. B. Ehrenamt, Dienstlich, Privat).</li>
   <li><b>Start und Ziel</b> eintragen. Bereits benutzte Orte werden vorgeschlagen.</li>
-  <li><b>Kilometer</b>: entweder die gefahrenen km oder Tachostand am Start und am Ende. Der Start-Tachostand wird
+  <li><b>Strecke</b>: entweder die gefahrenen km (bzw. Meilen) oder Tachostand am Start und am Ende. Der Start-Tachostand wird
       aus der letzten Fahrt vorgeschlagen.</li>
   <li><b>Zweck</b> (z. B. „Vorstandssitzung“) und auf Wunsch eine <b>Notiz</b>.</li>
   <li><b>Fahrt speichern</b>.</li>
@@ -109,7 +113,7 @@ installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben 
 <ul>
   <li><b>🔍 Adresssuche:</b> Straße, Hausnummer und Ort eintippen, dann auf 🔍 klicken und die Adresse wählen.
       Danach darfst du den Text umbenennen, z. B. in „Zuhause“. Sind Start und Ziel so gewählt, schlägt der StreckenStick
-      die Kilometer laut Karte vor (Internet nötig).</li>
+      die Strecke laut Karte vor (Internet nötig).</li>
   <li><b>🗺 Route in Google Maps</b> zeigt die Strecke im Browser.</li>
   <li><b>Rückfahrt</b> bei einer gespeicherten Fahrt füllt das Formular mit vertauschtem Start und Ziel.</li>
   <li><b>★ Favoriten</b> für Strecken, die du oft fährst: einmal mit „Als Favorit merken“ anlegen, später oben antippen.</li>
@@ -136,7 +140,9 @@ dort kannst du auch „Als PDF sichern“ wählen.</p>
   <li><b>Persönliche Daten</b> ändern.</li>
   <li><b>Fahrzeuge:</b> weitere anlegen, bearbeiten oder als „nicht mehr in Gebrauch“ markieren.</li>
   <li><b>Kategorien</b> anlegen, umbenennen oder löschen (nur wenn keine Fahrt sie nutzt).</li>
-  <li><b>Kilometerpauschale:</b> zeigt in Übersicht und Export den Erstattungsbetrag, z. B. 0,30 € pro km.</li>
+  <li><b>Sprache, Einheit und Währung:</b> Kilometer oder Meilen, €, £, $, kr oder CHF. Beim Wechsel der Einheit werden
+      bereits erfasste Werte <b>nicht umgerechnet</b>, sie gelten danach einfach in der neuen Einheit.</li>
+  <li><b>Kilometerpauschale</b> (bzw. Meilenpauschale): zeigt in Übersicht und Export den Erstattungsbetrag, z. B. 0,30 € pro km.</li>
   <li><b>Passwort ändern</b> und einen neuen Wiederherstellungs-Code erzeugen.</li>
   <li><b>Fahrten importieren</b> aus einer CSV-Datei, z. B. aus dem CSV-Export eines anderen Fahrtenbuchs.</li>
 </ul>
@@ -186,7 +192,7 @@ neues Passwort festlegen. Du bekommst dabei einen neuen Wiederherstellungs-Code,
 <p>Deine Fahrten und persönlichen Daten bleiben auf dem Stick. Der StreckenStick hat kein Konto im Internet und schickt keine
 Daten an den Autor. Ins Internet geht es nur, wenn du es auslöst:</p>
 <ul>
-  <li>bei der <b>Adresssuche</b> (Suchtext an Nominatim/OpenStreetMap) und beim <b>km-Vorschlag</b> (Koordinaten an OSRM),</li>
+  <li>bei der <b>Adresssuche</b> (Suchtext an Nominatim/OpenStreetMap) und beim <b>Streckenvorschlag</b> (Koordinaten an OSRM),</li>
   <li>bei <b>Route in Google Maps</b> (Start und Ziel an Google),</li>
   <li>beim <b>E-Mail-Versand</b> über dein eigenes Postfach.</li>
 </ul>
@@ -199,7 +205,7 @@ der den Stick mitnimmt und die Datenbank-Datei mit anderen Programmen öffnet.</
   <tr><td>Der Browser öffnet sich nicht</td><td>Die Adresse aus dem Textfenster (z. B. <code>http://127.0.0.1:52665/</code>) im Browser eingeben.</td></tr>
   <tr><td>„Der StreckenStick läuft nicht mehr“</td><td>Das Textfenster wurde geschlossen oder der StreckenStick hat sich nach 20 Minuten beendet. Einfach neu starten.</td></tr>
   <tr><td>„Auf den Stick kann nicht geschrieben werden“</td><td>Stick schreibgeschützt (Schiebeschalter?) oder voll.</td></tr>
-  <tr><td>Adresssuche oder km-Vorschlag geht nicht</td><td>Keine Internetverbindung. Kilometer einfach selbst eintragen.</td></tr>
+  <tr><td>Adresssuche oder Streckenvorschlag geht nicht</td><td>Keine Internetverbindung. Die Strecke einfach selbst eintragen.</td></tr>
   <tr><td>Test-Mail schlägt fehl</td><td>Benutzername und (App-)Passwort prüfen; beim Anbieter SMTP-Versand erlauben.</td></tr>
   <tr><td>Mac: Datei „beschädigt“ oder „kann nicht geöffnet werden“</td><td>Siehe Kasten „Beim allerersten Start“ auf Seite 1.</td></tr>
 </table>

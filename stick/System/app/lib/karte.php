@@ -27,7 +27,7 @@ function karte_abruf(string $url): ?array
     $ctx = stream_context_create([
         'http' => [
             'method' => 'GET',
-            'header' => 'User-Agent: ' . APP_NAME . '/' . APP_VERSION . " (privat)\r\nAccept-Language: de\r\n",
+            'header' => 'User-Agent: ' . APP_NAME . '/' . APP_VERSION . " (privat)\r\nAccept-Language: " . sprache() . "\r\n",
             'timeout' => 8,
             'ignore_errors' => true,
         ],
@@ -65,10 +65,10 @@ function adressen_suchen(string $text): ?array
     if (mb_strlen($text) < 3) {
         return [];
     }
-    $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query([
+    $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query(array_filter([
         'q' => mb_substr($text, 0, 150), 'format' => 'jsonv2', 'addressdetails' => 1, 'limit' => 8,
-        'countrycodes' => einstellung('karte_laender', 'de,at,ch') ?: 'de,at,ch', 'accept-language' => 'de',
-    ]);
+        'countrycodes' => einstellung('karte_laender') ?: (sprache() === 'de' ? 'de,at,ch' : ''), 'accept-language' => sprache(),
+    ], fn($w) => $w !== ''));
     $daten = karte_abruf($url);
     if ($daten === null) {
         return null;
@@ -96,11 +96,15 @@ function adressen_suchen(string $text): ?array
     return array_values($liste);
 }
 
+/** Streckenlaenge in der eingestellten Einheit (km oder Meilen). */
 function strecke_km(float $lat1, float $lon1, float $lat2, float $lon2): ?float
 {
     $url = sprintf('https://router.project-osrm.org/route/v1/driving/%.5F,%.5F;%.5F,%.5F?overview=false', $lon1, $lat1, $lon2, $lat2);
     $m = karte_abruf($url)['routes'][0]['distance'] ?? null;
-    return is_numeric($m) ? round($m / 1000, 1) : null;
+    if (!is_numeric($m)) {
+        return null;
+    }
+    return round($m / (einheit() === 'mi' ? 1609.344 : 1000), 1);
 }
 
 function orte(): array

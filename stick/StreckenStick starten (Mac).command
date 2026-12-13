@@ -6,4 +6,3 @@ clear
 xattr -dr com.apple.quarantine System "StreckenStick starten (Mac).command" 2>/dev/null
 chmod +x System/php-mac/php 2>/dev/null
 System/php-mac/php -n System/start.php
-echo "Dieses Fenster kann jetzt geschlossen werden."

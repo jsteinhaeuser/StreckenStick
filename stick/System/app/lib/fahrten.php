@@ -8,29 +8,27 @@ declare(strict_types=1);
 
 final class Eingabefehler extends RuntimeException {}
 
-function zahl_oder_null(mixed $w): ?float
+/** Zahl aus der Eingabe; Texte wie "45.120" oder "24,5" liest zahl_lesen() mit dem Dezimalzeichen $dez. */
+function zahl_oder_null(mixed $w, ?string $dez = null): ?float
 {
     if ($w === null || $w === '') {
         return null;
     }
-    if (is_string($w)) {
-        $w = str_replace([' ', "\u{00A0}"], '', $w);
-        // deutsche Schreibweise: 45.810,5 -> 45810.5
-        if (str_contains($w, ',')) {
-            $w = str_replace(['.', ','], ['', '.'], $w);
-        }
+    if (is_int($w) || is_float($w)) {
+        return round((float) $w, 1);
     }
-    if (!is_numeric($w)) {
-        throw new Eingabefehler('Ungültige Zahl: ' . (string) $w);
+    $z = zahl_lesen((string) $w, $dez);
+    if ($z === null) {
+        throw new Eingabefehler(t('Ungültige Zahl: {wert}', ['wert' => (string) $w]));
     }
-    return round((float) $w, 1);
+    return round($z, 1);
 }
 
 function datum_pruefen(mixed $d): string
 {
     $d = (string) $d;
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-        throw new Eingabefehler('Ungültiges Datum.');
+        throw new Eingabefehler(t('Ungültiges Datum.'));
     }
     return $d;
 }
@@ -55,7 +53,7 @@ function fahrzeug_speichern(array $f): int
 {
     $bez = text_bereinigen($f['bezeichnung'] ?? '', 80);
     if ($bez === '') {
-        throw new Eingabefehler('Bitte eine Bezeichnung für das Fahrzeug angeben, z. B. „VW Golf“.');
+        throw new Eingabefehler(t('Bitte eine Bezeichnung für das Fahrzeug angeben, z. B. „VW Golf“.'));
     }
     $kz = mb_strtoupper(text_bereinigen($f['kennzeichen'] ?? '', 20));
     $tacho = zahl_oder_null($f['tacho_beginn'] ?? null);
@@ -76,10 +74,10 @@ function fahrzeug_loeschen(int $id): void
     $st = db()->prepare('SELECT COUNT(*) FROM fahrten WHERE fahrzeug_id = ?');
     $st->execute([$id]);
     if ((int) $st->fetchColumn() > 0) {
-        throw new Eingabefehler('Zu diesem Fahrzeug gibt es Fahrten. Statt zu löschen: als „nicht mehr in Gebrauch“ markieren.');
+        throw new Eingabefehler(t('Zu diesem Fahrzeug gibt es Fahrten. Statt zu löschen: als „nicht mehr in Gebrauch“ markieren.'));
     }
     if ((int) db()->query('SELECT COUNT(*) FROM fahrzeuge')->fetchColumn() <= 1) {
-        throw new Eingabefehler('Mindestens ein Fahrzeug muss bleiben.');
+        throw new Eingabefehler(t('Mindestens ein Fahrzeug muss bleiben.'));
     }
     db()->prepare('DELETE FROM fahrzeuge WHERE id = ?')->execute([$id]);
 }
@@ -117,7 +115,7 @@ function kategorie_speichern(array $k): void
 {
     $name = text_bereinigen($k['name'] ?? '', 40);
     if ($name === '') {
-        throw new Eingabefehler('Bitte einen Namen für die Kategorie angeben.');
+        throw new Eingabefehler(t('Bitte einen Namen für die Kategorie angeben.'));
     }
     $id = (int) ($k['id'] ?? 0);
     try {
@@ -128,7 +126,7 @@ function kategorie_speichern(array $k): void
             db()->prepare('INSERT INTO kategorien (name, reihenfolge) VALUES (?, ?)')->execute([$name, $max + 1]);
         }
     } catch (PDOException $e) {
-        throw new Eingabefehler('Diese Kategorie gibt es schon.');
+        throw new Eingabefehler(t('Diese Kategorie gibt es schon.'));
     }
 }
 
@@ -137,7 +135,7 @@ function kategorie_loeschen(int $id): void
     $st = db()->prepare('SELECT COUNT(*) FROM fahrten WHERE kategorie_id = ?');
     $st->execute([$id]);
     if ((int) $st->fetchColumn() > 0) {
-        throw new Eingabefehler('Diese Kategorie wird von Fahrten verwendet und kann nicht gelöscht werden.');
+        throw new Eingabefehler(t('Diese Kategorie wird von Fahrten verwendet und kann nicht gelöscht werden.'));
     }
     db()->prepare('DELETE FROM kategorien WHERE id = ?')->execute([$id]);
     db()->prepare('UPDATE favoriten SET kategorie_id = NULL WHERE kategorie_id = ?')->execute([$id]);
@@ -148,7 +146,7 @@ function kategorie_loeschen(int $id): void
 function fahrt_pruefen(mixed $f): array
 {
     if (!is_array($f)) {
-        throw new Eingabefehler('Ungültige Fahrt.');
+        throw new Eingabefehler(t('Ungültige Fahrt.'));
     }
     $id = (string) ($f['id'] ?? '');
     if (!preg_match('/^[A-Za-z0-9-]{8,64}$/', $id)) {
@@ -158,7 +156,7 @@ function fahrt_pruefen(mixed $f): array
     $st = db()->prepare('SELECT 1 FROM fahrzeuge WHERE id = ?');
     $st->execute([$fz]);
     if (!$st->fetchColumn()) {
-        throw new Eingabefehler('Bitte ein Fahrzeug wählen.');
+        throw new Eingabefehler(t('Bitte ein Fahrzeug wählen.'));
     }
     $kat = (int) ($f['kategorie_id'] ?? 0);
     if ($kat > 0) {
@@ -171,7 +169,7 @@ function fahrt_pruefen(mixed $f): array
     $pflicht = static function (string $feld, string $name, int $max) use ($f): string {
         $w = text_bereinigen($f[$feld] ?? '', $max);
         if ($w === '') {
-            throw new Eingabefehler($name . ' fehlt.');
+            throw new Eingabefehler(t('{feld} fehlt.', ['feld' => t($name)]));
         }
         return str_replace("\n", ' ', $w);
     };
@@ -179,14 +177,15 @@ function fahrt_pruefen(mixed $f): array
     $kmEnde = zahl_oder_null($f['km_ende'] ?? null);
     if ($kmStart !== null || $kmEnde !== null) {
         if ($kmStart === null || $kmEnde === null || $kmStart < 0 || $kmEnde <= $kmStart) {
-            throw new Eingabefehler('Tachostand: Ende muss größer als Start sein.');
+            throw new Eingabefehler(t('Tachostand: Ende muss größer als Start sein.'));
         }
         $km = round($kmEnde - $kmStart, 1);
     } else {
         $km = zahl_oder_null($f['km'] ?? null);
     }
     if ($km === null || $km <= 0 || $km > 5000) {
-        throw new Eingabefehler('Bitte gültige Kilometer angeben (0,1 bis 5.000).');
+        throw new Eingabefehler(t('Bitte eine gültige Strecke angeben ({von} bis {bis} {e}).',
+            ['von' => zahl_text(0.1), 'bis' => zahl_text(5000, 0)]));
     }
     return [
         'id' => $id,
@@ -241,10 +240,16 @@ function tacho_luecke(array $f): ?string
     if (abs($diff) < 0.05) {
         return null;
     }
-    $wann = $vor['datum'] ? 'der Fahrt vom ' . datum_de($vor['datum']) : 'dem Anfangsstand';
+    $p = ['tacho' => zahl_text((float) $vor['km_ende']), 'diff' => zahl_text(abs($diff))];
+    if ($vor['datum']) {
+        $p['datum'] = datum_text($vor['datum']);
+        return $diff > 0
+            ? t('Seit der Fahrt vom {datum} (Tacho {tacho}) fehlen {diff} {e}.', $p)
+            : t('Der Start-Tachostand liegt {diff} {e} unter dem Ende der Fahrt vom {datum} ({tacho}).', $p);
+    }
     return $diff > 0
-        ? sprintf('Seit %s (Tacho %s) fehlen %s km.', $wann, km_de((float) $vor['km_ende']), km_de($diff))
-        : sprintf('Der Start-Tachostand liegt %s km unter dem Ende %s (%s).', km_de(-$diff), $wann, km_de((float) $vor['km_ende']));
+        ? t('Seit dem Anfangsstand (Tacho {tacho}) fehlen {diff} {e}.', $p)
+        : t('Der Start-Tachostand liegt {diff} {e} unter dem Anfangsstand ({tacho}).', $p);
 }
 
 function fahrt_loeschen(string $id): void
@@ -300,7 +305,7 @@ function auswertung(array $fahrten): array
     foreach ($fahrten as $f) {
         $erg['km'] += $f['km'];
         foreach ([['monate', substr($f['datum'], 0, 7)],
-                  ['kategorien', $f['kategorie'] !== '' ? $f['kategorie'] : 'ohne Kategorie'],
+                  ['kategorien', $f['kategorie'] !== '' ? $f['kategorie'] : t('ohne Kategorie')],
                   ['fahrzeuge', $f['fahrzeug'] . ($f['kennzeichen'] !== '' ? ' (' . $f['kennzeichen'] . ')' : '')]] as [$gruppe, $schl]) {
             $erg[$gruppe][$schl] ??= ['anzahl' => 0, 'km' => 0.0];
             $erg[$gruppe][$schl]['anzahl']++;
@@ -332,7 +337,7 @@ function favorit_speichern(array $f): void
     $start = text_bereinigen($f['start'] ?? '', 200);
     $ziel = text_bereinigen($f['ziel'] ?? '', 200);
     if ($start === '' || $ziel === '') {
-        throw new Eingabefehler('Für einen Favoriten bitte Start und Ziel angeben.');
+        throw new Eingabefehler(t('Für einen Favoriten bitte Start und Ziel angeben.'));
     }
     $name = text_bereinigen($f['name'] ?? '', 60);
     if ($name === '') {
@@ -368,44 +373,40 @@ function csv_importieren(string $inhalt, int $fahrzeugId, ?int $kategorieId): ar
         $inhalt = mb_convert_encoding($inhalt, 'UTF-8', 'Windows-1252');
     }
     $zeilen = preg_split('/\r\n|\n|\r/', $inhalt) ?: [];
-    // Kopfzeile suchen (die Zeile, die "Datum" enthaelt)
+    $namen = import_spaltennamen();
+    // Kopfzeile suchen: die Zeile mit einer Zelle "Datum" (oder "Date" usw.)
     $kopf = null;
     $trenner = ';';
     while ($zeilen) {
         $z = array_shift($zeilen);
-        if (stripos($z, 'datum') !== false) {
-            $trenner = substr_count($z, ';') >= substr_count($z, ',') ? ';' : ',';
-            $kopf = array_map(fn($s) => mb_strtolower(trim($s)), str_getcsv($z, $trenner, '"', ''));
+        $t = substr_count($z, ';') >= substr_count($z, ',') ? ';' : ',';
+        $zellen = array_map(fn($s) => mb_strtolower(trim((string) $s)), str_getcsv($z, $t, '"', ''));
+        if (array_intersect($zellen, array_keys($namen['datum']))) {
+            $trenner = $t;
+            $kopf = $zellen;
             break;
         }
     }
     if ($kopf === null) {
-        throw new Eingabefehler('In der Datei wurde keine Kopfzeile mit „Datum“ gefunden.');
+        throw new Eingabefehler(t('In der Datei wurde keine Kopfzeile mit „Datum“ gefunden.'));
     }
-    $spalte = static function (array $namen) use ($kopf): ?int {
+    $sp = [];
+    $dez = ',';
+    foreach ($namen as $feld => $varianten) {
+        $sp[$feld] = null;
         foreach ($kopf as $i => $k) {
-            foreach ($namen as $n) {
-                if ($k === $n) {
-                    return $i;
+            if (isset($varianten[$k])) {
+                $sp[$feld] = $i;
+                if ($feld === 'datum') {
+                    $dez = $varianten[$k]; // Dezimalzeichen der Sprache, in der die Datei geschrieben ist
                 }
+                break;
             }
         }
-        return null;
-    };
-    $sp = [
-        'datum' => $spalte(['datum']),
-        'start' => $spalte(['start']),
-        'ziel' => $spalte(['ziel']),
-        'km_start' => $spalte(['tacho start', 'km-start', 'km start']),
-        'km_ende' => $spalte(['tacho ende', 'km-ende', 'km ende']),
-        'km' => $spalte(['kilometer', 'km']),
-        'zweck' => $spalte(['zweck', 'zweck / anlass']),
-        'kategorie' => $spalte(['kategorie']),
-        'notiz' => $spalte(['notiz']),
-    ];
-    foreach (['datum', 'start', 'ziel', 'km', 'zweck'] as $p) {
+    }
+    foreach (['datum' => 'Datum', 'start' => 'Start', 'ziel' => 'Ziel', 'km' => 'Kilometer', 'zweck' => 'Zweck'] as $p => $name) {
         if ($sp[$p] === null) {
-            throw new Eingabefehler('Spalte „' . ucfirst($p) . '“ fehlt in der Datei.');
+            throw new Eingabefehler(t('Spalte „{name}“ fehlt in der Datei.', ['name' => t($name)]));
         }
     }
     $katNachName = [];
@@ -423,13 +424,11 @@ function csv_importieren(string $inhalt, int $fahrzeugId, ?int $kategorieId): ar
         $w = str_getcsv($z, $trenner, '"', '');
         $hole = fn(?int $i) => $i === null ? '' : trim((string) ($w[$i] ?? ''));
         $datum = $hole($sp['datum']);
-        if (!preg_match('/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/', $datum, $m)) {
-            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $datum)) {
-                $weg++; // Summenzeilen u. Ae.
-                continue;
-            }
-        } else {
+        if (preg_match('#^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$#', $datum, $m)) {
             $datum = sprintf('%04d-%02d-%02d', $m[3], $m[2], $m[1]);
+        } elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $datum)) {
+            $weg++; // Summenzeilen u. Ae.
+            continue;
         }
         $kat = $kategorieId;
         $katName = mb_strtolower($hole($sp['kategorie']));
@@ -440,8 +439,8 @@ function csv_importieren(string $inhalt, int $fahrzeugId, ?int $kategorieId): ar
             $f = fahrt_pruefen([
                 'datum' => $datum, 'fahrzeug_id' => $fahrzeugId, 'kategorie_id' => $kat,
                 'start' => $hole($sp['start']), 'ziel' => $hole($sp['ziel']),
-                'km_start' => $hole($sp['km_start']), 'km_ende' => $hole($sp['km_ende']),
-                'km' => $hole($sp['km']), 'zweck' => $hole($sp['zweck']), 'notiz' => $hole($sp['notiz']),
+                'km_start' => zahl_oder_null($hole($sp['km_start']), $dez), 'km_ende' => zahl_oder_null($hole($sp['km_ende']), $dez),
+                'km' => zahl_oder_null($hole($sp['km']), $dez), 'zweck' => $hole($sp['zweck']), 'notiz' => $hole($sp['notiz']),
             ]);
             // Doppelte vermeiden: gleiche Fahrt (Datum, Start, Ziel, km, Fahrzeug) schon vorhanden?
             $st = db()->prepare('SELECT 1 FROM fahrten WHERE datum=? AND start=? AND ziel=? AND km=? AND fahrzeug_id=?');
@@ -453,11 +452,55 @@ function csv_importieren(string $inhalt, int $fahrzeugId, ?int $kategorieId): ar
             fahrt_speichern($f);
             $ok++;
         } catch (Eingabefehler $e) {
-            $fehler[] = 'Zeile ' . ($nr + 2) . ': ' . $e->getMessage();
+            $fehler[] = t('Zeile {nr}', ['nr' => $nr + 2]) . ': ' . $e->getMessage();
         }
     }
     db()->commit();
     return ['importiert' => $ok, 'uebersprungen' => $weg, 'fehler' => array_slice($fehler, 0, 20)];
+}
+
+/**
+ * Spaltennamen fuer den Import in allen Sprachen: feld => [name in Kleinbuchstaben => Dezimalzeichen der Sprache].
+ * Dazu aeltere Namen (NAS-Version) und kurze Varianten.
+ */
+function import_spaltennamen(): array
+{
+    $felder = ['datum' => ['Datum'], 'start' => ['Start'], 'ziel' => ['Ziel'], 'km_start' => ['Tacho Start'],
+        'km_ende' => ['Tacho Ende'], 'km' => ['Kilometer', 'Meilen'], 'zweck' => ['Zweck'], 'kategorie' => ['Kategorie'],
+        'notiz' => ['Notiz']];
+    $extra = ['km_start' => ['km-start', 'km start'], 'km_ende' => ['km-ende', 'km ende'], 'km' => ['km', 'mi'],
+        'zweck' => ['zweck / anlass']];
+    $alt = sprache();
+    $namen = [];
+    foreach (array_keys(SPRACHEN) as $sp) {
+        sprache($sp);
+        $dez = (string) sprach_meta('dez');
+        foreach ($felder as $feld => $keys) {
+            foreach ($keys as $k) {
+                $namen[$feld][mb_strtolower(t($k))] ??= $dez;
+            }
+        }
+    }
+    sprache($alt);
+    foreach ($extra as $feld => $l) {
+        foreach ($l as $n) {
+            $namen[$feld][$n] ??= ',';
+        }
+    }
+    return $namen;
+}
+
+/** Standard-Kategorien der Ersteinrichtung in die gewaehlte Sprache uebersetzen (nur unbenutzte). */
+function kategorien_uebersetzen(): void
+{
+    $st = db()->prepare('UPDATE kategorien SET name = ? WHERE name = ?
+                         AND NOT EXISTS (SELECT 1 FROM fahrten WHERE kategorie_id = kategorien.id)');
+    $namen = ['Ehrenamt' => t('Ehrenamt'), 'Dienstlich' => t('Dienstlich'), 'Arbeitsweg' => t('Arbeitsweg'), 'Privat' => t('Privat')];
+    foreach ($namen as $de => $name) {
+        if ($name !== $de) {
+            $st->execute([$name, $de]);
+        }
+    }
 }
 
 /* ---------------------------------------------------------- Datensicherung */

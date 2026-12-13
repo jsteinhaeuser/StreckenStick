@@ -57,6 +57,7 @@ echo "Startprogramm starten …\n";
 $umgebung = getenv();
 $umgebung['FB_DATEN'] = $daten;
 $umgebung['FB_KEIN_BROWSER'] = '1';
+$umgebung['FB_SPRACHE'] = 'de';
 $ausgabe = $daten . DIRECTORY_SEPARATOR . 'start-ausgabe.txt';
 $start = proc_open([PHP_BINARY, $system . DIRECTORY_SEPARATOR . 'start.php'],
     [0 => ['pipe', 'r'], 1 => ['file', $ausgabe, 'w'], 2 => ['file', $ausgabe, 'a']], $rohre, $system, $umgebung);
@@ -100,6 +101,9 @@ function anfrage(string $aktion, ?array $json = null, array $extra = []): array
     if (isset($extra['inhalt'])) {
         $kopf[] = 'Content-Type: ' . $extra['typ'];
         $opt['content'] = $extra['inhalt'];
+    }
+    if (isset($extra['sprache'])) {
+        $kopf[] = 'X-Sprache: ' . $extra['sprache'];
     }
     if (isset($extra['host'])) {
         $kopf[] = 'Host: ' . $extra['host'];
@@ -195,6 +199,38 @@ try {
     $r = anfrage('fahrzeug_speichern', ['bezeichnung' => 'Zweitwagen', 'kennzeichen' => 'xy-z 9', 'tacho_beginn' => '1000']);
     pruefe(count($r['json']['daten']['fahrzeuge'] ?? []) === 2, 'zweites Fahrzeug angelegt');
     pruefe(anfrage('kategorie_loeschen', ['id' => $kat])['status'] === 400, 'benutzte Kategorie lässt sich nicht löschen');
+    $e = $r['json']['daten']['einstellungen'] ?? [];
+    pruefe(($e['sprache'] ?? '') === 'de' && ($e['einheit'] ?? '') === 'km' && ($e['waehrung'] ?? '') === 'EUR', 'Standard: Deutsch, km, Euro');
+    pruefe(anfrage('einstellungen_speichern', ['waehrung' => 'XYZ'])['status'] === 400, 'unbekannte Währung wird abgewiesen');
+    pruefe(anfrage('einstellungen_speichern', ['sprache' => 'fr'])['status'] === 400, 'unbekannte Sprache wird abgewiesen');
+
+    /* -------------------------------------------------------- Sprachen */
+    echo "Sprachen\n";
+    require_once $system . '/app/lib/sprache.php';
+    require_once __DIR__ . '/texte.php';
+    foreach (['en', 'nl', 'sv'] as $sp) {
+        $p = texte_pruefen($sp);
+        pruefe($p['fehlt'] === [] && $p['platzhalter'] === [], "Übersetzung $sp vollständig, Platzhalter stimmen");
+    }
+    $r = anfrage('fahrt_speichern', ['fahrt' => ['datum' => '2026-12-02', 'fahrzeug_id' => $fz, 'start' => 'A', 'ziel' => 'B', 'km' => '0', 'zweck' => 'x']], ['sprache' => 'en']);
+    pruefe(str_contains((string) ($r['json']['fehler'] ?? ''), 'valid distance'), 'Fehlermeldung auf Englisch (X-Sprache)');
+    $r = anfrage('fahrt_speichern', ['fahrt' => ['datum' => '2026-12-02', 'fahrzeug_id' => $fz, 'start' => 'A', 'ziel' => 'B', 'km' => '0', 'zweck' => 'x']], ['sprache' => 'sv']);
+    pruefe(str_contains((string) ($r['json']['fehler'] ?? ''), 'giltig sträcka'), 'Fehlermeldung auf Schwedisch');
+    $zahlen = [['45.120', ',', 45120.0], ['45.120', '.', 45.12], ['1,500', '.', 1500.0], ['24,5', '.', 24.5], ['24,5', ',', 24.5],
+        ['1.234,5', '.', 1234.5], ['1,234.5', ',', 1234.5], ["12\u{00A0}345,6", ',', 12345.6], ['abc', ',', null], ['', ',', null]];
+    $ok = true;
+    foreach ($zahlen as [$w, $dez, $soll]) {
+        $ok = $ok && zahl_lesen($w, $dez) === $soll;
+    }
+    pruefe($ok, 'Zahlen lesen: Dezimal- und Tausendertrennzeichen aller Sprachen');
+    sprache('en');
+    pruefe(t('{n} Fahrten', ['n' => 3]) === '3 trips' && datum_text('2026-12-05') === '05/12/2026' && monat_text('2026-11') === 'November 2026', 'Englisch: Text, Datum, Monat');
+    sprache('sv');
+    pruefe(datum_text('2026-12-05') === '2026-12-05' && zahl_text(1234.5) === "1\u{00A0}234,5", 'Schwedisch: Datum und Zahl');
+    sprache('nl');
+    pruefe(datum_text('2026-12-05') === '05-12-2026' && geld_text(12.5) === '€ 12,50', 'Niederländisch: Datum und Betrag');
+    sprache('de');
+    pruefe(geld_text(1234.5) === '1.234,50 €', 'Deutsch: Betrag');
 
     require_once $system . '/app/lib/mail.php';
     pruefe(smtp_passwort_bereinigen(' abcd efgh ijkl mnop ') === 'abcdefghijklmnop', 'App-Passwort: Leerzeichen der Vierergruppen entfernt');
@@ -222,6 +258,22 @@ try {
     pruefe($r['status'] === 200 && str_contains($html, '<table class="dk-fahrten">') && str_contains($html, 'Erika Muster')
         && str_contains($html, 'Summe:') && str_contains($html, 'Unterschrift'), 'Druckansicht mit Kopf, Tabelle, Summe und Unterschrift');
     pruefe(!str_contains($html, '<script'), 'Druckansicht enthält kein Skript');
+    $r = anfrage('export&format=csv', null, ['sprache' => 'en']);
+    $csvEn = $r['roh'];
+    pruefe(str_contains($csvEn, '"Date";"Vehicle";"Registration"') && str_contains($csvEn, '03/11/2026') && str_contains($csvEn, '"Allowance"')
+        && str_contains($csvEn, '45,028.5'), 'CSV-Export auf Englisch (Spalten, Datum, Zahlen)');
+    $r = anfrage('export&format=pdf', null, ['sprache' => 'nl']);
+    pruefe(str_starts_with($r['roh'], '%PDF-'), 'PDF-Export auf Niederländisch');
+    anfrage('einstellungen_speichern', ['einheit' => 'mi', 'waehrung' => 'GBP']);
+    $r = anfrage('drucken&von=2026-01-01&bis=2026-12-31', null, ['sprache' => 'en']);
+    $html = (string) ($r['json']['html'] ?? '');
+    pruefe(str_contains($html, 'mi') && str_contains($html, '£') && str_contains($html, 'Mileage allowance'), 'Meilen und Pfund in der Druckansicht');
+    $r = anfrage('export&format=csv');
+    pruefe(str_contains($r['roh'], '"Meilen"'), 'CSV-Spalte heißt bei Meilen „Meilen“');
+    $r = anfrage('export&format=xlsx', null, ['sprache' => 'en']);
+    pruefe(str_contains(zip_eintraege($r['roh'])['_inhalt'] ?? '', 'Rathaus'), 'XLSX-Export auf Englisch mit Meilen und Pfund');
+    $r = anfrage('einstellungen_speichern', ['einheit' => 'km', 'waehrung' => 'EUR']);
+    pruefe(($r['json']['daten']['einstellungen']['einheit'] ?? '') === 'km', 'zurück auf km und Euro');
 
     require_once $system . '/app/lib/ort.php';
     $win = ['ProgramFiles' => 'C:\\Program Files', 'ProgramFiles(x86)' => 'C:\\Program Files (x86)', 'OneDrive' => 'C:\\Users\\Erika\\OneDrive'];
@@ -243,6 +295,15 @@ try {
     $r = anfrage('import', null, ['inhalt' => $inhalt, 'typ' => "multipart/form-data; boundary=$grenze"]);
     $e = $r['json']['ergebnis'] ?? [];
     pruefe(($e['importiert'] ?? -1) === 1 && ($e['uebersprungen'] ?? 0) >= 3, 'CSV-Import: 1 neue Fahrt, Doppelte übersprungen');
+    $neu = $csvEn . "07/12/2026;\"VW Golf\";\"AB-CD 123\";\"Home\";\"Library\";45,100.0;45,112.5;12.5;\"Volunteering\";\"Books\";\"\"\r\n";
+    $inhalt = "--$grenze\r\nContent-Disposition: form-data; name=\"fahrzeug_id\"\r\n\r\n$fz\r\n"
+        . "--$grenze\r\nContent-Disposition: form-data; name=\"datei\"; filename=\"import.csv\"\r\nContent-Type: text/csv\r\n\r\n$neu\r\n--$grenze--\r\n";
+    $r = anfrage('import', null, ['inhalt' => $inhalt, 'typ' => "multipart/form-data; boundary=$grenze"]);
+    $e = $r['json']['ergebnis'] ?? [];
+    $fahrten = $r['json']['daten']['fahrten'] ?? [];
+    $buch = array_values(array_filter($fahrten, fn($f) => $f['ziel'] === 'Library'));
+    pruefe(($e['importiert'] ?? -1) === 1 && count($buch) === 1 && $buch[0]['datum'] === '2026-12-07' && abs($buch[0]['km'] - 12.5) < 0.01
+        && abs((float) $buch[0]['km_start'] - 45100) < 0.01, 'CSV-Import einer englischen Datei (Datum, Tausenderkomma)');
     $r = anfrage('sicherung', []);
     $name = (string) ($r['json']['name'] ?? '');
     pruefe($name !== '' && is_file("$daten/Sicherungen/$name"), 'Sicherung angelegt');

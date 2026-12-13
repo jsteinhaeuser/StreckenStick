@@ -7,12 +7,12 @@
 declare(strict_types=1);
 
 const APP_NAME    = 'StreckenStick';
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const APP_AUTOR   = 'Jörg Steinhäuser';
 const SESSION_COOKIE = 'fbs_sitzung';
 const SESSION_DAUER  = 30 * 86400;
 
-date_default_timezone_set('Europe/Berlin');
+date_default_timezone_set('Europe/Berlin'); // wird von api.php auf die Zeitzone des Browsers gesetzt
 mb_internal_encoding('UTF-8');
 
 /** Ordner "Daten" auf dem Stick (vom Starter per Umgebungsvariable gesetzt). */
@@ -113,7 +113,7 @@ function schema(PDO $pdo): void
 /** Felder, die die Oberflaeche sehen und aendern darf (keine Geheimnisse). */
 const OEFFENTLICHE_EINSTELLUNGEN = [
     'name', 'strasse', 'plz', 'ort', 'telefon', 'email',
-    'pauschale_aktiv', 'pauschale_cent',
+    'pauschale_aktiv', 'pauschale_cent', 'sprache', 'einheit', 'waehrung',
     'smtp_server', 'smtp_port', 'smtp_sicherheit', 'smtp_benutzer', 'smtp_absender',
     'mail_empfaenger', 'karte_laender',
 ];
@@ -205,7 +205,7 @@ function passwort_pruefen(string $pw): bool
 function passwort_regeln(string $pw): ?string
 {
     if (mb_strlen($pw) < 6) {
-        return 'Das Passwort muss mindestens 6 Zeichen haben.';
+        return t('Das Passwort muss mindestens 6 Zeichen haben.');
     }
     return null;
 }
@@ -274,25 +274,6 @@ function mailcode_pruefen(string $code): bool
 }
 
 /* ------------------------------------------------------------- Formatierung */
-
-const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
-                'August', 'September', 'Oktober', 'November', 'Dezember'];
-
-function datum_de(string $iso): string
-{
-    [$j, $m, $t] = explode('-', substr($iso, 0, 10));
-    return "$t.$m.$j";
-}
-
-function km_de(float $km, int $stellen = 1): string
-{
-    return number_format($km, $stellen, ',', '.');
-}
-
-function euro_de(float $betrag): string
-{
-    return number_format($betrag, 2, ',', '.') . ' €';
-}
 
 function text_bereinigen(mixed $wert, int $max): string
 {

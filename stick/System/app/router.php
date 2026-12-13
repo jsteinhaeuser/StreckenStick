@@ -28,7 +28,7 @@ if (str_ends_with($datei, '.php')) {
     return true;
 }
 $typen = ['html' => 'text/html; charset=utf-8', 'css' => 'text/css; charset=utf-8', 'js' => 'text/javascript; charset=utf-8',
-    'svg' => 'image/svg+xml', 'png' => 'image/png', 'ico' => 'image/x-icon'];
+    'json' => 'application/json; charset=utf-8', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'ico' => 'image/x-icon'];
 $endung = strtolower(pathinfo($datei, PATHINFO_EXTENSION));
 header('Content-Type: ' . ($typen[$endung] ?? 'application/octet-stream'));
 header('Cache-Control: no-cache');

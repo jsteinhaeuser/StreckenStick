@@ -15,10 +15,10 @@ final class MailFehler extends RuntimeException {}
 function mail_senden(string $an, string $betreff, string $text, array $anhaenge = []): void
 {
     if (!mail_eingerichtet()) {
-        throw new MailFehler('Der E-Mail-Versand ist noch nicht eingerichtet (Einstellungen → E-Mail).');
+        throw new MailFehler(t('Der E-Mail-Versand ist noch nicht eingerichtet (Einstellungen → E-Mail).'));
     }
     if (!filter_var($an, FILTER_VALIDATE_EMAIL)) {
-        throw new MailFehler('Ungültige Empfänger-Adresse.');
+        throw new MailFehler(t('Ungültige Empfänger-Adresse.'));
     }
     $server = einstellung('smtp_server');
     $port = (int) einstellung('smtp_port', '587');
@@ -36,7 +36,7 @@ function mail_senden(string $an, string $betreff, string $text, array $anhaenge 
     $adresse = ($sicherheit === 'ssl' ? 'ssl://' : 'tcp://') . $server . ':' . $port;
     $s = @stream_socket_client($adresse, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
     if ($s === false) {
-        throw new MailFehler("Keine Verbindung zum Mailserver $server:$port ($errstr).");
+        throw new MailFehler(t('Keine Verbindung zum Mailserver {server} ({fehler}).', ['server' => "$server:$port", 'fehler' => $errstr]));
     }
     stream_set_timeout($s, 20);
 
@@ -54,7 +54,7 @@ function mail_senden(string $an, string $betreff, string $text, array $anhaenge 
         fwrite($s, $cmd . "\r\n");
         [$code, $antwort] = $lesen();
         if (!in_array($code, $erwartet, true)) {
-            throw new MailFehler('Mailserver: ' . ($anzeige ?: strtok($cmd, ' ')) . ' abgelehnt (' . $antwort . ')');
+            throw new MailFehler(t('Mailserver: {schritt} abgelehnt ({antwort})', ['schritt' => $anzeige !== '' ? $anzeige : strtok($cmd, ' '), 'antwort' => $antwort]));
         }
         return $antwort;
     };
@@ -62,19 +62,19 @@ function mail_senden(string $an, string $betreff, string $text, array $anhaenge 
     try {
         [$code, $gruss] = $lesen();
         if ($code !== 220) {
-            throw new MailFehler('Mailserver antwortet nicht korrekt: ' . $gruss);
+            throw new MailFehler(t('Mailserver antwortet nicht korrekt: {antwort}', ['antwort' => $gruss]));
         }
         $befehl('EHLO fahrtenbuch.local', [250]);
         if ($sicherheit === 'starttls') {
             $befehl('STARTTLS', [220]);
             if (!stream_socket_enable_crypto($s, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
-                throw new MailFehler('Verschlüsselung (STARTTLS) fehlgeschlagen.');
+                throw new MailFehler(t('Verschlüsselung (STARTTLS) fehlgeschlagen.'));
             }
             $befehl('EHLO fahrtenbuch.local', [250]);
         }
         $befehl('AUTH LOGIN', [334]);
-        $befehl(base64_encode($benutzer), [334], 'Benutzername');
-        $befehl(base64_encode($passwort), [235], 'Anmeldung (Benutzer oder Passwort falsch?)');
+        $befehl(base64_encode($benutzer), [334], t('Benutzername'));
+        $befehl(base64_encode($passwort), [235], t('Anmeldung (Benutzer oder Passwort falsch?)'));
         $befehl('MAIL FROM:<' . $absender . '>', [250]);
         $befehl('RCPT TO:<' . $an . '>', [250, 251]);
         $befehl('DATA', [354]);
@@ -109,7 +109,7 @@ function mail_senden(string $an, string $betreff, string $text, array $anhaenge 
         $daten = implode("\r\n", $kopf) . "\r\n\r\n" . $koerper;
         // Zeilen, die mit einem Punkt beginnen, verdoppeln (SMTP-Regel)
         $daten = preg_replace('/^\./m', '..', $daten);
-        $befehl($daten . "\r\n.", [250], 'Nachricht');
+        $befehl($daten . "\r\n.", [250], t('Nachricht'));
         fwrite($s, "QUIT\r\n");
     } finally {
         fclose($s);

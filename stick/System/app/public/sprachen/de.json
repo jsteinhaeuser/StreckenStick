@@ -1,0 +1,25 @@
+{
+ "meta": {
+  "name": "Deutsch",
+  "locale": "de-DE",
+  "dez": ",",
+  "tsd": ".",
+  "datum": "TT.MM.JJJJ",
+  "xlsx_datum": "dd.mm.yyyy",
+  "monate": [
+   "Januar",
+   "Februar",
+   "März",
+   "April",
+   "Mai",
+   "Juni",
+   "Juli",
+   "August",
+   "September",
+   "Oktober",
+   "November",
+   "Dezember"
+  ]
+ },
+ "texte": {}
+}

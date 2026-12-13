@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StreckenStick – Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0f172a; }
+  h1 { color: #1e40af; font-size: 22pt; margin: 0 0 2mm; }
+  .unter { color: #64748b; margin: 0 0 8mm; }
+  h2 { color: #1e40af; font-size: 13.5pt; margin: 8mm 0 2mm; border-bottom: 1.5px solid #dbe4fb; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+  p, li { margin: 1mm 0; }
+  ol, ul { padding-left: 6mm; margin: 1mm 0; }
+  .kasten { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 2.5mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { border-left-color: #b45309; background: #fef3c7; }
+  code, .datei { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 1mm; border-radius: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0; break-inside: avoid; }
+  td, th { border-bottom: 1px solid #e2e8f0; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { color: #64748b; font-size: 9pt; }
+  .klein { font-size: 9pt; color: #64748b; }
+  .seite { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>🚗 StreckenStick</h1>
+<p class="unter">The logbook to take along · Manual · Version 1.2 · for Mac and Windows</p>
+
+<p>StreckenStick lets you record the trips you make in your own car, for example for volunteering, your tax return
+or claiming expenses from a club or employer. It runs straight from a USB stick. You do not need to install anything
+and you do not need an online account. <b>All data stays on the stick.</b></p>
+
+<p class="klein">The program speaks English, German, Dutch and Swedish. Some file and folder names on the stick are
+German (<span class="datei">Daten</span> = data, <span class="datei">Sicherungen</span> = backups, <span class="datei">starten</span> = start).</p>
+
+<h2>What is on the stick?</h2>
+<table>
+  <tr><td class="datei">StreckenStick starten (Mac).command</td><td>double-click to start StreckenStick on a Mac</td></tr>
+  <tr><td class="datei">StreckenStick starten (Windows).bat</td><td>double-click to start StreckenStick on Windows</td></tr>
+  <tr><td class="datei">Manual (English).pdf</td><td>this manual (also in German, Dutch and Swedish)</td></tr>
+  <tr><td class="datei">LIZENZ.txt</td><td>licence (MIT, free software)</td></tr>
+  <tr><td class="datei">Daten</td><td>your trips and the backups (created on first start)</td></tr>
+  <tr><td class="datei">System</td><td>the program itself – please do not change anything in it</td></tr>
+</table>
+
+<h2>Starting on a Mac</h2>
+<ol>
+  <li>Plug in the stick and open it in the Finder.</li>
+  <li>Double-click <b>StreckenStick starten (Mac)</b>.</li>
+  <li>A Terminal window with some text opens, and shortly afterwards your browser shows StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  <b>The very first time</b>, macOS says the file “cannot be opened” because it comes from an unidentified developer.
+  This is normal for free software without a paid Apple developer account. To continue:
+  <ol>
+    <li>Close the message with <b>Done</b> or <b>OK</b>.</li>
+    <li>Open <b>System Settings → Privacy &amp; Security</b> and scroll down.</li>
+    <li>Next to “StreckenStick starten (Mac).command was blocked”, click <b>Open Anyway</b> and confirm.</li>
+  </ol>
+  On older macOS versions it is enough to right-click the file → <b>Open</b> → <b>Open</b>.
+  You only need to do this once per Mac.
+</div>
+
+<h2>Starting on Windows</h2>
+<ol>
+  <li>Plug in the stick and open it in File Explorer.</li>
+  <li>Double-click <b>StreckenStick starten (Windows)</b>.</li>
+  <li>A black window opens, and shortly afterwards your browser shows StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  If <b>“Windows protected your PC”</b> appears, click <b>More info</b> and then <b>Run anyway</b>.
+  If Windows Firewall asks about access for “PHP”, you can choose <b>Cancel</b>: StreckenStick only needs your own computer.
+</div>
+
+<div class="kasten">
+  <b>Important:</b> please keep the text window (Terminal or black window) open while you use StreckenStick.
+  It is the little engine running in the background.
+</div>
+
+<h2>Quitting and unplugging the stick</h2>
+<ol>
+  <li>In StreckenStick, click <b>⏻ Quit</b> at the top right.</li>
+  <li>The text window shows “StreckenStick closed”. Close the browser window and the text window.</li>
+  <li><b>Eject</b> the stick (Mac: eject symbol in the Finder; Windows: “Safely Remove Hardware”) and unplug it.</li>
+</ol>
+<p class="klein">Forgot? If no StreckenStick window has been open in the browser for 20 minutes, it closes by itself.</p>
+
+<h2 class="seite">First start: setup</h2>
+<ol>
+  <li><b>Your details:</b> name, address, phone and email. They appear at the top of every export.</li>
+  <li><b>Your vehicle:</b> name (e.g. “Ford Focus”), registration and today’s odometer reading. Here you also choose
+      whether the odometer shows <b>kilometres or miles</b> and which <b>currency</b> (€, £, $, kr, CHF) an allowance
+      is paid in.</li>
+  <li><b>Password:</b> at least 6 characters. You will use it to open StreckenStick from now on.</li>
+</ol>
+<p>You can change the <b>language</b> (English, German, Dutch, Swedish) at any time in the menu at the top right.
+On first start, StreckenStick follows the language of your browser.</p>
+<div class="kasten warn">
+  Afterwards StreckenStick shows a <b>recovery code</b> (e.g. <code>AB3D-7KMN-Q2RT</code>).
+  Please <b>print it or write it down</b> and do not keep it with the stick. With this code you can set a new
+  password if you have forgotten yours.
+</div>
+
+<h2>Recording a trip</h2>
+<ol>
+  <li>Choose the <b>date, vehicle and category</b> (e.g. Volunteering, Business, Private).</li>
+  <li>Enter <b>start and destination</b>. Places you have used before are suggested.</li>
+  <li><b>Distance</b>: either the miles (or kilometres) driven, or the odometer reading at the start and at the end.
+      The start reading is suggested from the previous trip.</li>
+  <li>Enter the <b>purpose</b> (e.g. “board meeting”) and, if you like, a <b>note</b>.</li>
+  <li>Click <b>Save trip</b>.</li>
+</ol>
+<h3>Helpers</h3>
+<ul>
+  <li><b>🔍 Address search:</b> type street, house number and town, click 🔍 and choose the address.
+      You may then rename the text, e.g. to “Home”. When start and destination have been chosen this way, StreckenStick
+      suggests the distance according to the map (internet needed).</li>
+  <li><b>🗺 Route in Google Maps</b> shows the route in your browser.</li>
+  <li><b>Return trip</b> on a saved trip fills in the form with start and destination swapped.</li>
+  <li><b>★ Favourites</b> for routes you drive often: create one with “Save as favourite”, later just tap it at the top.</li>
+  <li><b>Gap check:</b> if the odometer reading does not match the previous trip, StreckenStick asks. You can still save.</li>
+</ul>
+
+<h2>Overview and export</h2>
+<p>Under <b>Overview &amp; export</b> you choose the period, vehicle and category. You see the totals by month and
+by category and all trips. You can also edit or delete trips there.</p>
+<table>
+  <tr><th>Button</th><th>Result</th></tr>
+  <tr><td><b>🖨 Print</b></td><td>prints the selection directly, laid out like the PDF</td></tr>
+  <tr><td><b>PDF</b></td><td>to save and hand in, with your details, overview and a signature line</td></tr>
+  <tr><td><b>Excel (XLSX)</b></td><td>spreadsheet for Microsoft Excel or Numbers</td></tr>
+  <tr><td><b>LibreOffice (ODS)</b></td><td>spreadsheet for LibreOffice or OpenOffice</td></tr>
+  <tr><td><b>CSV</b></td><td>simple text file, e.g. for other programs</td></tr>
+  <tr><td><b>✉ Send by email</b></td><td>sends the selection as an attachment (see “Sending email”)</td></tr>
+</table>
+<p>The files go to your browser’s Downloads folder. Printing opens the browser’s print dialog; there you can also
+choose “Save as PDF”. Exports use the language that is currently selected.</p>
+
+<h2 class="seite">Settings</h2>
+<ul>
+  <li>Change your <b>personal details</b>.</li>
+  <li><b>Language, unit and currency:</b> kilometres or miles; €, £, $, kr or CHF. When you change the unit, values you
+      have already entered are <b>not converted</b>; they simply count in the new unit from then on.</li>
+  <li><b>Vehicles:</b> add more, edit them or mark them as “no longer in use”.</li>
+  <li><b>Categories:</b> add, rename or delete them (only if no trip uses them).</li>
+  <li><b>Mileage allowance:</b> shows the reimbursement amount in the overview and exports, e.g. £0.45 per mile.</li>
+  <li><b>Change password</b> and create a new recovery code.</li>
+  <li><b>Import trips</b> from a CSV file, e.g. from the CSV export of another logbook. StreckenStick recognises its own
+      exports in all four languages.</li>
+</ul>
+
+<h2>Sending email (optional)</h2>
+<p>StreckenStick can send exports directly by email and send you a code if you forget your password.
+It sends through your own mailbox:</p>
+<ol>
+  <li>Under <b>Settings → Sending email</b>, choose your provider (Gmail, iCloud, Yahoo …) or “Other provider”
+      and enter your provider’s SMTP server and port.</li>
+  <li>Enter your user name (usually your email address) and password. Gmail, iCloud, Yahoo and some others require a
+      separate <b>app password</b>, which you create in your mailbox’s security settings.</li>
+  <li>Click <b>Save</b> and check with <b>Test email to me</b>.</li>
+</ol>
+<p>Without email set up, “Send by email” saves the file and opens your mail program. You then attach the file yourself.</p>
+<div class="kasten warn">The mail password is stored on the stick. Before you pass the stick on, delete the access with
+<b>Remove access</b>.</div>
+
+<h2>Forgot your password</h2>
+<p>On the sign-in page, click <b>Forgot your password?</b>. Then either enter your <b>recovery code</b> or, if sending email
+is set up, request a <b>code by email</b> (valid for 15 minutes). Then set a new password. You will get a new recovery
+code; the old one is no longer valid.</p>
+
+<h2 class="seite">Backups</h2>
+<ul>
+  <li>Every time it starts, StreckenStick automatically makes a backup in the folder <span class="datei">Daten/Sicherungen</span>.
+      The last 10 are kept. <b>Back up now</b> makes one in between.</li>
+  <li>A USB stick can get lost or break. So now and then copy the whole <span class="datei">Daten</span> folder to your
+      computer, for example after every export.</li>
+  <li><b>Restoring:</b> quit StreckenStick, rename the file <span class="datei">Daten/fahrtenbuch.sqlite</span>, and copy the
+      backup you want from <span class="datei">Daten/Sicherungen</span> into the <span class="datei">Daten</span> folder as
+      <span class="datei">fahrtenbuch.sqlite</span>.</li>
+</ul>
+
+<h2>Passing the stick on</h2>
+<p>StreckenStick is free software. You may pass it on to others free of charge.</p>
+<ul>
+  <li><b>Empty stick for someone else:</b> copy everything except the <span class="datei">Daten</span> folder to a new
+      stick. On first start, setup begins from scratch.</li>
+  <li><b>New stick for yourself:</b> copy the whole content including <span class="datei">Daten</span>.</li>
+  <li>So that Mac and Windows can both read and write the stick, it should be formatted as <b>exFAT</b>
+      (new sticks usually are).</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>Your trips and personal details stay on the stick. StreckenStick has no online account and sends no data
+to the author. It only goes online when you trigger it:</p>
+<ul>
+  <li>for the <b>address search</b> (search text to Nominatim/OpenStreetMap) and the <b>distance suggestion</b> (coordinates to OSRM),</li>
+  <li>for <b>Route in Google Maps</b> (start and destination to Google),</li>
+  <li>when <b>sending email</b> through your own mailbox.</li>
+</ul>
+<p>The data on the stick is not encrypted. The password protects against curious eyes, but not against someone
+who takes the stick and opens the database file with other programs.</p>
+
+<h2>If something does not work</h2>
+<table>
+  <tr><th>Problem</th><th>Solution</th></tr>
+  <tr><td>The browser does not open</td><td>Enter the address from the text window (e.g. <code>http://127.0.0.1:52665/</code>) in your browser.</td></tr>
+  <tr><td>“StreckenStick is no longer running”</td><td>The text window was closed or StreckenStick closed itself after 20 minutes. Simply start it again.</td></tr>
+  <tr><td>“This folder cannot be written to”</td><td>The stick is write-protected (slide switch?) or full.</td></tr>
+  <tr><td>Address search or distance suggestion does not work</td><td>No internet connection. Simply enter the distance yourself.</td></tr>
+  <tr><td>Test email fails</td><td>Check user name and (app) password; allow SMTP sending at your provider.</td></tr>
+  <tr><td>Mac: file “damaged” or “cannot be opened”</td><td>See the box “The very first time” on page 1.</td></tr>
+</table>
+
+<h2>About StreckenStick</h2>
+<p>Author: Jörg Steinhäuser · Free software under the MIT licence, see <span class="datei">LIZENZ.txt</span>.<br>
+By the same author: <b>ValuSafe</b>, the inventory manager for home and insurance – https://valusafe.palindrom.de</p>
+<p class="klein">Contains PHP (PHP License) and other free components, see <span class="datei">System/DRITTANBIETER.txt</span>.
+Map data © OpenStreetMap contributors (ODbL). This software is provided without any warranty.</p>
+
+</body>
+</html>

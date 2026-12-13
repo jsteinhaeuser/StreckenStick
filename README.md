@@ -1,5 +1,7 @@
 # 🚗 StreckenStick – das Fahrtenbuch zum Mitnehmen
 
+🇬🇧 [English version](README.en.md)
+
 Ein einfaches Fahrtenbuch für Fahrten mit dem eigenen Auto, zum Beispiel für ein Ehrenamt,
 die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft **direkt vom USB-Stick**
 auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten bleiben auf dem Stick.
@@ -8,10 +10,11 @@ auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten
 
 - Ersteinrichtung mit Name, Anschrift, Fahrzeug mit Kennzeichen und Passwort
 - Fahrten mit Datum, Start, Ziel, Kilometern oder Tachostand, Zweck, Kategorie und Notiz
-- Adresssuche und Kilometer-Vorschlag über OpenStreetMap (Nominatim, OSRM), Route in Google Maps
+- Auf **Deutsch, Englisch, Niederländisch und Schwedisch**, in Kilometern oder Meilen, Pauschale in €, £, $, kr oder CHF
+- Adresssuche und Streckenvorschlag über OpenStreetMap (Nominatim, OSRM), Route in Google Maps
 - Favoriten für häufige Strecken, Rückfahrt mit einem Klick, Prüfung auf Lücken im Tachostand
 - Mehrere Fahrzeuge und frei wählbare Kategorien
-- Übersicht je Monat und Kategorie, Kilometerpauschale in Euro
+- Übersicht je Monat und Kategorie, Kilometer- bzw. Meilenpauschale
 - Direkt **drucken** oder exportieren als **PDF** (mit Unterschriftszeile), **Excel (XLSX)**, **LibreOffice (ODS)** und **CSV**
 - Versand per E-Mail über das eigene Postfach (freiwillig)
 - Passwort vergessen: Wiederherstellungs-Code oder Code per E-Mail
@@ -21,7 +24,7 @@ auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten
 
 Das fertige Paket gibt es unter [Releases](../../releases). ZIP entpacken, den Inhalt auf einen
 USB-Stick (exFAT) kopieren und **StreckenStick starten (Mac)** bzw. **StreckenStick starten (Windows)**
-doppelklicken. Alles Weitere steht in der `Anleitung.pdf` im Paket.
+doppelklicken. Alles Weitere steht in der `Anleitung.pdf` im Paket (dazu auf Englisch, Niederländisch und Schwedisch).
 
 Beim ersten Start warnen macOS und Windows, weil das Programm nicht kostenpflichtig signiert ist:
 
@@ -51,10 +54,11 @@ stick/                       Inhalt des USB-Sticks
         ├── router.php       Router für den eingebauten PHP-Webserver
         ├── lib/             Datenbank, Fahrten, Export (PDF/CSV/ODS/XLSX), E-Mail, Karte
         └── public/          Oberfläche (HTML, CSS, JavaScript) und api.php
-doku/Anleitung.html          Quelle der Anleitung
-tests/                       automatische Tests
+            └── sprachen/    Übersetzungen (en, nl, sv) und Zahlen-/Datumsformate je Sprache
+doku/Anleitung*.html         Quellen der Anleitungen (de, en, nl, sv)
+tests/                       automatische Tests, texte.php prüft die Übersetzungen
 php-holen.sh                 lädt die PHP-Programme für Mac und Windows
-bau.sh                       erzeugt Anleitung.pdf und das ZIP in Pakete/
+bau.sh                       erzeugt die Anleitungen als PDF und das ZIP in Pakete/
 ```
 
 Technik: PHP 8.4 mit SQLite, ohne fremde PHP-Bibliotheken. Der eingebaute PHP-Webserver lauscht nur
@@ -65,7 +69,7 @@ Die eigenständigen PHP-Programme stammen von [static-php-cli](https://github.co
 
 ```bash
 ./php-holen.sh   # PHP für Mac und Windows laden (geprüft per SHA-256)
-./bau.sh         # Anleitung.pdf erzeugen und Pakete/StreckenStick_<Version>.zip bauen
+./bau.sh         # Anleitungen als PDF erzeugen und Pakete/StreckenStick_<Version>.zip bauen
 ```
 
 `bau.sh` braucht Google Chrome für die PDF-Anleitung.
@@ -77,8 +81,8 @@ php tests/test.php
 ```
 
 Startet die App mit einem leeren Datenordner und spielt Einrichtung, Anmeldung, Fahrten, Exporte,
-Import, Sicherung und Beenden durch. Die Tests laufen bei jeder Änderung auch automatisch auf GitHub
-(Linux und Windows), zusammen mit einer Syntaxprüfung und [PHPStan](https://phpstan.org).
+Import, Sicherung, Sprachen, Einheiten und Beenden durch. Die Tests laufen bei jeder Änderung auch automatisch auf GitHub
+(Linux, Windows und macOS), zusammen mit einer Syntaxprüfung und [PHPStan](https://phpstan.org).
 
 ## Wie der StreckenStick entstanden ist
 
@@ -98,6 +102,18 @@ erste Version habe ich von Hand geschrieben und den KI-Code danach lange Zeile f
 Wer PHP kann und einen kritischen Blick auf den Code werfen möchte, ist herzlich eingeladen, vor allem bei
 `api.php`, `router.php` und der Anmeldung. Hinweise gern als [Issue](../../issues), Sicherheitslücken bitte
 vertraulich, siehe [SECURITY.md](SECURITY.md).
+
+## Übersetzungen
+
+Der deutsche Text ist zugleich der Schlüssel: In `index.html` stehen deutsche Texte mit `data-t`, in JavaScript und PHP
+in `t('…')`. Die Übersetzungen liegen in `stick/System/app/public/sprachen/<sprache>.json`.
+
+```bash
+php tests/texte.php      # zeigt fehlende Übersetzungen und falsche Platzhalter je Sprache
+```
+
+Die Übersetzungen sind mit KI-Hilfe entstanden und noch nicht von Muttersprachlern geprüft. Verbesserungen
+sind sehr willkommen.
 
 ## Lizenz
 

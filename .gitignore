@@ -5,6 +5,9 @@
 # Bau-Ergebnisse
 Pakete/
 stick/Anleitung.pdf
+stick/Manual (English).pdf
+stick/Handleiding (Nederlands).pdf
+stick/Bruksanvisning (Svenska).pdf
 
 # PHP-Programmdateien und deren Lizenztexte: werden mit ./php-holen.sh geladen
 stick/System/php-mac/

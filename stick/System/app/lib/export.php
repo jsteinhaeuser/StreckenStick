@@ -19,12 +19,12 @@ function export_daten(array $filter): array
     if (count($fzIds) === 1) {
         foreach (fahrzeuge() as $fz) {
             if ($fz['id'] === (int) reset($fzIds)) {
-                $fzText = $fz['bezeichnung'] . ($fz['kennzeichen'] !== '' ? ', Kennzeichen ' . $fz['kennzeichen'] : '');
+                $fzText = $fz['bezeichnung'] . ($fz['kennzeichen'] !== '' ? ', ' . t('Kennzeichen') . ' ' . $fz['kennzeichen'] : '');
             }
         }
     } elseif (count($fzIds) === 0 && count(fahrzeuge()) === 1) {
         $fz = fahrzeuge()[0];
-        $fzText = $fz['bezeichnung'] . ($fz['kennzeichen'] !== '' ? ', Kennzeichen ' . $fz['kennzeichen'] : '');
+        $fzText = $fz['bezeichnung'] . ($fz['kennzeichen'] !== '' ? ', ' . t('Kennzeichen') . ' ' . $fz['kennzeichen'] : '');
     }
     $kategorie = '';
     if (!empty($filter['kategorie_id'])) {
@@ -37,64 +37,100 @@ function export_daten(array $filter): array
     $von = $filter['von'] ?? '';
     $bis = $filter['bis'] ?? '';
     $zeitraum = match (true) {
-        $von !== '' && $bis !== '' => datum_de($von) . ' – ' . datum_de($bis),
-        $von !== '' => 'ab ' . datum_de($von),
-        $bis !== '' => 'bis ' . datum_de($bis),
-        default => 'alle Fahrten',
+        $von !== '' && $bis !== '' => datum_text($von) . ' – ' . datum_text($bis),
+        $von !== '' => t('ab {datum}', ['datum' => datum_text($von)]),
+        $bis !== '' => t('bis {datum}', ['datum' => datum_text($bis)]),
+        default => t('alle Fahrten'),
     };
     $person = array_values(array_filter([
         einstellung('name'),
         trim(einstellung('strasse') . ', ' . trim(einstellung('plz') . ' ' . einstellung('ort')), ', '),
-        einstellung('telefon') !== '' ? 'Telefon ' . einstellung('telefon') : '',
-        einstellung('email') !== '' ? 'E-Mail ' . einstellung('email') : '',
+        einstellung('telefon') !== '' ? t('Telefon') . ' ' . einstellung('telefon') : '',
+        einstellung('email') !== '' ? t('E-Mail') . ' ' . einstellung('email') : '',
     ]));
     return [
         'fahrten' => $fahrten, 'auswertung' => $erg, 'person' => $person, 'fahrzeug' => $fzText,
         'mehrereFahrzeuge' => count($fzIds) > 1, 'kategorie' => $kategorie, 'zeitraum' => $zeitraum,
-        'dateiname' => 'Fahrtenbuch_' . ($von !== '' ? $von : 'Beginn') . '_bis_' . ($bis !== '' ? $bis : date('Y-m-d')),
+        'dateiname' => dateiname(t('Fahrtenbuch') . '_' . ($von !== '' ? $von : t('Beginn')) . '_' . t('bis') . '_' . ($bis !== '' ? $bis : date('Y-m-d'))),
     ];
+}
+
+/** Dateiname ohne Zeichen, die Windows oder macOS stoeren (Leerzeichen werden zu _). */
+function dateiname(string $n): string
+{
+    return (string) preg_replace('#[\\\\/:*?"<>|\s]+#u', '_', $n);
 }
 
 function tacho_text(array $f): string
 {
-    return ($f['km_start'] !== null && $f['km_ende'] !== null) ? km_de($f['km_start']) . ' – ' . km_de($f['km_ende']) : '';
+    return ($f['km_start'] !== null && $f['km_ende'] !== null) ? zahl_text($f['km_start']) . ' – ' . zahl_text($f['km_ende']) : '';
 }
 
-function monat_text(string $jm): string
+/** "Summe: 3 Fahrten, 49,4 km" */
+function summe_text(array $e): string
 {
-    return MONATE[(int) substr($jm, 5, 2) - 1] . ' ' . substr($jm, 0, 4);
+    return t('Summe: {fahrten}, {strecke}', [
+        'fahrten' => $e['anzahl'] === 1 ? t('1 Fahrt') : t('{n} Fahrten', ['n' => $e['anzahl']]),
+        'strecke' => zahl_text($e['km']) . ' ' . t('{e}'),
+    ]);
+}
+
+/** "Kilometerpauschale 0,30 €/km: 14,82 €" */
+function pauschale_text(array $e): string
+{
+    $p = ['satz' => geld_text($e['pauschale_cent'] / 100) . '/' . t('{e}'), 'betrag' => geld_text((float) $e['betrag'])];
+    return einheit() === 'mi' ? t('Meilenpauschale {satz}: {betrag}', $p) : t('Kilometerpauschale {satz}: {betrag}', $p);
+}
+
+function erstellt_text(): string
+{
+    return t('Fahrtenbuch – erstellt am {datum}, {zeit} Uhr', ['datum' => datum_text(date('Y-m-d')), 'zeit' => date('H:i')]);
+}
+
+/** Uebersichtsbloecke: [Titel, [Name => [anzahl, km]]] */
+function uebersicht_bloecke(array $e, bool $fahrzeugeImmer): array
+{
+    $monate = [];
+    foreach ($e['monate'] as $jm => $w) {
+        $monate[monat_text((string) $jm)] = $w;
+    }
+    $b = [[t('Monat'), $monate], [t('Kategorie'), $e['kategorien']]];
+    if ($fahrzeugeImmer || count($e['fahrzeuge']) > 1) {
+        $b[] = [t('Fahrzeug'), $e['fahrzeuge']];
+    }
+    return $b;
 }
 
 /* ---------------------------------------------------------------------- PDF */
 
 function export_pdf(array $d): string
 {
-    $pdf = new EinfachesPdf('Fahrtenbuch ' . $d['zeitraum']);
+    $pdf = new EinfachesPdf(t('Fahrtenbuch') . ' ' . $d['zeitraum']);
     $rand = 36.0;
     $breite = EinfachesPdf::BREITE - 2 * $rand;
     $unten = EinfachesPdf::HOEHE - 48;
     $gs = 8.2;
     $zh = 10.2;
-    $sp = [['Datum', 54, false]];
+    $sp = [[t('Datum'), 54, false]];
     if ($d['mehrereFahrzeuge']) {
-        $sp[] = ['Fahrzeug', 72, false];
+        $sp[] = [t('Fahrzeug'), 72, false];
     }
-    array_push($sp, ['Start', 108, false], ['Ziel', 108, false], ['Tachostand', 84, false], ['km', 42, true],
-        ['Kategorie', 62, false], ['Zweck', 150, false]);
+    array_push($sp, [t('Start'), 108, false], [t('Ziel'), 108, false], [t('Tachostand'), 84, false], [t('{e}'), 42, true],
+        [t('Kategorie'), 62, false], [t('Zweck'), 150, false]);
     $rest = $breite - array_sum(array_column($sp, 1));
-    $sp[] = ['Notiz', $rest, false];
+    $sp[] = [t('Notiz'), $rest, false];
 
     $pdf->neueSeite();
-    $pdf->text($rand, $rand, 'Fahrtenbuch', 16, true);
+    $pdf->text($rand, $rand, t('Fahrtenbuch'), 16, true);
     $y = $rand + 24;
     // Kopf: links Person, rechts Fahrzeug und Zeitraum
     foreach ($d['person'] as $i => $z) {
         $pdf->text($rand, $y + $i * 12, $z, 9, $i === 0);
     }
     $rechts = array_filter([
-        $d['fahrzeug'] !== '' ? 'Fahrzeug: ' . $d['fahrzeug'] : 'Fahrzeug: alle',
-        'Zeitraum: ' . $d['zeitraum'],
-        $d['kategorie'] !== '' ? 'Kategorie: ' . $d['kategorie'] : '',
+        t('Fahrzeug') . ': ' . ($d['fahrzeug'] !== '' ? $d['fahrzeug'] : t('alle')),
+        t('Zeitraum') . ': ' . $d['zeitraum'],
+        $d['kategorie'] !== '' ? t('Kategorie') . ': ' . $d['kategorie'] : '',
     ]);
     foreach ($rechts as $i => $z) {
         $pdf->text($rand + $breite - 320, $y + $i * 12, $z, 9, false, 320);
@@ -112,15 +148,15 @@ function export_pdf(array $d): string
     };
     $y = $kopf($y);
     if (!$d['fahrten']) {
-        $pdf->text($rand + 4, $y + 8, 'Keine Fahrten in diesem Zeitraum.', 9);
+        $pdf->text($rand + 4, $y + 8, t('Keine Fahrten in diesem Zeitraum.'), 9);
         $y += 24;
     }
     foreach ($d['fahrten'] as $i => $f) {
-        $werte = [datum_de($f['datum'])];
+        $werte = [datum_text($f['datum'])];
         if ($d['mehrereFahrzeuge']) {
             $werte[] = $f['fahrzeug'];
         }
-        array_push($werte, $f['start'], $f['ziel'], tacho_text($f), km_de($f['km']), $f['kategorie'], $f['zweck'], $f['notiz']);
+        array_push($werte, $f['start'], $f['ziel'], tacho_text($f), zahl_text($f['km']), $f['kategorie'], $f['zweck'], $f['notiz']);
         $zellen = [];
         $max = 1;
         foreach ($sp as $k => [, $b]) {
@@ -150,26 +186,21 @@ function export_pdf(array $d): string
         $pdf->neueSeite();
         $y = $rand;
     }
-    $pdf->text($rand + 3, $y + 7, sprintf('Summe: %d %s, %s km', $e['anzahl'], $e['anzahl'] === 1 ? 'Fahrt' : 'Fahrten', km_de($e['km'])), 10, true);
+    $pdf->text($rand + 3, $y + 7, summe_text($e), 10, true);
     if ($e['betrag'] !== null) {
-        $pdf->text($rand + 3, $y + 21, sprintf('Kilometerpauschale %s €/km: %s',
-            number_format($e['pauschale_cent'] / 100, 2, ',', '.'), euro_de($e['betrag'])), 10, true);
+        $pdf->text($rand + 3, $y + 21, pauschale_text($e), 10, true);
         $y += 14;
     }
     $y += 34;
 
     // Uebersichten nebeneinander: Monate | Kategorien | (Fahrzeuge)
-    $bloecke = [['Monat', array_combine(array_map('monat_text', array_keys($e['monate'])), $e['monate']) ?: []],
-                ['Kategorie', $e['kategorien']]];
-    if (count($e['fahrzeuge']) > 1) {
-        $bloecke[] = ['Fahrzeug', $e['fahrzeuge']];
-    }
+    $bloecke = uebersicht_bloecke($e, false);
     $hoehe = 18 + 16 + (max(array_map(fn($b) => count($b[1]), $bloecke)) + 1) * 14;
     if ($y + $hoehe > $unten) {
         $pdf->neueSeite();
         $y = $rand;
     }
-    $pdf->text($rand, $y, 'Übersicht', 12, true);
+    $pdf->text($rand, $y, t('Übersicht'), 12, true);
     $y += 20;
     $bb = [110, 46, 62];
     $mitEuro = $e['betrag'] !== null;
@@ -182,18 +213,18 @@ function export_pdf(array $d): string
         $yy = $y;
         $pdf->rechteck($x0, $yy, $blockBreite, 16, '0.12 0.25 0.69');
         $pdf->text($x0 + 3, $yy + 4.2, $titel, $gs, true, null, '1 1 1');
-        $pdf->text($x0 + $bb[0] + 3, $yy + 4.2, 'Fahrten', $gs, true, $bb[1] - 6, '1 1 1');
-        $pdf->text($x0 + $bb[0] + $bb[1] + 3, $yy + 4.2, 'km', $gs, true, $bb[2] - 6, '1 1 1');
+        $pdf->text($x0 + $bb[0] + 3, $yy + 4.2, t('Fahrten'), $gs, true, $bb[1] - 6, '1 1 1');
+        $pdf->text($x0 + $bb[0] + $bb[1] + 3, $yy + 4.2, t('{e}'), $gs, true, $bb[2] - 6, '1 1 1');
         if ($mitEuro) {
-            $pdf->text($x0 + $bb[0] + $bb[1] + $bb[2] + 3, $yy + 4.2, 'Betrag', $gs, true, $bb[3] - 6, '1 1 1');
+            $pdf->text($x0 + $bb[0] + $bb[1] + $bb[2] + 3, $yy + 4.2, t('Betrag'), $gs, true, $bb[3] - 6, '1 1 1');
         }
         $yy += 16;
         foreach ($zeilen as $name => $w) {
             $pdf->text($x0 + 3, $yy + 3, (string) $name, $gs);
             $pdf->text($x0 + $bb[0] + 3, $yy + 3, (string) $w['anzahl'], $gs, false, $bb[1] - 6);
-            $pdf->text($x0 + $bb[0] + $bb[1] + 3, $yy + 3, km_de($w['km']), $gs, false, $bb[2] - 6);
+            $pdf->text($x0 + $bb[0] + $bb[1] + 3, $yy + 3, zahl_text($w['km']), $gs, false, $bb[2] - 6);
             if ($mitEuro) {
-                $pdf->text($x0 + $bb[0] + $bb[1] + $bb[2] + 3, $yy + 3, euro_de($w['km'] * $e['pauschale_cent'] / 100), $gs, false, $bb[3] - 6);
+                $pdf->text($x0 + $bb[0] + $bb[1] + $bb[2] + 3, $yy + 3, geld_text($w['km'] * $e['pauschale_cent'] / 100), $gs, false, $bb[3] - 6);
             }
             $yy += 14;
             $pdf->linie($x0, $yy, $x0 + $blockBreite, $yy);
@@ -213,10 +244,10 @@ function export_pdf(array $d): string
     $y += 30;
     $pdf->linie($rand, $y, $rand + 220, $y, '0 0 0', 0.8);
     $pdf->linie($rand + 280, $y, $rand + 500, $y, '0 0 0', 0.8);
-    $pdf->text($rand, $y + 4, 'Ort, Datum', 8, false, null, '0.3 0.3 0.3');
-    $pdf->text($rand + 280, $y + 4, 'Unterschrift', 8, false, null, '0.3 0.3 0.3');
+    $pdf->text($rand, $y + 4, t('Ort, Datum'), 8, false, null, '0.3 0.3 0.3');
+    $pdf->text($rand + 280, $y + 4, t('Unterschrift'), 8, false, null, '0.3 0.3 0.3');
 
-    $pdf->fusszeilen('Fahrtenbuch – erstellt am ' . date('d.m.Y, H:i') . ' Uhr');
+    $pdf->fusszeilen(erstellt_text());
     return $pdf->ausgabe();
 }
 
@@ -228,68 +259,67 @@ function export_druck(array $d): string
     $h = static fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $e = $d['auswertung'];
     $mitEuro = $e['betrag'] !== null;
-    $o = '<h1>Fahrtenbuch</h1><div class="dk-kopf"><div>';
+    $o = '<h1>' . $h(t('Fahrtenbuch')) . '</h1><div class="dk-kopf"><div>';
     foreach ($d['person'] as $i => $z) {
         $o .= $i === 0 ? '<b>' . $h($z) . '</b><br>' : $h($z) . '<br>';
     }
-    $o .= '</div><div>Fahrzeug: ' . $h($d['fahrzeug'] !== '' ? $d['fahrzeug'] : 'alle') . '<br>Zeitraum: ' . $h($d['zeitraum']);
+    $o .= '</div><div>' . $h(t('Fahrzeug') . ': ' . ($d['fahrzeug'] !== '' ? $d['fahrzeug'] : t('alle')))
+        . '<br>' . $h(t('Zeitraum') . ': ' . $d['zeitraum']);
     if ($d['kategorie'] !== '') {
-        $o .= '<br>Kategorie: ' . $h($d['kategorie']);
+        $o .= '<br>' . $h(t('Kategorie') . ': ' . $d['kategorie']);
     }
     $o .= '</div></div>';
 
-    $spalten = ['Datum'];
+    // Spalte => CSS-Klasse (z = rechtsbuendig, nw = nicht umbrechen)
+    $spalten = ['Datum' => 'nw'];
     if ($d['mehrereFahrzeuge']) {
-        $spalten[] = 'Fahrzeug';
+        $spalten['Fahrzeug'] = '';
     }
-    array_push($spalten, 'Start', 'Ziel', 'Tachostand', 'km', 'Kategorie', 'Zweck', 'Notiz');
+    $spalten += ['Start' => '', 'Ziel' => '', 'Tachostand' => 'nw', '{e}' => 'z', 'Kategorie' => '', 'Zweck' => '', 'Notiz' => ''];
+    $klassen = array_values($spalten);
     $o .= '<table class="dk-fahrten"><thead><tr>';
-    foreach ($spalten as $s) {
-        $o .= '<th' . ($s === 'km' ? ' class="z"' : '') . '>' . $s . '</th>';
+    foreach ($spalten as $s => $k) {
+        $o .= '<th' . ($k === 'z' ? ' class="z"' : '') . '>' . $h(t($s)) . '</th>';
     }
     $o .= '</tr></thead><tbody>';
     if (!$d['fahrten']) {
-        $o .= '<tr><td colspan="' . count($spalten) . '">Keine Fahrten in diesem Zeitraum.</td></tr>';
+        $o .= '<tr><td colspan="' . count($spalten) . '">' . $h(t('Keine Fahrten in diesem Zeitraum.')) . '</td></tr>';
     }
     foreach ($d['fahrten'] as $f) {
-        $werte = [datum_de($f['datum'])];
+        $werte = [datum_text($f['datum'])];
         if ($d['mehrereFahrzeuge']) {
             $werte[] = $f['fahrzeug'];
         }
-        array_push($werte, $f['start'], $f['ziel'], tacho_text($f), km_de($f['km']), $f['kategorie'], $f['zweck'], $f['notiz']);
+        array_push($werte, $f['start'], $f['ziel'], tacho_text($f), zahl_text($f['km']), $f['kategorie'], $f['zweck'], $f['notiz']);
         $o .= '<tr>';
         foreach ($werte as $k => $w) {
-            $klasse = match ($spalten[$k]) { 'km' => ' class="z"', 'Datum', 'Tachostand' => ' class="nw"', default => '' };
+            $klasse = $klassen[$k] !== '' ? ' class="' . $klassen[$k] . '"' : '';
             $o .= '<td' . $klasse . '>' . nl2br($h((string) $w)) . '</td>';
         }
         $o .= '</tr>';
     }
     $o .= '</tbody></table>';
 
-    $o .= '<p class="dk-summe">' . $h(sprintf('Summe: %d %s, %s km', $e['anzahl'], $e['anzahl'] === 1 ? 'Fahrt' : 'Fahrten', km_de($e['km'])));
+    $o .= '<p class="dk-summe">' . $h(summe_text($e));
     if ($mitEuro) {
-        $o .= '<br>' . $h(sprintf('Kilometerpauschale %s €/km: %s', number_format($e['pauschale_cent'] / 100, 2, ',', '.'), euro_de($e['betrag'])));
+        $o .= '<br>' . $h(pauschale_text($e));
     }
     $o .= '</p>';
 
-    $bloecke = [['Monat', array_combine(array_map('monat_text', array_keys($e['monate'])), $e['monate']) ?: []],
-                ['Kategorie', $e['kategorien']]];
-    if (count($e['fahrzeuge']) > 1) {
-        $bloecke[] = ['Fahrzeug', $e['fahrzeuge']];
-    }
-    $o .= '<div class="dk-block"><h2>Übersicht</h2><div class="dk-uebersicht">';
+    $bloecke = uebersicht_bloecke($e, false);
+    $o .= '<div class="dk-block"><h2>' . $h(t('Übersicht')) . '</h2><div class="dk-uebersicht">';
     foreach ($bloecke as [$titel, $zeilen]) {
-        $o .= '<table><thead><tr><th>' . $titel . '</th><th class="z">Fahrten</th><th class="z">km</th>'
-            . ($mitEuro ? '<th class="z">Betrag</th>' : '') . '</tr></thead><tbody>';
+        $o .= '<table><thead><tr><th>' . $h($titel) . '</th><th class="z">' . $h(t('Fahrten')) . '</th><th class="z">' . $h(t('{e}')) . '</th>'
+            . ($mitEuro ? '<th class="z">' . $h(t('Betrag')) . '</th>' : '') . '</tr></thead><tbody>';
         foreach ($zeilen as $name => $w) {
-            $o .= '<tr><td>' . $h((string) $name) . '</td><td class="z">' . $w['anzahl'] . '</td><td class="z">' . km_de($w['km']) . '</td>'
-                . ($mitEuro ? '<td class="z">' . $h(euro_de($w['km'] * $e['pauschale_cent'] / 100)) . '</td>' : '') . '</tr>';
+            $o .= '<tr><td>' . $h((string) $name) . '</td><td class="z">' . $w['anzahl'] . '</td><td class="z">' . zahl_text($w['km']) . '</td>'
+                . ($mitEuro ? '<td class="z">' . $h(geld_text($w['km'] * $e['pauschale_cent'] / 100)) . '</td>' : '') . '</tr>';
         }
         $o .= '</tbody></table>';
     }
     $o .= '</div></div>';
-    $o .= '<div class="dk-unterschrift"><div>Ort, Datum</div><div>Unterschrift</div></div>';
-    $o .= '<p class="dk-fuss">Fahrtenbuch – erstellt am ' . date('d.m.Y, H:i') . ' Uhr</p>';
+    $o .= '<div class="dk-unterschrift"><div>' . $h(t('Ort, Datum')) . '</div><div>' . $h(t('Unterschrift')) . '</div></div>';
+    $o .= '<p class="dk-fuss">' . $h(erstellt_text()) . '</p>';
     return $o;
 }
 
@@ -298,27 +328,34 @@ function export_druck(array $d): string
 function export_csv(array $d): string
 {
     $q = static fn(string $s): string => '"' . str_replace('"', '""', $s) . '"';
-    $z = ['"Fahrtenbuch"'];
+    $z = [$q(t('Fahrtenbuch'))];
     foreach ($d['person'] as $p) {
         $z[] = $q($p);
     }
-    $z[] = $q('Fahrzeug: ' . ($d['fahrzeug'] ?: 'alle'));
-    $z[] = $q('Zeitraum: ' . $d['zeitraum']);
+    $z[] = $q(t('Fahrzeug') . ': ' . ($d['fahrzeug'] ?: t('alle')));
+    $z[] = $q(t('Zeitraum') . ': ' . $d['zeitraum']);
     $z[] = '';
-    $z[] = 'Datum;Fahrzeug;Kennzeichen;Start;Ziel;Tacho Start;Tacho Ende;Kilometer;Kategorie;Zweck;Notiz';
+    $z[] = implode(';', array_map($q, csv_spalten()));
     foreach ($d['fahrten'] as $f) {
         $z[] = implode(';', [
-            datum_de($f['datum']), $q($f['fahrzeug']), $q($f['kennzeichen']), $q($f['start']), $q($f['ziel']),
-            $f['km_start'] === null ? '' : km_de($f['km_start']), $f['km_ende'] === null ? '' : km_de($f['km_ende']),
-            km_de($f['km']), $q($f['kategorie']), $q($f['zweck']), $q(str_replace("\n", ' ', $f['notiz'])),
+            datum_text($f['datum']), $q($f['fahrzeug']), $q($f['kennzeichen']), $q($f['start']), $q($f['ziel']),
+            $f['km_start'] === null ? '' : zahl_text($f['km_start']), $f['km_ende'] === null ? '' : zahl_text($f['km_ende']),
+            zahl_text($f['km']), $q($f['kategorie']), $q($f['zweck']), $q(str_replace("\n", ' ', $f['notiz'])),
         ]);
     }
     $e = $d['auswertung'];
-    $z[] = ';;;;;;Summe;' . km_de($e['km']) . ';;;';
+    $z[] = ';;;;;;' . $q(t('Summe')) . ';' . zahl_text($e['km']) . ';;;';
     if ($e['betrag'] !== null) {
-        $z[] = ';;;;;;Pauschale;' . number_format($e['betrag'], 2, ',', '.') . ';;;';
+        $z[] = ';;;;;;' . $q(t('Pauschale')) . ';' . zahl_text((float) $e['betrag'], 2) . ';;;';
     }
     return "\u{FEFF}" . implode("\r\n", $z) . "\r\n";
+}
+
+/** Spaltenkoepfe der Fahrtenliste in CSV und Tabellen (der Import erkennt sie in allen Sprachen). */
+function csv_spalten(): array
+{
+    return [t('Datum'), t('Fahrzeug'), t('Kennzeichen'), t('Start'), t('Ziel'), t('Tacho Start'), t('Tacho Ende'),
+        einheit() === 'mi' ? t('Meilen') : t('Kilometer'), t('Kategorie'), t('Zweck'), t('Notiz')];
 }
 
 /* --------------------------------------------- Tabellen fuer ODS und XLSX */
@@ -335,32 +372,30 @@ function export_blaetter(array $d): array
     $e = $d['auswertung'];
     $mitEuro = $e['betrag'] !== null;
 
-    $z = [[$s('Fahrtenbuch', true)]];
+    $z = [[$s(t('Fahrtenbuch'), true)]];
     foreach ($d['person'] as $p) {
         $z[] = [$s($p)];
     }
-    $z[] = [$s('Fahrzeug: ' . ($d['fahrzeug'] ?: 'alle'))];
-    $z[] = [$s('Zeitraum: ' . $d['zeitraum'])];
+    $z[] = [$s(t('Fahrzeug') . ': ' . ($d['fahrzeug'] ?: t('alle')))];
+    $z[] = [$s(t('Zeitraum') . ': ' . $d['zeitraum'])];
     $z[] = [];
-    $z[] = array_map(fn($t) => $s($t, true), ['Datum', 'Fahrzeug', 'Kennzeichen', 'Start', 'Ziel', 'Tacho Start',
-        'Tacho Ende', 'Kilometer', 'Kategorie', 'Zweck', 'Notiz']);
+    $z[] = array_map(fn($t) => $s($t, true), csv_spalten());
     foreach ($d['fahrten'] as $f) {
         $z[] = [['v' => $f['datum'], 't' => 'd', 'f' => false], $s($f['fahrzeug']), $s($f['kennzeichen']), $s($f['start']),
             $s($f['ziel']), $f['km_start'] === null ? $s('') : $n($f['km_start']), $f['km_ende'] === null ? $s('') : $n($f['km_ende']),
             $n($f['km']), $s($f['kategorie']), $s($f['zweck']), $s($f['notiz'])];
     }
-    $z[] = [$s(''), $s(''), $s(''), $s(''), $s(''), $s(''), $s('Summe', true), $n($e['km'], true)];
+    $z[] = [$s(''), $s(''), $s(''), $s(''), $s(''), $s(''), $s(t('Summe'), true), $n($e['km'], true)];
     if ($mitEuro) {
-        $z[] = [$s(''), $s(''), $s(''), $s(''), $s(''), $s(''), $s('Pauschale', true), $eur($e['betrag'], true)];
+        $z[] = [$s(''), $s(''), $s(''), $s(''), $s(''), $s(''), $s(t('Pauschale'), true), $eur($e['betrag'], true)];
     }
 
     $u = [];
-    $titel = ['Fahrten', 'Kilometer'];
+    $titel = [t('Fahrten'), t('{E}')];
     if ($mitEuro) {
-        $titel[] = 'Betrag';
+        $titel[] = t('Betrag');
     }
-    foreach ([['Monat', array_combine(array_map('monat_text', array_keys($e['monate'])), $e['monate']) ?: []],
-              ['Kategorie', $e['kategorien']], ['Fahrzeug', $e['fahrzeuge']]] as [$gruppe, $werte]) {
+    foreach (uebersicht_bloecke($e, true) as [$gruppe, $werte]) {
         $u[] = array_map(fn($t) => $s($t, true), [$gruppe, ...$titel]);
         foreach ($werte as $name => $w) {
             $zeile = [$s($name), $n($w['anzahl']), $n(round($w['km'], 1))];
@@ -371,15 +406,15 @@ function export_blaetter(array $d): array
         }
         $u[] = [];
     }
-    $summe = [$s('Gesamt', true), $n($e['anzahl'], true), $n($e['km'], true)];
+    $summe = [$s(t('Gesamt'), true), $n($e['anzahl'], true), $n($e['km'], true)];
     if ($mitEuro) {
         $summe[] = $eur($e['betrag'], true);
     }
     $u[] = $summe;
 
     return [
-        'Fahrten' => ['breiten' => [11, 16, 12, 30, 30, 11, 11, 10, 14, 36, 36], 'zeilen' => $z],
-        'Übersicht' => ['breiten' => [22, 10, 12, 12], 'zeilen' => $u],
+        t('Fahrten') => ['breiten' => [11, 16, 12, 30, 30, 11, 11, 10, 14, 36, 36], 'zeilen' => $z],
+        t('Übersicht') => ['breiten' => [22, 10, 12, 12], 'zeilen' => $u],
     ];
 }
 
@@ -405,12 +440,12 @@ function export_ods(array $d): string
                 $stil = $c['f'] ? ' table:style-name="fett"' : '';
                 $tabellen .= match ($c['t']) {
                     'n' => '<table:table-cell' . ($c['f'] ? ' table:style-name="zahlfett"' : ' table:style-name="zahl"')
-                        . ' office:value-type="float" office:value="' . $c['v'] . '"><text:p>' . km_de((float) $c['v']) . '</text:p></table:table-cell>',
+                        . ' office:value-type="float" office:value="' . $c['v'] . '"><text:p>' . zahl_text((float) $c['v']) . '</text:p></table:table-cell>',
                     'e' => '<table:table-cell' . ($c['f'] ? ' table:style-name="eurofett"' : ' table:style-name="euro"')
-                        . ' office:value-type="currency" office:currency="EUR" office:value="' . $c['v'] . '"><text:p>'
-                        . euro_de((float) $c['v']) . '</text:p></table:table-cell>',
+                        . ' office:value-type="currency" office:currency="' . waehrung() . '" office:value="' . $c['v'] . '"><text:p>'
+                        . geld_text((float) $c['v']) . '</text:p></table:table-cell>',
                     'd' => '<table:table-cell table:style-name="datum" office:value-type="date" office:date-value="' . $c['v']
-                        . '"><text:p>' . datum_de($c['v']) . '</text:p></table:table-cell>',
+                        . '"><text:p>' . datum_text($c['v']) . '</text:p></table:table-cell>',
                     default => '<table:table-cell' . $stil . ' office:value-type="string"><text:p>'
                         . xml($c['v']) . '</text:p></table:table-cell>',
                 };
@@ -430,9 +465,9 @@ function export_ods(array $d): string
         . 'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '
         . 'xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"';
     $inhalt = '<?xml version="1.0" encoding="UTF-8"?><office:document-content ' . $ns . ' office:version="1.2"><office:automatic-styles>'
-        . '<number:date-style style:name="Ndatum"><number:day number:style="long"/><number:text>.</number:text><number:month number:style="long"/><number:text>.</number:text><number:year number:style="long"/></number:date-style>'
+        . ods_datumsstil()
         . '<number:number-style style:name="Nzahl"><number:number number:decimal-places="1" number:min-decimal-places="1" number:min-integer-digits="1" number:grouping="true"/></number:number-style>'
-        . '<number:currency-style style:name="Neuro"><number:number number:decimal-places="2" number:min-decimal-places="2" number:min-integer-digits="1" number:grouping="true"/><number:text> </number:text><number:currency-symbol number:language="de" number:country="DE">€</number:currency-symbol></number:currency-style>'
+        . ods_waehrungsstil()
         . '<style:style style:name="fett" style:family="table-cell"><style:text-properties fo:font-weight="bold"/></style:style>'
         . '<style:style style:name="datum" style:family="table-cell" style:data-style-name="Ndatum"/>'
         . '<style:style style:name="zahl" style:family="table-cell" style:data-style-name="Nzahl"/>'
@@ -451,6 +486,40 @@ function export_ods(array $d): string
     ]);
 }
 
+/** Datumsformat fuer ODS nach dem Muster der Sprache (TT.MM.JJJJ, JJJJ-MM-TT, ...). */
+function ods_datumsstil(): string
+{
+    $teile = ['TT' => '<number:day number:style="long"/>', 'MM' => '<number:month number:style="long"/>',
+        'JJJJ' => '<number:year number:style="long"/>'];
+    $x = '';
+    foreach (preg_split('/(TT|MM|JJJJ)/', (string) sprach_meta('datum'), -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY) ?: [] as $t) {
+        $x .= $teile[$t] ?? '<number:text>' . xml($t) . '</number:text>';
+    }
+    return '<number:date-style style:name="Ndatum">' . $x . '</number:date-style>';
+}
+
+/** Waehrungsformat fuer ODS: Zeichen vor oder hinter dem Betrag, wie geld_text(). */
+function ods_waehrungsstil(): string
+{
+    $zahl = '<number:number number:decimal-places="2" number:min-decimal-places="2" number:min-integer-digits="1" number:grouping="true"/>';
+    [$vorn, $hinten] = geld_teile();
+    $zeichen = static fn(string $z): string => '<number:currency-symbol>' . xml($z) . '</number:currency-symbol>';
+    return '<number:currency-style style:name="Neuro">'
+        . ($vorn !== '' ? $zeichen(trim($vorn)) . ($vorn !== trim($vorn) ? '<number:text> </number:text>' : '') : '')
+        . $zahl
+        . ($hinten !== '' ? ($hinten !== trim($hinten) ? '<number:text> </number:text>' : '') . $zeichen(trim($hinten)) : '')
+        . '</number:currency-style>';
+}
+
+/** Was geld_text() vor und hinter die Zahl schreibt, z. B. ['', ' €'] oder ['£', ''] */
+function geld_teile(): array
+{
+    $t = geld_text(1.0);
+    $zahl = zahl_text(1.0, 2);
+    $i = (int) strpos($t, $zahl);
+    return [substr($t, 0, $i), substr($t, $i + strlen($zahl))];
+}
+
 /* --------------------------------------------------------------------- XLSX */
 
 function xlsx_spalte(int $i): string
@@ -466,9 +535,11 @@ function export_xlsx(array $d): string
 {
     $blaetter = export_blaetter($d);
     // Stile: 0 normal, 1 fett, 2 Datum, 3 Zahl 0,0, 4 Zahl fett, 5 Euro, 6 Euro fett
+    [$vorn, $hinten] = geld_teile();
+    $geldFormat = ($vorn !== '' ? '&quot;' . xml($vorn) . '&quot;' : '') . '#,##0.00' . ($hinten !== '' ? '&quot;' . xml($hinten) . '&quot;' : '');
     $stile = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-        . '<numFmts count="3"><numFmt numFmtId="164" formatCode="dd.mm.yyyy"/><numFmt numFmtId="165" formatCode="#,##0.0"/>'
-        . '<numFmt numFmtId="166" formatCode="#,##0.00\ &quot;€&quot;"/></numFmts>'
+        . '<numFmts count="3"><numFmt numFmtId="164" formatCode="' . xml((string) sprach_meta('xlsx_datum')) . '"/><numFmt numFmtId="165" formatCode="#,##0.0"/>'
+        . '<numFmt numFmtId="166" formatCode="' . $geldFormat . '"/></numFmts>'
         . '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
         . '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'
         . '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'

@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-foreach (['basis', 'fahrten', 'karte', 'mail', 'pdf', 'export'] as $teil) {
+foreach (['sprache', 'basis', 'fahrten', 'karte', 'mail', 'pdf', 'export'] as $teil) {
     require __DIR__ . '/../lib/' . $teil . '.php';
 }
 
@@ -39,14 +39,14 @@ function eingabe(): array
 function nur_post(): void
 {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_SERVER['HTTP_X_FAHRTENBUCH'] ?? '') !== '1') {
-        fehler('Ungültige Anfrage.', 400);
+        fehler(t('Ungültige Anfrage.'), 400);
     }
 }
 
 function nur_angemeldet(): void
 {
     if (!ist_angemeldet()) {
-        fehler('Nicht angemeldet.', 401);
+        fehler(t('Nicht angemeldet.'), 401);
     }
 }
 
@@ -93,6 +93,34 @@ function datei_senden(string $inhalt, string $typ, string $name): never
     exit;
 }
 
+/**
+ * Sprache, Einheit, Waehrung und Laender der Adresssuche pruefen und speichern.
+ * Bei der Einrichtung werden fehlende Werte mit Standards belegt.
+ */
+function regionale_einstellungen(array $in, bool $einrichtung): void
+{
+    $pruef = [
+        'sprache' => [fn($w) => sprache_gueltig($w), 'de'],
+        'einheit' => [fn($w) => in_array($w, EINHEITEN, true), 'km'],
+        'waehrung' => [fn($w) => isset(WAEHRUNGEN[$w]), 'EUR'],
+    ];
+    foreach ($pruef as $k => [$ok, $standard]) {
+        $w = isset($in[$k]) ? (string) $in[$k] : null;
+        if ($w !== null && !$ok($w)) {
+            fehler(t('Ungültiger Wert für {feld}.', ['feld' => $k]));
+        }
+        if ($w !== null || $einrichtung) {
+            einstellung_setzen($k, $w ?? $standard);
+        }
+    }
+    if ($einrichtung && isset($in['karte_laender']) && preg_match('/^[a-z]{2}(,[a-z]{2})*$/', (string) $in['karte_laender'])) {
+        einstellung_setzen('karte_laender', (string) $in['karte_laender']);
+    }
+    if (isset($in['sprache'])) {
+        sprache((string) $in['sprache']);
+    }
+}
+
 const EXPORT_TYPEN = [
     'pdf'  => ['application/pdf', 'export_pdf'],
     'csv'  => ['text/csv; charset=utf-8', 'export_csv'],
@@ -100,16 +128,33 @@ const EXPORT_TYPEN = [
     'xlsx' => ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'export_xlsx'],
 ];
 
+/** Sprache und Zeitzone fuer diese Anfrage: Sprache der Oberflaeche (Kopfzeile), sonst die gespeicherte. */
+function anfrage_einstellen(): void
+{
+    $s = strtolower((string) ($_SERVER['HTTP_X_SPRACHE'] ?? ''));
+    sprache(sprache_gueltig($s) ? $s : einstellung('sprache', 'de'));
+    $zone = (string) ($_SERVER['HTTP_X_ZEITZONE'] ?? '');
+    if ($zone === '' || !in_array($zone, DateTimeZone::listIdentifiers(), true)) {
+        $zone = einstellung('zeitzone');
+    } elseif ($zone !== einstellung('zeitzone')) {
+        einstellung_setzen('zeitzone', $zone); // auch fuer das Startprogramm (Namen der Sicherungen)
+    }
+    if ($zone !== '' && in_array($zone, DateTimeZone::listIdentifiers(), true)) {
+        date_default_timezone_set($zone);
+    }
+}
+
 // Nur Aufrufe ueber diesen Rechner selbst zulassen (Schutz gegen fremde Webseiten)
 $host = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')) ?? '');
 if (!in_array($host, ['127.0.0.1', 'localhost'], true)) {
-    fehler('Zugriff nur von diesem Rechner aus.', 403);
+    fehler('Zugriff nur von diesem Rechner aus. / Access from this computer only.', 403);
 }
 
 $a = (string) ($_GET['a'] ?? '');
 lebenszeichen();
 
 try {
+    anfrage_einstellen();
     switch ($a) {
         case 'ping':
             antwort(['ok' => true]);
@@ -121,29 +166,32 @@ try {
                 'mailEingerichtet' => eingerichtet() && mail_eingerichtet(),
                 'name' => APP_NAME, 'version' => APP_VERSION, 'autor' => APP_AUTOR,
                 'ortHinweis' => (string) getenv('FB_ORT_HINWEIS'),
+                'sprache' => einstellung('sprache'),
             ]);
 
         case 'einrichten':
             nur_post();
             if (eingerichtet()) {
-                fehler('Der StreckenStick ist bereits eingerichtet.', 409);
+                fehler(t('Der StreckenStick ist bereits eingerichtet.'), 409);
             }
             $in = eingabe();
             $name = text_bereinigen($in['person']['name'] ?? '', 100);
             if ($name === '') {
-                fehler('Bitte deinen Namen angeben.');
+                fehler(t('Bitte deinen Namen angeben.'));
             }
             if (($r = passwort_regeln((string) ($in['passwort'] ?? ''))) !== null) {
                 fehler($r);
             }
             $mail = text_bereinigen($in['person']['email'] ?? '', 150);
             if ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) {
-                fehler('Die E-Mail-Adresse sieht nicht gültig aus.');
+                fehler(t('Die E-Mail-Adresse sieht nicht gültig aus.'));
             }
             db()->beginTransaction();
             foreach (['name' => 100, 'strasse' => 120, 'plz' => 10, 'ort' => 80, 'telefon' => 40, 'email' => 150] as $k => $max) {
                 einstellung_setzen($k, text_bereinigen($in['person'][$k] ?? '', $max));
             }
+            regionale_einstellungen($in, true);
+            kategorien_uebersetzen();
             if (!fahrzeuge()) {
                 fahrzeug_speichern((array) ($in['fahrzeug'] ?? []));
             }
@@ -155,7 +203,7 @@ try {
         case 'login':
             nur_post();
             if (!passwort_pruefen((string) (eingabe()['passwort'] ?? ''))) {
-                fehler('Passwort nicht korrekt.', 401);
+                fehler(t('Passwort nicht korrekt.'), 401);
             }
             sitzung_starten();
             antwort(['ok' => true]);
@@ -172,7 +220,7 @@ try {
             $art = (string) ($in['art'] ?? 'code');
             $ok = $art === 'mail' ? mailcode_pruefen((string) ($in['code'] ?? '')) : wiederherstellungscode_pruefen((string) ($in['code'] ?? ''));
             if (!$ok) {
-                fehler($art === 'mail' ? 'Der Code ist falsch oder abgelaufen.' : 'Der Wiederherstellungs-Code stimmt nicht.', 401);
+                fehler($art === 'mail' ? t('Der Code ist falsch oder abgelaufen.') : t('Der Wiederherstellungs-Code stimmt nicht.'), 401);
             }
             if (($r = passwort_regeln((string) ($in['passwort'] ?? ''))) !== null) {
                 fehler($r);
@@ -184,12 +232,12 @@ try {
         case 'mailcode':
             nur_post();
             if (!mail_eingerichtet()) {
-                fehler('Der E-Mail-Versand ist nicht eingerichtet. Bitte den Wiederherstellungs-Code verwenden.');
+                fehler(t('Der E-Mail-Versand ist nicht eingerichtet. Bitte den Wiederherstellungs-Code verwenden.'));
             }
             $code = mailcode_neu();
-            mail_senden(einstellung('email'), APP_NAME . ': Code zum Zurücksetzen des Passworts',
-                "Hallo,\n\ndein Code zum Zurücksetzen des Passworts lautet:\n\n    $code\n\n"
-                . "Er gilt 15 Minuten. Wenn du das nicht angefordert hast, kannst du diese Mail ignorieren.\n\n" . APP_NAME);
+            mail_senden(einstellung('email'), APP_NAME . ': ' . t('Code zum Zurücksetzen des Passworts'),
+                t('Hallo,') . "\n\n" . t('dein Code zum Zurücksetzen des Passworts lautet:') . "\n\n    $code\n\n"
+                . t('Er gilt 15 Minuten. Wenn du das nicht angefordert hast, kannst du diese Mail ignorieren.') . "\n\n" . APP_NAME);
             $m = einstellung('email');
             antwort(['ok' => true, 'an' => preg_replace('/(?<=.).(?=[^@]*@)/u', '•', $m)]);
 
@@ -241,16 +289,17 @@ try {
             nur_angemeldet();
             $in = eingabe();
             if (isset($in['email']) && $in['email'] !== '' && !filter_var($in['email'], FILTER_VALIDATE_EMAIL)) {
-                fehler('Die E-Mail-Adresse sieht nicht gültig aus.');
+                fehler(t('Die E-Mail-Adresse sieht nicht gültig aus.'));
             }
             if (array_key_exists('name', $in) && text_bereinigen($in['name'], 100) === '') {
-                fehler('Der Name darf nicht leer sein.');
+                fehler(t('Der Name darf nicht leer sein.'));
             }
-            if (isset($in['pauschale_cent']) && (!is_numeric($in['pauschale_cent']) || $in['pauschale_cent'] < 0 || $in['pauschale_cent'] > 500)) {
-                fehler('Ungültige Kilometerpauschale.');
+            if (isset($in['pauschale_cent']) && (!is_numeric($in['pauschale_cent']) || $in['pauschale_cent'] < 0 || $in['pauschale_cent'] > 5000)) {
+                fehler(t('Ungültige Pauschale.'));
             }
+            regionale_einstellungen($in, false);
             foreach (OEFFENTLICHE_EINSTELLUNGEN as $k) {
-                if (array_key_exists($k, $in)) {
+                if (array_key_exists($k, $in) && !in_array($k, ['sprache', 'einheit', 'waehrung'], true)) {
                     einstellung_setzen($k, text_bereinigen($in[$k], 200));
                 }
             }
@@ -267,7 +316,7 @@ try {
             nur_angemeldet();
             $in = eingabe();
             if (!passwort_pruefen((string) ($in['alt'] ?? ''))) {
-                fehler('Das bisherige Passwort stimmt nicht.', 401);
+                fehler(t('Das bisherige Passwort stimmt nicht.'), 401);
             }
             if (($r = passwort_regeln((string) ($in['neu'] ?? ''))) !== null) {
                 fehler($r);
@@ -280,22 +329,22 @@ try {
             nur_post();
             nur_angemeldet();
             if (!passwort_pruefen((string) (eingabe()['passwort'] ?? ''))) {
-                fehler('Das Passwort stimmt nicht.', 401);
+                fehler(t('Das Passwort stimmt nicht.'), 401);
             }
             antwort(['ok' => true, 'wiederherstellungscode' => wiederherstellungscode_neu()]);
 
         case 'mail_test':
             nur_post();
             nur_angemeldet();
-            mail_senden(einstellung('email'), APP_NAME . ': Test-Mail',
-                "Hallo,\n\ndiese Test-Mail zeigt: Der E-Mail-Versand aus dem StreckenStick funktioniert.\n\n" . APP_NAME);
+            mail_senden(einstellung('email'), APP_NAME . ': ' . t('Test-Mail'),
+                t('Hallo,') . "\n\n" . t('diese Test-Mail zeigt: Der E-Mail-Versand aus dem StreckenStick funktioniert.') . "\n\n" . APP_NAME);
             antwort(['ok' => true]);
 
         case 'export':
             nur_angemeldet();
             $format = (string) ($_GET['format'] ?? 'pdf');
             if (!isset(EXPORT_TYPEN[$format])) {
-                fehler('Unbekanntes Format.');
+                fehler(t('Unbekanntes Format.'));
             }
             $d = export_daten(filter_aus($_GET));
             [$typ, $fn] = EXPORT_TYPEN[$format];
@@ -311,12 +360,12 @@ try {
             $in = eingabe();
             $format = (string) ($in['format'] ?? 'pdf');
             if (!isset(EXPORT_TYPEN[$format])) {
-                fehler('Unbekanntes Format.');
+                fehler(t('Unbekanntes Format.'));
             }
             $an = trim((string) ($in['an'] ?? ''));
             $d = export_daten(filter_aus((array) ($in['filter'] ?? [])));
             [$typ, $fn] = EXPORT_TYPEN[$format];
-            mail_senden($an, text_bereinigen($in['betreff'] ?? 'Fahrtenbuch', 150) ?: 'Fahrtenbuch',
+            mail_senden($an, text_bereinigen($in['betreff'] ?? '', 150) ?: t('Fahrtenbuch'),
                 (string) ($in['text'] ?? ''), [['name' => $d['dateiname'] . '.' . $format, 'inhalt' => $fn($d), 'typ' => $typ]]);
             einstellung_setzen('mail_empfaenger', $an);
             antwort(['ok' => true]);
@@ -331,10 +380,10 @@ try {
             nur_angemeldet();
             $datei = $_FILES['datei']['tmp_name'] ?? '';
             if ($datei === '' || !is_uploaded_file($datei)) {
-                fehler('Keine Datei erhalten.');
+                fehler(t('Keine Datei erhalten.'));
             }
             if (filesize($datei) > 5_000_000) {
-                fehler('Die Datei ist zu groß (höchstens 5 MB).');
+                fehler(t('Die Datei ist zu groß (höchstens 5 MB).'));
             }
             sicherung_erstellen();
             $erg = csv_importieren((string) file_get_contents($datei), (int) ($_POST['fahrzeug_id'] ?? 0),
@@ -345,7 +394,7 @@ try {
             nur_angemeldet();
             $t = adressen_suchen((string) ($_GET['q'] ?? ''));
             if ($t === null) {
-                fehler('Adresssuche gerade nicht erreichbar (keine Internetverbindung?).', 502);
+                fehler(t('Adresssuche gerade nicht erreichbar (keine Internetverbindung?).'), 502);
             }
             antwort(['treffer' => $t]);
 
@@ -358,11 +407,11 @@ try {
             $von = $p((string) ($_GET['von'] ?? ''));
             $nach = $p((string) ($_GET['nach'] ?? ''));
             if ($von === null || $nach === null) {
-                fehler('Ungültige Koordinaten.');
+                fehler(t('Ungültige Koordinaten.'));
             }
             $km = strecke_km($von[0], $von[1], $nach[0], $nach[1]);
             if ($km === null) {
-                fehler('Streckenberechnung gerade nicht erreichbar.', 502);
+                fehler(t('Streckenberechnung gerade nicht erreichbar.'), 502);
             }
             antwort(['km' => $km]);
 
@@ -375,7 +424,7 @@ try {
             antwort(['ok' => true]);
 
         default:
-            fehler('Unbekannte Aktion.', 404);
+            fehler(t('Unbekannte Aktion.'), 404);
     }
 } catch (Eingabefehler $e) {
     if (db()->inTransaction()) {
@@ -389,5 +438,5 @@ try {
         db()->rollBack();
     }
     error_log('StreckenStick: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
-    fehler('Interner Fehler: ' . $e->getMessage(), 500);
+    fehler(t('Interner Fehler: {text}', ['text' => $e->getMessage()]), 500);
 }

@@ -1,7 +1,7 @@
 <?php
 /**
  * StreckenStick – kleiner PDF-Erzeuger ohne Fremdbibliothek
- * (Helvetica, WinAnsi-Kodierung: Umlaute, ß und € funktionieren).
+ * (Helvetica, WinAnsi-Kodierung: Umlaute, ß, å, €, £ funktionieren).
  *
  * Copyright (c) 2026 Jörg Steinhäuser – MIT-Lizenz, siehe LIZENZ.txt
  */
@@ -104,7 +104,7 @@ final class EinfachesPdf
             $alt = $this->aktuell;
             $this->aktuell = '';
             $this->text(36, self::HOEHE - 28, $links, 7.5, false, null, '0.4 0.4 0.4');
-            $this->text(self::BREITE - 236, self::HOEHE - 28, 'Seite ' . ($i + 1) . ' von ' . $gesamt, 7.5, false, 200, '0.4 0.4 0.4');
+            $this->text(self::BREITE - 236, self::HOEHE - 28, t('Seite {nr} von {gesamt}', ['nr' => $i + 1, 'gesamt' => $gesamt]), 7.5, false, 200, '0.4 0.4 0.4');
             $inhalt .= $this->aktuell;
             $this->aktuell = $alt;
         }

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>StreckenStick – Bruksanvisning</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  body { font: 10.5pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0f172a; }
+  h1 { color: #1e40af; font-size: 22pt; margin: 0 0 2mm; }
+  .unter { color: #64748b; margin: 0 0 8mm; }
+  h2 { color: #1e40af; font-size: 13.5pt; margin: 8mm 0 2mm; border-bottom: 1.5px solid #dbe4fb; padding-bottom: 1mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+  p, li { margin: 1mm 0; }
+  ol, ul { padding-left: 6mm; margin: 1mm 0; }
+  .kasten { background: #f1f5f9; border-left: 4px solid #1e40af; padding: 2.5mm 4mm; margin: 3mm 0; break-inside: avoid; }
+  .warn { border-left-color: #b45309; background: #fef3c7; }
+  code, .datei { font-family: Menlo, Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 1mm; border-radius: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0; break-inside: avoid; }
+  td, th { border-bottom: 1px solid #e2e8f0; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { color: #64748b; font-size: 9pt; }
+  .klein { font-size: 9pt; color: #64748b; }
+  .seite { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>🚗 StreckenStick</h1>
+<p class="unter">Körjournalen att ta med · Bruksanvisning · Version 1.2 · för Mac och Windows</p>
+
+<p>Med StreckenStick för du anteckningar om resorna du gör med din egen bil, till exempel för ideellt arbete,
+deklarationen eller ersättning från en förening eller arbetsgivare. Programmet körs direkt från ett USB-minne.
+Du behöver inte installera något och inget konto på internet. <b>Alla uppgifter stannar på stickan.</b></p>
+
+<p class="klein">Programmet finns på svenska, engelska, tyska och nederländska. Vissa fil- och mappnamn på stickan är
+tyska (<span class="datei">Daten</span> = data, <span class="datei">Sicherungen</span> = säkerhetskopior,
+<span class="datei">starten</span> = starta).</p>
+
+<h2>Vad finns på stickan?</h2>
+<table>
+  <tr><td class="datei">StreckenStick starten (Mac).command</td><td>dubbelklicka för att starta StreckenStick på en Mac</td></tr>
+  <tr><td class="datei">StreckenStick starten (Windows).bat</td><td>dubbelklicka för att starta StreckenStick i Windows</td></tr>
+  <tr><td class="datei">Bruksanvisning (Svenska).pdf</td><td>den här bruksanvisningen (finns även på engelska, tyska och nederländska)</td></tr>
+  <tr><td class="datei">LIZENZ.txt</td><td>licens (MIT, fri programvara)</td></tr>
+  <tr><td class="datei">Daten</td><td>dina resor och säkerhetskopiorna (skapas vid första starten)</td></tr>
+  <tr><td class="datei">System</td><td>själva programmet – ändra ingenting här</td></tr>
+</table>
+
+<h2>Starta på en Mac</h2>
+<ol>
+  <li>Sätt i stickan och öppna den i Finder.</li>
+  <li>Dubbelklicka på <b>StreckenStick starten (Mac)</b>.</li>
+  <li>Ett Terminal-fönster med text öppnas, och strax därefter visar webbläsaren StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  <b>Allra första gången</b> säger macOS att filen ”inte kan öppnas” eftersom den kommer från en okänd utvecklare.
+  Det är normalt för gratisprogram utan betalt utvecklarkonto hos Apple. Så här går du vidare:
+  <ol>
+    <li>Stäng meddelandet med <b>Klar</b> eller <b>OK</b>.</li>
+    <li>Öppna <b>Systeminställningar → Integritet och säkerhet</b> och scrolla nedåt.</li>
+    <li>Vid ”StreckenStick starten (Mac).command blockerades” klickar du på <b>Öppna ändå</b> och bekräftar.</li>
+  </ol>
+  I äldre macOS-versioner räcker det med att högerklicka på filen → <b>Öppna</b> → <b>Öppna</b>.
+  Det behövs bara en gång per Mac.
+</div>
+
+<h2>Starta i Windows</h2>
+<ol>
+  <li>Sätt i stickan och öppna den i Utforskaren.</li>
+  <li>Dubbelklicka på <b>StreckenStick starten (Windows)</b>.</li>
+  <li>Ett svart fönster öppnas, och strax därefter visar webbläsaren StreckenStick.</li>
+</ol>
+<div class="kasten warn">
+  Om <b>”Datorn skyddades av Windows”</b> visas klickar du på <b>Mer information</b> och sedan på <b>Kör ändå</b>.
+  Om Windows-brandväggen frågar om åtkomst för ”PHP” kan du välja <b>Avbryt</b>: StreckenStick behöver bara din egen dator.
+</div>
+
+<div class="kasten">
+  <b>Viktigt:</b> låt textfönstret (Terminal eller det svarta fönstret) vara öppet så länge du använder StreckenStick.
+  Det är den lilla motorn i bakgrunden.
+</div>
+
+<h2>Avsluta och dra ut stickan</h2>
+<ol>
+  <li>Klicka på <b>⏻ Avsluta</b> uppe till höger i StreckenStick.</li>
+  <li>Textfönstret visar ”StreckenStick avslutad”. Stäng webbläsarfönstret och textfönstret.</li>
+  <li><b>Mata ut</b> stickan (Mac: utmatningssymbolen i Finder; Windows: ”Säker borttagning av maskinvara”) och dra ut den.</li>
+</ol>
+<p class="klein">Glömt? Om inget StreckenStick-fönster har varit öppet i webbläsaren på 20 minuter avslutas programmet av sig självt.</p>
+
+<h2 class="seite">Första starten: inställning</h2>
+<ol>
+  <li><b>Dina uppgifter:</b> namn, adress, telefon och e-post. De står överst i varje export.</li>
+  <li><b>Ditt fordon:</b> namn (t.ex. ”Volvo V60”), registreringsnummer och dagens mätarställning. Här väljer du också
+      om mätaren visar <b>kilometer eller engelska mil</b> och i vilken <b>valuta</b> (€, £, $, kr, CHF) en ersättning betalas.</li>
+  <li><b>Lösenord:</b> minst 6 tecken. Med det öppnar du StreckenStick i fortsättningen.</li>
+</ol>
+<p><b>Språket</b> (svenska, engelska, tyska, nederländska) väljer du när som helst i menyn uppe till höger.
+Vid första starten följer StreckenStick webbläsarens språk.</p>
+<div class="kasten warn">
+  Därefter visar StreckenStick en <b>återställningskod</b> (t.ex. <code>AB3D-7KMN-Q2RT</code>).
+  <b>Skriv ut den eller skriv ner den</b> och förvara den inte tillsammans med stickan. Med koden kan du välja ett nytt
+  lösenord om du har glömt ditt.
+</div>
+
+<p class="klein">Obs: StreckenStick räknar i kilometer eller engelska mil (1,609 km), inte i svenska mil (10 km).
+Välj <b>Kilometer</b> om din bil visar svenska mätarställningar.</p>
+
+<h2>Registrera en resa</h2>
+<ol>
+  <li>Välj <b>datum, fordon och kategori</b> (t.ex. Ideellt arbete, Tjänsteresa, Privat).</li>
+  <li>Ange <b>start och mål</b>. Platser du har använt tidigare föreslås.</li>
+  <li><b>Sträcka</b>: antingen de körda kilometrarna, eller mätarställningen vid start och slut.
+      Mätarställningen vid start föreslås från den förra resan.</li>
+  <li>Ange <b>syfte</b> (t.ex. ”styrelsemöte”) och vid behov en <b>anteckning</b>.</li>
+  <li>Klicka på <b>Spara resa</b>.</li>
+</ol>
+<h3>Hjälpmedel</h3>
+<ul>
+  <li><b>🔍 Adressökning:</b> skriv gata, husnummer och ort, klicka på 🔍 och välj adressen.
+      Därefter får du byta namn på texten, t.ex. till ”Hemma”. När start och mål har valts så föreslår StreckenStick
+      sträckan enligt kartan (internet krävs).</li>
+  <li><b>🗺 Rutt i Google Maps</b> visar rutten i webbläsaren.</li>
+  <li><b>Återresa</b> vid en sparad resa fyller i formuläret med start och mål ombytta.</li>
+  <li><b>★ Favoriter</b> för sträckor du kör ofta: skapa en gång med ”Spara som favorit”, tryck sedan bara på den överst.</li>
+  <li><b>Luckkontroll:</b> om mätarställningen inte stämmer med förra resan frågar StreckenStick. Du kan ändå spara.</li>
+</ul>
+
+<h2>Översikt och export</h2>
+<p>Under <b>Översikt &amp; export</b> väljer du period, fordon och kategori. Du ser summorna per månad och per
+kategori och alla resor. Där kan du också ändra eller ta bort resor.</p>
+<table>
+  <tr><th>Knapp</th><th>Resultat</th></tr>
+  <tr><td><b>🖨 Skriv ut</b></td><td>skriver ut urvalet direkt, uppbyggt som pdf-filen</td></tr>
+  <tr><td><b>PDF</b></td><td>att spara och lämna in, med dina uppgifter, översikt och en rad för underskrift</td></tr>
+  <tr><td><b>Excel (XLSX)</b></td><td>kalkylblad för Microsoft Excel eller Numbers</td></tr>
+  <tr><td><b>LibreOffice (ODS)</b></td><td>kalkylblad för LibreOffice eller OpenOffice</td></tr>
+  <tr><td><b>CSV</b></td><td>enkel textfil, t.ex. för andra program</td></tr>
+  <tr><td><b>✉ Skicka via e-post</b></td><td>skickar urvalet som bilaga (se ”E-postutskick”)</td></tr>
+</table>
+<p>Filerna hamnar i webbläsarens mapp Hämtade filer. Vid utskrift öppnas webbläsarens utskriftsdialog; där kan du också
+välja ”Spara som PDF”. Exporterna använder det språk som är valt för tillfället.</p>
+
+<h2 class="seite">Inställningar</h2>
+<ul>
+  <li>Ändra <b>personuppgifter</b>.</li>
+  <li><b>Språk, enhet och valuta:</b> kilometer eller engelska mil; €, £, $, kr eller CHF. När du byter enhet räknas
+      redan inmatade värden <b>inte om</b>; de gäller därefter helt enkelt i den nya enheten.</li>
+  <li><b>Fordon:</b> lägg till fler, redigera dem eller markera dem som ”används inte längre”.</li>
+  <li><b>Kategorier:</b> lägg till, byt namn eller ta bort (bara om ingen resa använder dem).</li>
+  <li><b>Kilometerersättning:</b> visar ersättningsbeloppet i översikt och export, t.ex. 2,50 kr per km.</li>
+  <li><b>Ändra lösenord</b> och skapa en ny återställningskod.</li>
+  <li><b>Importera resor</b> från en CSV-fil, t.ex. från CSV-exporten av en annan körjournal.
+      StreckenStick känner igen sina egna exporter på alla fyra språken.</li>
+</ul>
+
+<h2>E-postutskick (frivilligt)</h2>
+<p>StreckenStick kan skicka exporter direkt via e-post och skicka en kod till dig om du glömt lösenordet.
+Det skickar via din egen e-postlåda:</p>
+<ol>
+  <li>Välj din leverantör under <b>Inställningar → E-postutskick</b> (Gmail, iCloud, Yahoo …) eller ”Annan leverantör”
+      och ange leverantörens SMTP-server och port.</li>
+  <li>Ange användarnamn (oftast din e-postadress) och lösenord. Gmail, iCloud, Yahoo och några andra kräver ett eget
+      <b>applösenord</b>, som du skapar i e-postlådans säkerhetsinställningar.</li>
+  <li>Klicka på <b>Spara</b> och kontrollera med <b>Testmeddelande till mig</b>.</li>
+</ol>
+<p>Utan inställt e-postutskick sparar ”Skicka via e-post” filen och öppnar ditt e-postprogram. Bilagan lägger du då
+till själv.</p>
+<div class="kasten warn">E-postlösenordet sparas på stickan. Ta bort åtkomsten med <b>Ta bort åtkomst</b> innan du lämnar
+vidare stickan.</div>
+
+<h2>Glömt lösenordet</h2>
+<p>Klicka på <b>Glömt lösenordet?</b> på inloggningssidan. Ange sedan antingen <b>återställningskoden</b> eller, om
+e-postutskick är inställt, begär en <b>kod via e-post</b> (gäller i 15 minuter). Välj därefter ett nytt lösenord. Du får
+då en ny återställningskod; den gamla gäller inte längre.</p>
+
+<h2 class="seite">Säkerhetskopiering</h2>
+<ul>
+  <li>Vid varje start gör StreckenStick automatiskt en säkerhetskopia i mappen <span class="datei">Daten/Sicherungen</span>.
+      De 10 senaste sparas. Med <b>Säkerhetskopiera nu</b> går det även däremellan.</li>
+  <li>Ett USB-minne kan försvinna eller gå sönder. Kopiera därför då och då hela mappen <span class="datei">Daten</span>
+      till datorn, till exempel efter varje export.</li>
+  <li><b>Återställa:</b> avsluta StreckenStick, byt namn på filen <span class="datei">Daten/fahrtenbuch.sqlite</span> och
+      kopiera den önskade säkerhetskopian från <span class="datei">Daten/Sicherungen</span> till mappen
+      <span class="datei">Daten</span> som <span class="datei">fahrtenbuch.sqlite</span>.</li>
+</ul>
+
+<h2>Lämna vidare stickan</h2>
+<p>StreckenStick är fri programvara. Du får lämna den vidare till andra kostnadsfritt.</p>
+<ul>
+  <li><b>Tom sticka till någon annan:</b> kopiera allt utom mappen <span class="datei">Daten</span> till en ny sticka.
+      Vid första starten börjar inställningen från början.</li>
+  <li><b>Ny sticka till dig själv:</b> kopiera hela innehållet inklusive <span class="datei">Daten</span>.</li>
+  <li>För att både Mac och Windows ska kunna läsa och skriva på stickan bör den vara formaterad som <b>exFAT</b>
+      (nya stickor är oftast det).</li>
+</ul>
+
+<h2>Dataskydd</h2>
+<p>Dina resor och personuppgifter stannar på stickan. StreckenStick har inget konto på internet och skickar inga
+uppgifter till författaren. Programmet går bara ut på internet när du själv utlöser det:</p>
+<ul>
+  <li>vid <b>adressökning</b> (söktext till Nominatim/OpenStreetMap) och vid <b>förslag på sträcka</b> (koordinater till OSRM),</li>
+  <li>vid <b>Rutt i Google Maps</b> (start och mål till Google),</li>
+  <li>vid <b>e-postutskick</b> via din egen e-postlåda.</li>
+</ul>
+<p>Uppgifterna på stickan är inte krypterade. Lösenordet skyddar mot nyfikna blickar, men inte mot någon som tar
+stickan och öppnar databasfilen med andra program.</p>
+
+<h2>Om något inte fungerar</h2>
+<table>
+  <tr><th>Problem</th><th>Lösning</th></tr>
+  <tr><td>Webbläsaren öppnas inte</td><td>Skriv in adressen från textfönstret (t.ex. <code>http://127.0.0.1:52665/</code>) i webbläsaren.</td></tr>
+  <tr><td>”StreckenStick körs inte längre”</td><td>Textfönstret stängdes eller StreckenStick avslutades efter 20 minuter. Starta helt enkelt om.</td></tr>
+  <tr><td>”Det går inte att skriva till den här mappen”</td><td>Stickan är skrivskyddad (skjutreglage?) eller full.</td></tr>
+  <tr><td>Adressökning eller förslag på sträcka fungerar inte</td><td>Ingen internetanslutning. Ange sträckan själv.</td></tr>
+  <tr><td>Testmeddelandet misslyckas</td><td>Kontrollera användarnamn och (app)lösenord; tillåt SMTP-utskick hos leverantören.</td></tr>
+  <tr><td>Mac: filen ”skadad” eller ”kan inte öppnas”</td><td>Se rutan ”Allra första gången” på sidan 1.</td></tr>
+</table>
+
+<h2>Om StreckenStick</h2>
+<p>Författare: Jörg Steinhäuser · Fri programvara under MIT-licensen, se <span class="datei">LIZENZ.txt</span>.<br>
+Från samma författare: <b>ValuSafe</b>, inventarieförteckningen för hem och försäkring – https://valusafe.palindrom.de</p>
+<p class="klein">Innehåller PHP (PHP License) och andra fria komponenter, se <span class="datei">System/DRITTANBIETER.txt</span>.
+Kartdata © OpenStreetMaps bidragsgivare (ODbL). Programvaran tillhandahålls utan någon garanti.</p>
+
+</body>
+</html>
