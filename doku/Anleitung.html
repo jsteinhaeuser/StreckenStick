@@ -25,7 +25,7 @@
 <body>
 
 <h1>🚗 StreckenStick</h1>
-<p class="unter">Das Fahrtenbuch zum Mitnehmen · Anleitung · Version 1.2 · für Mac und Windows</p>
+<p class="unter">Das Fahrtenbuch zum Mitnehmen · Anleitung · Version 1.3 · für Mac und Windows</p>
 
 <p>Mit dem StreckenStick hältst du deine Fahrten mit dem eigenen Auto fest, zum Beispiel für ein Ehrenamt,
 die Steuererklärung oder die Abrechnung mit einem Verein. Es läuft direkt vom USB-Stick. Du musst nichts
@@ -86,7 +86,7 @@ installieren und brauchst kein Benutzerkonto im Internet. <b>Alle Daten bleiben 
 
 <h2 class="seite">Beim ersten Start: Einrichtung</h2>
 <ol>
-  <li><b>Deine Angaben:</b> Name, Anschrift, Telefon und E-Mail. Sie stehen oben auf jedem Export.</li>
+  <li><b>Deine Angaben:</b> Name, Anschrift, Telefon und E-Mail. Sie stehen oben auf jedem Export. Pflicht ist nur der Name. Die E-Mail-Adresse brauchst du zusätzlich für den Mail-Versand und „Passwort vergessen“ per Code.</li>
   <li><b>Dein Fahrzeug:</b> Bezeichnung (z. B. „VW Golf“), Kennzeichen und der heutige Tachostand. Hier wählst du auch,
       ob der Tacho <b>Kilometer oder Meilen</b> zeigt und in welcher <b>Währung</b> (€, £, $, kr, CHF) eine Pauschale
       abgerechnet wird.</li>
@@ -116,13 +116,14 @@ Beim ersten Start richtet sich der StreckenStick nach der Sprache deines Browser
       die Strecke laut Karte vor (Internet nötig).</li>
   <li><b>🗺 Route in Google Maps</b> zeigt die Strecke im Browser.</li>
   <li><b>Rückfahrt</b> bei einer gespeicherten Fahrt füllt das Formular mit vertauschtem Start und Ziel.</li>
+  <li><b>Kopieren</b> übernimmt eine gespeicherte Fahrt als neue Fahrt mit heutigem Datum, praktisch für Strecken, die sich ab und zu wiederholen.</li>
   <li><b>★ Favoriten</b> für Strecken, die du oft fährst: einmal mit „Als Favorit merken“ anlegen, später oben antippen.</li>
   <li><b>Lückenprüfung:</b> Passt der Tachostand nicht zur vorigen Fahrt, fragt der StreckenStick nach. Du kannst trotzdem speichern.</li>
 </ul>
 
 <h2>Übersicht und Export</h2>
 <p>Unter <b>Übersicht &amp; Export</b> wählst du Zeitraum, Fahrzeug und Kategorie. Du siehst die Summen je Monat und
-je Kategorie und alle Fahrten. Fahrten lassen sich dort auch ändern oder löschen.</p>
+je Kategorie und alle Fahrten. Fahrten lassen sich dort auch ändern oder löschen. Das Suchfeld über der Liste findet Fahrten nach Start, Ziel, Zweck oder Notiz.</p>
 <table>
   <tr><th>Knopf</th><th>Ergebnis</th></tr>
   <tr><td><b>🖨 Drucken</b></td><td>druckt die Auswahl direkt aus, aufgebaut wie das PDF</td></tr>
@@ -171,12 +172,19 @@ neues Passwort festlegen. Du bekommst dabei einen neuen Wiederherstellungs-Code,
 <ul>
   <li>Bei jedem Start legt der StreckenStick automatisch eine Sicherung im Ordner <span class="datei">Daten/Sicherungen</span> an.
       Die letzten 10 bleiben erhalten. Mit <b>Jetzt sichern</b> geht es auch zwischendurch.</li>
-  <li>Ein USB-Stick kann verloren gehen oder kaputtgehen. Kopiere deshalb ab und zu den ganzen Ordner
-      <span class="datei">Daten</span> auf deinen Computer, zum Beispiel nach jedem Export.</li>
+  <li>Ein USB-Stick kann verloren gehen oder kaputtgehen. Lade deshalb unter <b>Einstellungen → Datensicherung</b> ab und zu
+      mit <b>💾 Sicherung herunterladen</b> eine Sicherung auf den Computer. Liegt die letzte mehr als 30 Tage zurück,
+      erinnert dich der StreckenStick daran.</li>
   <li><b>Zurückholen:</b> StreckenStick beenden, die Datei <span class="datei">Daten/fahrtenbuch.sqlite</span> umbenennen
       und die gewünschte Sicherung aus <span class="datei">Daten/Sicherungen</span> als <span class="datei">fahrtenbuch.sqlite</span>
-      in den Ordner <span class="datei">Daten</span> kopieren.</li>
+      in den Ordner <span class="datei">Daten</span> kopieren. Mit einer heruntergeladenen Sicherung geht es genauso.</li>
 </ul>
+
+<h2>Jahresabschluss</h2>
+<p>Unter <b>Einstellungen → Jahresabschluss</b> kannst du ein Jahr abschließen, z. B. wenn du das Fahrtenbuch beim Verein oder
+Finanzamt abgegeben hast. Fahrten aus diesem Jahr sind mit 🔒 markiert. Ändern und Löschen fragen dann nach, der Import lässt
+das Jahr aus. Der Abschluss lässt sich wieder aufheben. Er schützt vor Versehen. Ein amtlich anerkanntes, unveränderbares Fahrtenbuch,
+wie es z. B. für die 1-%-Regelung beim Firmenwagen verlangt wird, ist der StreckenStick nicht.</p>
 
 <h2>Den Stick weitergeben</h2>
 <p>Der StreckenStick ist freie Software. Du darfst es kostenlos an andere weitergeben.</p>

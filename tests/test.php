@@ -308,6 +308,51 @@ try {
     $name = (string) ($r['json']['name'] ?? '');
     pruefe($name !== '' && is_file("$daten/Sicherungen/$name"), 'Sicherung angelegt');
 
+    /* -------------------------------------------------------- Sicherung herunterladen */
+    echo "Sicherung herunterladen\n";
+    $d = anfrage('daten')['json']['daten'] ?? [];
+    pruefe(($d['sicherung_faellig'] ?? null) === false && ($d['sicherung_geladen'] ?? null) === '', 'keine Erinnerung direkt nach den ersten Fahrten');
+    $r = anfrage('sicherung_laden', []);
+    $kopf = implode("\n", $r['kopf']);
+    pruefe($r['status'] === 200 && str_starts_with($r['roh'], 'SQLite format 3') && str_contains($kopf, 'StreckenStick_Sicherung_'), 'Sicherung als SQLite-Datei heruntergeladen');
+    $d = anfrage('daten')['json']['daten'] ?? [];
+    pruefe(($d['sicherung_geladen'] ?? '') !== '' && ($d['sicherung_faellig'] ?? null) === false, 'Zeitpunkt des Downloads gemerkt');
+    require_once $system . '/app/lib/basis.php';
+    $pdo = new PDO('sqlite:' . db_adresse("$daten/fahrtenbuch.sqlite"));
+    $pdo->prepare("UPDATE einstellungen SET wert = ? WHERE schluessel = 'sicherung_geladen'")->execute([date('c', time() - 40 * 86400)]);
+    $pdo = null;
+    pruefe((anfrage('daten')['json']['daten']['sicherung_faellig'] ?? null) === true, 'Erinnerung nach 40 Tagen ohne Download');
+    pruefe(anfrage('sicherung_laden', null)['status'] === 400, 'Download nur per POST');
+
+    /* -------------------------------------------------------- Jahresabschluss */
+    echo "Jahresabschluss\n";
+    pruefe(anfrage('jahr_abschliessen', ['jahr' => (int) date('Y') + 1])['status'] === 400, 'zukünftiges Jahr kann nicht abgeschlossen werden');
+    $f0 = null;
+    foreach ($d['fahrten'] ?? [] as $f) {
+        if (str_starts_with($f['datum'], '2026')) {
+            $f0 = $f;
+            break;
+        }
+    }
+    $r = anfrage('jahr_abschliessen', ['jahr' => 2026]);
+    pruefe(isset($r['json']['daten']['abschluesse']['2026']), 'Jahr 2026 abgeschlossen');
+    $r = anfrage('fahrt_loeschen', ['id' => $f0['id']]);
+    $noch = array_filter(anfrage('daten')['json']['daten']['fahrten'] ?? [], fn($f) => $f['id'] === $f0['id']);
+    pruefe(isset($r['json']['abgeschlossen']) && count($noch) === 1, 'Löschen im abgeschlossenen Jahr fragt nach, Fahrt bleibt');
+    $g = $f0;
+    $g['zweck'] = 'Geändert nach Abschluss';
+    $r = anfrage('fahrt_speichern', ['fahrt' => $g]);
+    pruefe(isset($r['json']['abgeschlossen']), 'Ändern im abgeschlossenen Jahr fragt nach');
+    $r = anfrage('fahrt_speichern', ['fahrt' => $g, 'abschluss_ok' => true, 'bestaetigt' => true]);
+    pruefe(($r['json']['ok'] ?? false) === true, 'Ändern nach Bestätigung möglich');
+    $neu = $csv . "08.12.2026;\"VW Golf\";\"AB-CD 123\";\"Zuhause\";\"Bücherei\";;;3,5;\"Ehrenamt\";\"Bücher\";\"\"\r\n";
+    $inhalt = "--$grenze\r\nContent-Disposition: form-data; name=\"fahrzeug_id\"\r\n\r\n$fz\r\n"
+        . "--$grenze\r\nContent-Disposition: form-data; name=\"datei\"; filename=\"import.csv\"\r\nContent-Type: text/csv\r\n\r\n$neu\r\n--$grenze--\r\n";
+    $e = anfrage('import', null, ['inhalt' => $inhalt, 'typ' => "multipart/form-data; boundary=$grenze"])['json']['ergebnis'] ?? [];
+    pruefe(($e['importiert'] ?? -1) === 0 && str_contains(implode(' ', $e['fehler'] ?? []), '2026 ist abgeschlossen'), 'Import lässt das abgeschlossene Jahr aus');
+    $r = anfrage('jahr_abschliessen', ['jahr' => 2026, 'aufheben' => true]);
+    pruefe(($r['json']['daten']['abschluesse'] ?? null) === [], 'Abschluss aufgehoben');
+
     /* -------------------------------------------------------- Anmeldung und Passwort */
     echo "Anmeldung und Passwort\n";
     anfrage('logout', []);

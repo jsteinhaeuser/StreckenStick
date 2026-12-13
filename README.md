@@ -12,13 +12,14 @@ auf **Mac und Windows**: nichts installieren, kein Konto im Internet, alle Daten
 - Fahrten mit Datum, Start, Ziel, Kilometern oder Tachostand, Zweck, Kategorie und Notiz
 - Auf **Deutsch, Englisch, Niederländisch und Schwedisch**, in Kilometern oder Meilen, Pauschale in €, £, $, kr oder CHF
 - Adresssuche und Streckenvorschlag über OpenStreetMap (Nominatim, OSRM), Route in Google Maps
-- Favoriten für häufige Strecken, Rückfahrt mit einem Klick, Prüfung auf Lücken im Tachostand
+- Favoriten für häufige Strecken, Rückfahrt und Kopie mit einem Klick, Suche in den Fahrten, Prüfung auf Lücken im Tachostand
 - Mehrere Fahrzeuge und frei wählbare Kategorien
 - Übersicht je Monat und Kategorie, Kilometer- bzw. Meilenpauschale
 - Direkt **drucken** oder exportieren als **PDF** (mit Unterschriftszeile), **Excel (XLSX)**, **LibreOffice (ODS)** und **CSV**
 - Versand per E-Mail über das eigene Postfach (freiwillig)
 - Passwort vergessen: Wiederherstellungs-Code oder Code per E-Mail
-- Automatische Sicherung bei jedem Start, CSV-Import
+- Automatische Sicherung bei jedem Start, Sicherung auf den Computer mit Erinnerung, CSV-Import
+- Jahresabschluss: abgeschlossene Jahre sind vor versehentlichen Änderungen geschützt
 
 ## Herunterladen und benutzen
 

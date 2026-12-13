@@ -81,6 +81,9 @@ function alle_daten(): array
         'orte' => orte(),
         'fahrten' => fahrten_liste([], false),
         'sicherungen' => array_slice(sicherungen(), 0, 10),
+        'sicherung_geladen' => einstellung('sicherung_geladen'),
+        'sicherung_faellig' => sicherung_faellig(),
+        'abschluesse' => abschluesse(),
     ];
 }
 
@@ -250,6 +253,9 @@ try {
             nur_angemeldet();
             $in = eingabe();
             $f = fahrt_pruefen($in['fahrt'] ?? null);
+            if (empty($in['abschluss_ok']) && ($h = abschluss_hinweis($f['id'], $f['datum'])) !== null) {
+                antwort(['abgeschlossen' => $h]);
+            }
             if (empty($in['bestaetigt']) && ($l = tacho_luecke($f)) !== null) {
                 antwort(['luecke' => $l]);
             }
@@ -262,7 +268,12 @@ try {
         case 'fahrt_loeschen':
             nur_post();
             nur_angemeldet();
-            fahrt_loeschen((string) (eingabe()['id'] ?? ''));
+            $in = eingabe();
+            $id = (string) ($in['id'] ?? '');
+            if (empty($in['abschluss_ok']) && ($h = abschluss_hinweis($id, null)) !== null) {
+                antwort(['abgeschlossen' => $h]);
+            }
+            fahrt_loeschen($id);
             antwort(['ok' => true, 'daten' => alle_daten()]);
 
         case 'fahrzeug_speichern':
@@ -374,6 +385,18 @@ try {
             nur_post();
             nur_angemeldet();
             antwort(['ok' => true, 'name' => sicherung_erstellen(), 'daten' => alle_daten()]);
+
+        case 'sicherung_laden':
+            nur_post();
+            nur_angemeldet();
+            datei_senden(sicherung_zum_laden(), 'application/vnd.sqlite3', 'StreckenStick_Sicherung_' . date('Y-m-d') . '.sqlite');
+
+        case 'jahr_abschliessen':
+            nur_post();
+            nur_angemeldet();
+            $in = eingabe();
+            jahr_abschliessen((int) ($in['jahr'] ?? 0), empty($in['aufheben']));
+            antwort(['ok' => true, 'daten' => alle_daten()]);
 
         case 'import':
             nur_post();

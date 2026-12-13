@@ -12,13 +12,14 @@ nothing to install, no online account, all data stays on the stick.
 - Trips with date, start, destination, distance or odometer readings, purpose, category and note
 - In **English, German, Dutch and Swedish**, in miles or kilometres, allowance in £, $, €, kr or CHF
 - Address search and distance suggestion via OpenStreetMap (Nominatim, OSRM), route in Google Maps
-- Favourites for frequent routes, return trip with one click, check for gaps in the odometer readings
+- Favourites for frequent routes, return trip and copy with one click, search in the trips, check for gaps in the odometer readings
 - Several vehicles and your own categories
 - Overview by month and category, mileage allowance
 - **Print** directly or export as **PDF** (with a signature line), **Excel (XLSX)**, **LibreOffice (ODS)** and **CSV**
 - Sending by email through your own mailbox (optional)
 - Forgotten password: recovery code or code by email
-- Automatic backup on every start, CSV import
+- Automatic backup on every start, backup to the computer with a reminder, CSV import
+- Year-end closing: closed years are protected against accidental changes
 
 ## Download and use
 

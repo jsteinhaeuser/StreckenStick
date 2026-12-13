@@ -25,7 +25,7 @@
 <body>
 
 <h1>🚗 StreckenStick</h1>
-<p class="unter">De rittenregistratie om mee te nemen · Handleiding · Versie 1.2 · voor Mac en Windows</p>
+<p class="unter">De rittenregistratie om mee te nemen · Handleiding · Versie 1.3 · voor Mac en Windows</p>
 
 <p>Met de StreckenStick houd je de ritten bij die je met je eigen auto maakt, bijvoorbeeld voor vrijwilligerswerk,
 je belastingaangifte of de onkostenvergoeding van een vereniging of werkgever. Hij draait direct vanaf een USB-stick.
@@ -89,7 +89,7 @@ zijn Duits (<span class="datei">Daten</span> = gegevens, <span class="datei">Sic
 
 <h2 class="seite">Bij de eerste start: instellen</h2>
 <ol>
-  <li><b>Je gegevens:</b> naam, adres, telefoon en e-mail. Ze staan bovenaan elke export.</li>
+  <li><b>Je gegevens:</b> naam, adres, telefoon en e-mail. Ze staan bovenaan elke export. Alleen de naam is verplicht. Het e-mailadres heb je daarnaast nodig voor verzenden per e-mail en voor ‘Wachtwoord vergeten?’ met een code.</li>
   <li><b>Je voertuig:</b> naam (bijv. „VW Golf”), kenteken en de tellerstand van vandaag. Hier kies je ook of de teller
       <b>kilometers of mijlen</b> aangeeft en in welke <b>valuta</b> (€, £, $, kr, CHF) een vergoeding wordt uitbetaald.</li>
   <li><b>Wachtwoord:</b> minstens 6 tekens. Daarmee open je voortaan de StreckenStick.</li>
@@ -118,13 +118,14 @@ Bij de eerste start volgt de StreckenStick de taal van je browser.</p>
       de afstand volgens de kaart voor (internet nodig).</li>
   <li><b>🗺 Route in Google Maps</b> toont de route in je browser.</li>
   <li><b>Terugrit</b> bij een opgeslagen rit vult het formulier met omgewisselde start en bestemming.</li>
+  <li><b>Kopiëren</b> neemt een opgeslagen rit over als nieuwe rit met de datum van vandaag, handig voor routes die af en toe terugkomen.</li>
   <li><b>★ Favorieten</b> voor routes die je vaak rijdt: één keer aanmaken met „Als favoriet bewaren”, later bovenaan aantikken.</li>
   <li><b>Controle op gaten:</b> past de tellerstand niet bij de vorige rit, dan vraagt de StreckenStick het na. Je kunt toch opslaan.</li>
 </ul>
 
 <h2>Overzicht en export</h2>
 <p>Onder <b>Overzicht &amp; export</b> kies je periode, voertuig en categorie. Je ziet de totalen per maand en per
-categorie en alle ritten. Ritten kun je daar ook wijzigen of verwijderen.</p>
+categorie en alle ritten. Ritten kun je daar ook wijzigen of verwijderen. Het zoekveld boven de lijst vindt ritten op start, bestemming, doel of notitie.</p>
 <table>
   <tr><th>Knop</th><th>Resultaat</th></tr>
   <tr><td><b>🖨 Afdrukken</b></td><td>drukt de selectie direct af, opgebouwd zoals de pdf</td></tr>
@@ -174,12 +175,18 @@ nieuwe herstelcode; de oude geldt niet meer.</p>
 <ul>
   <li>Bij elke start maakt de StreckenStick automatisch een back-up in de map <span class="datei">Daten/Sicherungen</span>.
       De laatste 10 blijven bewaard. Met <b>Nu back-up maken</b> kan het ook tussendoor.</li>
-  <li>Een USB-stick kan kwijtraken of kapotgaan. Kopieer daarom af en toe de hele map <span class="datei">Daten</span>
-      naar je computer, bijvoorbeeld na elke export.</li>
+  <li>Een USB-stick kan kwijtraken of kapotgaan. Download daarom af en toe onder <b>Instellingen → Back-up</b> met
+      <b>💾 Back-up downloaden</b> een back-up naar je computer. Is de laatste meer dan 30 dagen oud, dan herinnert de StreckenStick je eraan.</li>
   <li><b>Terugzetten:</b> sluit de StreckenStick af, hernoem het bestand <span class="datei">Daten/fahrtenbuch.sqlite</span>
       en kopieer de gewenste back-up uit <span class="datei">Daten/Sicherungen</span> als <span class="datei">fahrtenbuch.sqlite</span>
-      naar de map <span class="datei">Daten</span>.</li>
+      naar de map <span class="datei">Daten</span>. Met een gedownloade back-up werkt het net zo.</li>
 </ul>
+
+<h2>Jaarafsluiting</h2>
+<p>Onder <b>Instellingen → Jaarafsluiting</b> kun je een jaar afsluiten, bijv. als je de rittenregistratie hebt ingeleverd. Ritten uit
+dat jaar zijn gemarkeerd met 🔒. Wijzigen en verwijderen vragen dan om bevestiging, de import slaat het jaar over. De afsluiting kan
+weer worden opgeheven. Ze beschermt tegen vergissingen. Een officieel erkende, onveranderbare rittenregistratie, zoals die bijv. voor
+een auto van de zaak kan worden gevraagd, is de StreckenStick niet.</p>
 
 <h2>De stick doorgeven</h2>
 <p>De StreckenStick is vrije software. Je mag hem gratis aan anderen doorgeven.</p>

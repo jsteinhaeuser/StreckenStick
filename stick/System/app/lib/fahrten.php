@@ -449,6 +449,9 @@ function csv_importieren(string $inhalt, int $fahrzeugId, ?int $kategorieId): ar
                 $weg++;
                 continue;
             }
+            if (isset(abschluesse()[substr($f['datum'], 0, 4)])) {
+                throw new Eingabefehler(t('Das Jahr {jahr} ist abgeschlossen.', ['jahr' => substr($f['datum'], 0, 4)]));
+            }
             fahrt_speichern($f);
             $ok++;
         } catch (Eingabefehler $e) {
@@ -538,4 +541,73 @@ function sicherungen(): array
     $alle = glob(sicherungen_ordner() . DIRECTORY_SEPARATOR . 'fahrtenbuch_*.sqlite') ?: [];
     rsort($alle);
     return array_map(fn($p) => ['name' => basename($p), 'groesse' => filesize($p), 'zeit' => date('c', filemtime($p))], $alle);
+}
+
+/** Erstellt eine frische Sicherung fuer den Download und merkt sich den Zeitpunkt. Liefert den Inhalt. */
+function sicherung_zum_laden(): string
+{
+    $name = sicherung_erstellen();
+    $inhalt = (string) file_get_contents(sicherungen_ordner() . DIRECTORY_SEPARATOR . $name);
+    einstellung_setzen('sicherung_geladen', date('c'));
+    return $inhalt;
+}
+
+/**
+ * Erinnerung: Die letzte Sicherung auf dem Computer ist mehr als 30 Tage her.
+ * Ohne bisherige Sicherung zaehlt die aelteste erfasste Fahrt, damit nicht gleich nach der Einrichtung gemahnt wird.
+ */
+function sicherung_faellig(): bool
+{
+    $ref = einstellung('sicherung_geladen');
+    if ($ref === '') {
+        $ref = (string) db()->query('SELECT MIN(erstellt) FROM fahrten')->fetchColumn();
+    }
+    $zeit = $ref === '' ? false : strtotime($ref);
+    return $zeit !== false && $zeit < time() - 30 * 86400;
+}
+
+/* ---------------------------------------------------------- Jahresabschluss */
+
+/** Abgeschlossene Jahre: Jahr => Zeitpunkt des Abschlusses (ISO). */
+function abschluesse(): array
+{
+    $d = json_decode(einstellung('abschluesse'), true);
+    return is_array($d) ? $d : [];
+}
+
+function jahr_abschliessen(int $jahr, bool $abschliessen): void
+{
+    if ($jahr < 1990 || $jahr > (int) date('Y')) {
+        throw new Eingabefehler(t('Ungültiges Jahr.'));
+    }
+    $a = abschluesse();
+    if ($abschliessen) {
+        $a[(string) $jahr] = date('c');
+    } else {
+        unset($a[(string) $jahr]);
+    }
+    ksort($a);
+    einstellung_setzen('abschluesse', $a ? (string) json_encode($a) : '');
+}
+
+/** Hinweis, wenn eine Fahrt (bisheriges oder neues Datum) in einem abgeschlossenen Jahr liegt, sonst null. */
+function abschluss_hinweis(string $id, ?string $neuesDatum): ?string
+{
+    $jahre = [];
+    $st = db()->prepare('SELECT datum FROM fahrten WHERE id = ?');
+    $st->execute([$id]);
+    $alt = $st->fetchColumn();
+    if ($alt !== false) {
+        $jahre[] = substr((string) $alt, 0, 4);
+    }
+    if ($neuesDatum !== null) {
+        $jahre[] = substr($neuesDatum, 0, 4);
+    }
+    $a = abschluesse();
+    foreach (array_unique($jahre) as $j) {
+        if (isset($a[$j])) {
+            return t('Das Jahr {jahr} ist abgeschlossen. Fahrten darin sollten nur noch in Ausnahmefällen geändert werden.', ['jahr' => $j]);
+        }
+    }
+    return null;
 }

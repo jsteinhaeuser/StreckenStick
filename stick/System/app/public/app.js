@@ -181,6 +181,7 @@ function zeigeTab(tab) {
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => zeigeTab(b.dataset.tab));
 
 function zeichnen() {
+  zeichneErinnerung();
   if (aktuellerTab === 'fahrt') zeichneFahrt();
   if (aktuellerTab === 'uebersicht') zeichneUebersicht();
   if (aktuellerTab === 'einstellungen') zeichneEinstellungen();
@@ -331,7 +332,7 @@ function zeichneFahrt() {
 function fahrtHtml(f) {
   return `<div class="fahrt">
     <div class="fahrt-oben"><div>
-      <div class="meta">${datumText(f.datum)} · ${esc(f.fahrzeug)}${f.kategorie ? ' · ' + esc(f.kategorie) : ''}</div>
+      <div class="meta">${D.abschluesse?.[f.datum.slice(0, 4)] ? `<span title="${esc(t('Jahr abgeschlossen'))}">🔒</span> ` : ''}${datumText(f.datum)} · ${esc(f.fahrzeug)}${f.kategorie ? ' · ' + esc(f.kategorie) : ''}</div>
       <div class="route">${esc(f.start)} → ${esc(f.ziel)}</div>
       <div class="meta">${esc(f.zweck)}${f.km_start != null ? ` · ${esc(t('Tacho'))} ${kmText(f.km_start)} – ${kmText(f.km_ende)}` : ''}</div>
       ${f.notiz ? `<div class="notiz">${esc(f.notiz)}</div>` : ''}
@@ -339,6 +340,7 @@ function fahrtHtml(f) {
     <div class="aktionen">
       <button type="button" class="klein" data-aktion="aendern" data-id="${esc(f.id)}">${esc(t('Ändern'))}</button>
       <button type="button" class="klein" data-aktion="rueckfahrt" data-id="${esc(f.id)}">${esc(t('Rückfahrt'))}</button>
+      <button type="button" class="klein" data-aktion="kopie" data-id="${esc(f.id)}" title="${esc(t('Als neue Fahrt mit heutigem Datum übernehmen'))}">${esc(t('Kopieren'))}</button>
       <button type="button" class="klein" data-aktion="favorit" data-id="${esc(f.id)}">${esc(t('★ Favorit'))}</button>
       <button type="button" class="klein gefahr" data-aktion="loeschen" data-id="${esc(f.id)}">${esc(t('Löschen'))}</button>
     </div></div>`;
@@ -387,9 +389,10 @@ function formularLeeren() {
 $('abbrechen').onclick = formularLeeren;
 
 function formularFuellen(f, art) {
-  // art: 'aendern' | 'rueckfahrt' | 'favorit'
+  // art: 'aendern' | 'rueckfahrt' | 'favorit' | 'kopie'
   bearbeiteId = art === 'aendern' ? f.id : null; neueFahrtId = null;
-  $('f-datum').value = art === 'favorit' ? heute() : f.datum;
+  const neuHeute = art === 'favorit' || art === 'kopie';
+  $('f-datum').value = neuHeute ? heute() : f.datum;
   if (f.fahrzeug_id) $('f-fahrzeug').innerHTML = fahrzeugOptionen(f.fahrzeug_id);
   if (f.kategorie_id) $('f-kategorie').value = f.kategorie_id;
   const tauschen = art === 'rueckfahrt';
@@ -400,9 +403,9 @@ function formularFuellen(f, art) {
   $('f-km').value = ''; $('f-kmstart').value = ''; $('f-kmende').value = '';
   if (art === 'aendern' && f.km_start != null) { $('f-kmstart').value = zahlFeld(f.km_start); $('f-kmende').value = zahlFeld(f.km_ende); setzeModus('tacho'); }
   else if (art === 'rueckfahrt' && f.km_ende != null) { $('f-kmstart').value = zahlFeld(f.km_ende); setzeModus('tacho'); }
-  else if (modus === 'tacho' && art === 'favorit') { tachoVorschlag(); setzeModus('tacho'); if (f.km != null && zahl($('f-kmstart').value) != null) $('f-kmende').value = zahlFeld(Math.round((zahl($('f-kmstart').value) + f.km) * 10) / 10); kmHinweis(); }
+  else if (modus === 'tacho' && neuHeute) { tachoVorschlag(); setzeModus('tacho'); if (f.km != null && zahl($('f-kmstart').value) != null) $('f-kmende').value = zahlFeld(Math.round((zahl($('f-kmstart').value) + f.km) * 10) / 10); kmHinweis(); }
   else { if (f.km != null) $('f-km').value = zahlFeld(f.km); setzeModus('direkt'); }
-  $('formTitel').textContent = { aendern: t('Fahrt ändern'), rueckfahrt: t('Rückfahrt'), favorit: t('Neue Fahrt (Favorit)') }[art];
+  $('formTitel').textContent = { aendern: t('Fahrt ändern'), rueckfahrt: t('Rückfahrt'), favorit: t('Neue Fahrt (Favorit)'), kopie: t('Neue Fahrt (Kopie)') }[art];
   $('speichern').textContent = art === 'aendern' ? t('Änderung speichern') : t('Fahrt speichern');
   $('abbrechen').classList.remove('versteckt');
   ortWahl.start = ortWahl.ziel = null; kmAuto = false;
@@ -420,7 +423,7 @@ async function fahrtAktion(ev) {
   const b = ev.target.closest('button[data-aktion]'); if (!b) return;
   const f = D.fahrten.find(x => x.id === b.dataset.id); if (!f) return;
   const a = b.dataset.aktion;
-  if (a === 'aendern' || a === 'rueckfahrt') return formularFuellen(f, a);
+  if (a === 'aendern' || a === 'rueckfahrt' || a === 'kopie') return formularFuellen(f, a);
   if (a === 'favorit') {
     const name = prompt(t('Name für den Favoriten:'), `${f.start} → ${f.ziel}`);
     if (name === null) return;
@@ -429,7 +432,13 @@ async function fahrtAktion(ev) {
   }
   if (a === 'loeschen') {
     if (!confirm(t('Fahrt vom {datum} ({route}) wirklich löschen?', { datum: datumText(f.datum), route: `${f.start} → ${f.ziel}` }))) return;
-    try { await api('fahrt_loeschen', { id: f.id }); if (bearbeiteId === f.id) formularLeeren(); melden(t('Fahrt gelöscht.')); zeichnen(); }
+    try {
+      let r = await api('fahrt_loeschen', { id: f.id });
+      if (r.abgeschlossen) {
+        if (!confirm(r.abgeschlossen + '\n\n' + t('Trotzdem löschen?'))) return;
+        await api('fahrt_loeschen', { id: f.id, abschluss_ok: true });
+      }
+      if (bearbeiteId === f.id) formularLeeren(); melden(t('Fahrt gelöscht.')); zeichnen(); }
     catch (e) { melden(e.message); }
   }
 }
@@ -460,10 +469,16 @@ $('fahrtForm').addEventListener('submit', async ev => {
   try { fahrt = formularFahrt(); } catch (e) { melden(e.message); return; }
   const orte = ['start', 'ziel'].filter(k => ortWahl[k]).map(k => ({ name: fahrt[k], lat: ortWahl[k].lat, lon: ortWahl[k].lon }));
   try {
-    let r = await api('fahrt_speichern', { fahrt, orte });
-    if (r.luecke) {
-      if (!confirm(r.luecke + '\n\n' + t('Trotzdem speichern?'))) return;
-      r = await api('fahrt_speichern', { fahrt, orte, bestaetigt: true });
+    const extra = {};
+    for (;;) {
+      const r = await api('fahrt_speichern', { fahrt, orte, ...extra });
+      if (r.abgeschlossen) {
+        if (!confirm(r.abgeschlossen + '\n\n' + t('Trotzdem speichern?'))) return;
+        extra.abschluss_ok = true;
+      } else if (r.luecke) {
+        if (!confirm(r.luecke + '\n\n' + t('Trotzdem speichern?'))) return;
+        extra.bestaetigt = true;
+      } else break;
     }
     const warAenderung = !!bearbeiteId;
     melden(warAenderung ? t('Änderung gespeichert.') : t('Fahrt gespeichert ({strecke}).', { strecke: kmText(fahrt.km) + ' ' + t('{e}') }));
@@ -627,22 +642,32 @@ function zeichneUebersicht() {
   };
   $('u-monate').innerHTML = tabelle(t('Monat'), gruppe(f => f.datum.slice(0, 7)), true);
   $('u-kategorien').innerHTML = tabelle(t('Kategorie'), gruppe(f => f.kategorie || t('ohne Kategorie')), false);
-  $('u-anzahl').textContent = fahrtenText(l.length);
-  $('u-liste').innerHTML = l.length ? l.map(fahrtHtml).join('') : `<p class="hinweis">${esc(t('Keine Fahrten in dieser Auswahl.'))}</p>`;
+  zeichneListe(l);
 }
+function zeichneListe(l = gefiltert()) {
+  const such = $('u-suche').value.trim().toLocaleLowerCase();
+  const treffer = such ? l.filter(f => [f.start, f.ziel, f.zweck, f.notiz, f.kategorie, f.fahrzeug].join(' ').toLocaleLowerCase().includes(such)) : l;
+  $('u-anzahl').textContent = such ? t('{n} von {gesamt}', { n: treffer.length, gesamt: fahrtenText(l.length) }) : fahrtenText(l.length);
+  $('u-liste').innerHTML = treffer.length ? treffer.map(fahrtHtml).join('')
+    : `<p class="hinweis">${esc(such ? t('Keine passenden Fahrten gefunden.') : t('Keine Fahrten in dieser Auswahl.'))}</p>`;
+}
+$('u-suche').oninput = () => zeichneListe();
 
 function exportUrl(format) {
   const p = new URLSearchParams({ a: 'export', format, ...Object.fromEntries(Object.entries(filter()).filter(([, v]) => v !== '')) });
   return 'api.php?' + p.toString();
 }
+async function dateiSpeichern(r, standardName) {
+  const blob = await r.blob();
+  const name = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || standardName;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  return name;
+}
 async function herunterladen(format) {
   try {
     const r = await api(exportUrl(format).replace('api.php?a=', ''), undefined, true);
-    const blob = await r.blob();
-    const name = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'Fahrtenbuch.' + format;
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    return name;
+    return await dateiSpeichern(r, 'Fahrtenbuch.' + format);
   } catch (e) { melden(e.message); return null; }
 }
 document.querySelectorAll('[data-export]').forEach(b => b.onclick = () => herunterladen(b.dataset.export));
@@ -715,6 +740,19 @@ function zeichneEinstellungen() {
     <button type="button" class="klein" data-fav-umbenennen="${f.id}">${esc(t('Umbenennen'))}</button>
     <button type="button" class="klein gefahr" data-fav-loeschen="${f.id}">${esc(t('Löschen'))}</button></div>`).join('') : `<p class="hinweis">${esc(t('Noch keine Favoriten.'))}</p>`;
   $('s-sicherungen').innerHTML = D.sicherungen.length ? '<table>' + D.sicherungen.slice(0, 5).map(s => `<tr><td>${esc(s.name)}</td><td class="z">${(s.groesse / 1024).toFixed(0)} KB</td></tr>`).join('') + '</table>' : `<p class="hinweis">${esc(t('Noch keine Sicherung.'))}</p>`;
+  $('s-geladen').textContent = D.sicherung_geladen
+    ? t('Zuletzt heruntergeladen am {datum}.', { datum: datumText(D.sicherung_geladen.slice(0, 10)) }) : t('Noch nie heruntergeladen.');
+  $('s-geladen').className = 'hinweis' + (D.sicherung_faellig ? ' warn' : '');
+  const ab = D.abschluesse || {};
+  $('s-abschluesse').innerHTML = Object.keys(ab).length ? Object.entries(ab).map(([j, z]) => `<div class="liste-zeile"><div class="text">🔒 <b>${esc(j)}</b>
+    <span class="meta">· ${esc(t('abgeschlossen am {datum}', { datum: datumText(z.slice(0, 10)) }))}</span></div>
+    <button type="button" class="klein" data-aufheben="${esc(j)}">${esc(t('Aufheben'))}</button></div>`).join('') : `<p class="hinweis">${esc(t('Noch kein Jahr abgeschlossen.'))}</p>`;
+  const diesesJahr = new Date().getFullYear();
+  const jahre = [...new Set(D.fahrten.map(f => Number(f.datum.slice(0, 4))))].filter(j => j <= diesesJahr && !ab[j]).sort((a, b) => b - a);
+  const gewaehlt = Number($('s-abschluss-jahr').value);
+  $('s-abschluss-jahr').innerHTML = jahre.map(j => `<option>${j}</option>`).join('');
+  if (jahre.length) $('s-abschluss-jahr').value = jahre.includes(gewaehlt) ? gewaehlt : (jahre.find(j => j < diesesJahr) || jahre[0]);
+  $('s-abschliessen').disabled = !jahre.length;
   $('s-imp-fz').innerHTML = fahrzeugOptionen(Number($('s-imp-fz').value) || D.fahrzeuge[0]?.id, true);
   $('s-imp-kat').innerHTML = kategorieOptionen(Number($('s-imp-kat').value) || D.kategorien[0]?.id);
   $('ueber-version').textContent = status.version; $('ueber-autor').textContent = status.autor;
@@ -811,6 +849,39 @@ $('s-code-neu').onclick = async () => {
   catch (e) { melden(e.message); }
 };
 $('s-sichern').onclick = async () => { try { const r = await api('sicherung', {}); melden(t('Gesichert: {datei}', { datei: r.name })); zeichnen(); } catch (e) { melden(e.message); } };
+async function sicherungLaden() {
+  try {
+    const r = await api('sicherung_laden', {}, true);
+    const name = await dateiSpeichern(r, 'StreckenStick_Sicherung.sqlite');
+    await api('daten');
+    melden(t('Sicherung heruntergeladen: {datei}', { datei: name }), 6000);
+    zeichnen();
+  } catch (e) { melden(e.message); }
+}
+$('s-laden').onclick = sicherungLaden;
+$('erinnerungLaden').onclick = sicherungLaden;
+let erinnerungSpaeter = false;
+$('erinnerungSpaeter').onclick = () => { erinnerungSpaeter = true; zeichneErinnerung(); };
+function zeichneErinnerung() {
+  const zeigen = !!D.sicherung_faellig && !erinnerungSpaeter;
+  $('erinnerung').classList.toggle('versteckt', !zeigen);
+  if (zeigen) $('erinnerungText').textContent = D.sicherung_geladen
+    ? t('Deine letzte Sicherung auf dem Computer ist vom {datum}. Lade am besten eine neue herunter, falls der Stick verloren geht.', { datum: datumText(D.sicherung_geladen.slice(0, 10)) })
+    : t('Du hast noch keine Sicherung auf dem Computer. Lade am besten eine herunter, falls der Stick verloren geht.');
+}
+$('s-abschliessen').onclick = async () => {
+  const jahr = $('s-abschluss-jahr').value; if (!jahr) return;
+  if (!confirm(t('Das Jahr {jahr} abschließen? Fahrten darin lassen sich danach nur noch mit Rückfrage ändern oder löschen.', { jahr }))) return;
+  try { await api('jahr_abschliessen', { jahr: Number(jahr) }); melden(t('Das Jahr {jahr} ist abgeschlossen.', { jahr })); zeichnen(); }
+  catch (e) { melden(e.message); }
+};
+$('s-abschluesse').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-aufheben]'); if (!b) return;
+  const jahr = b.dataset.aufheben;
+  if (!confirm(t('Abschluss für {jahr} aufheben?', { jahr }))) return;
+  try { await api('jahr_abschliessen', { jahr: Number(jahr), aufheben: true }); melden(t('Abschluss für {jahr} aufgehoben.', { jahr })); zeichnen(); }
+  catch (e) { melden(e.message); }
+});
 $('s-import').addEventListener('submit', async ev => {
   ev.preventDefault();
   const datei = $('s-imp-datei').files[0];

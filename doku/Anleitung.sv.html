@@ -25,7 +25,7 @@
 <body>
 
 <h1>🚗 StreckenStick</h1>
-<p class="unter">Körjournalen att ta med · Bruksanvisning · Version 1.2 · för Mac och Windows</p>
+<p class="unter">Körjournalen att ta med · Bruksanvisning · Version 1.3 · för Mac och Windows</p>
 
 <p>Med StreckenStick för du anteckningar om resorna du gör med din egen bil, till exempel för ideellt arbete,
 deklarationen eller ersättning från en förening eller arbetsgivare. Programmet körs direkt från ett USB-minne.
@@ -89,7 +89,7 @@ tyska (<span class="datei">Daten</span> = data, <span class="datei">Sicherungen<
 
 <h2 class="seite">Första starten: inställning</h2>
 <ol>
-  <li><b>Dina uppgifter:</b> namn, adress, telefon och e-post. De står överst i varje export.</li>
+  <li><b>Dina uppgifter:</b> namn, adress, telefon och e-post. De står överst i varje export. Endast namnet är obligatoriskt. E-postadressen behövs dessutom för e-postutskick och för ”Glömt lösenordet?” med kod.</li>
   <li><b>Ditt fordon:</b> namn (t.ex. ”Volvo V60”), registreringsnummer och dagens mätarställning. Här väljer du också
       om mätaren visar <b>kilometer eller engelska mil</b> och i vilken <b>valuta</b> (€, £, $, kr, CHF) en ersättning betalas.</li>
   <li><b>Lösenord:</b> minst 6 tecken. Med det öppnar du StreckenStick i fortsättningen.</li>
@@ -121,13 +121,14 @@ Välj <b>Kilometer</b> om din bil visar svenska mätarställningar.</p>
       sträckan enligt kartan (internet krävs).</li>
   <li><b>🗺 Rutt i Google Maps</b> visar rutten i webbläsaren.</li>
   <li><b>Återresa</b> vid en sparad resa fyller i formuläret med start och mål ombytta.</li>
+  <li><b>Kopiera</b> tar över en sparad resa som ny resa med dagens datum, praktiskt för sträckor som återkommer då och då.</li>
   <li><b>★ Favoriter</b> för sträckor du kör ofta: skapa en gång med ”Spara som favorit”, tryck sedan bara på den överst.</li>
   <li><b>Luckkontroll:</b> om mätarställningen inte stämmer med förra resan frågar StreckenStick. Du kan ändå spara.</li>
 </ul>
 
 <h2>Översikt och export</h2>
 <p>Under <b>Översikt &amp; export</b> väljer du period, fordon och kategori. Du ser summorna per månad och per
-kategori och alla resor. Där kan du också ändra eller ta bort resor.</p>
+kategori och alla resor. Där kan du också ändra eller ta bort resor. Sökfältet ovanför listan hittar resor efter start, mål, syfte eller anteckning.</p>
 <table>
   <tr><th>Knapp</th><th>Resultat</th></tr>
   <tr><td><b>🖨 Skriv ut</b></td><td>skriver ut urvalet direkt, uppbyggt som pdf-filen</td></tr>
@@ -177,12 +178,18 @@ då en ny återställningskod; den gamla gäller inte längre.</p>
 <ul>
   <li>Vid varje start gör StreckenStick automatiskt en säkerhetskopia i mappen <span class="datei">Daten/Sicherungen</span>.
       De 10 senaste sparas. Med <b>Säkerhetskopiera nu</b> går det även däremellan.</li>
-  <li>Ett USB-minne kan försvinna eller gå sönder. Kopiera därför då och då hela mappen <span class="datei">Daten</span>
-      till datorn, till exempel efter varje export.</li>
+  <li>Ett USB-minne kan försvinna eller gå sönder. Ladda därför då och då ner en säkerhetskopia till datorn med
+      <b>💾 Ladda ner säkerhetskopia</b> under <b>Inställningar → Säkerhetskopiering</b>. Är den senaste äldre än 30 dagar
+      påminner StreckenStick dig.</li>
   <li><b>Återställa:</b> avsluta StreckenStick, byt namn på filen <span class="datei">Daten/fahrtenbuch.sqlite</span> och
       kopiera den önskade säkerhetskopian från <span class="datei">Daten/Sicherungen</span> till mappen
-      <span class="datei">Daten</span> som <span class="datei">fahrtenbuch.sqlite</span>.</li>
+      <span class="datei">Daten</span> som <span class="datei">fahrtenbuch.sqlite</span>. Med en nedladdad säkerhetskopia går det till på samma sätt.</li>
 </ul>
+
+<h2>Årsbokslut</h2>
+<p>Under <b>Inställningar → Årsbokslut</b> kan du stänga ett år, t.ex. när du har lämnat in körjournalen. Resor från det året är
+märkta med 🔒. Ändra och ta bort ber då om bekräftelse, och importen hoppar över året. Bokslutet kan hävas igen. Det skyddar mot
+misstag. En officiellt godkänd, oföränderlig körjournal, som Skatteverket kan kräva för förmånsbil, är StreckenStick inte.</p>
 
 <h2>Lämna vidare stickan</h2>
 <p>StreckenStick är fri programvara. Du får lämna den vidare till andra kostnadsfritt.</p>

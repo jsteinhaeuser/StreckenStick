@@ -40,6 +40,10 @@ button:disabled { opacity: .5; cursor: default; }
 .hinweis.warn { color: var(--orange); }
 .kasten-hinweis { font-size: .85rem; background: var(--blau-hell); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
 .kasten-hinweis p { margin: 4px 0; }
+.erinnerung { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; font-size: .9rem; }
+.erinnerung span { flex: 1; min-width: 220px; }
+.schmal-auswahl { width: auto; min-width: 110px; }
+#u-suche { margin-bottom: 6px; }
 .ort-warnung { background: #fef3c7; color: #78350f; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 14px; margin: 0 auto 14px; max-width: 1100px; font-size: .9rem; }
 .fehler { color: var(--rot); font-size: .88rem; margin: 8px 0 0; min-height: 1em; }
 .versteckt { display: none !important; }

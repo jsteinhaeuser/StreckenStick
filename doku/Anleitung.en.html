@@ -25,7 +25,7 @@
 <body>
 
 <h1>🚗 StreckenStick</h1>
-<p class="unter">The logbook to take along · Manual · Version 1.2 · for Mac and Windows</p>
+<p class="unter">The logbook to take along · Manual · Version 1.3 · for Mac and Windows</p>
 
 <p>StreckenStick lets you record the trips you make in your own car, for example for volunteering, your tax return
 or claiming expenses from a club or employer. It runs straight from a USB stick. You do not need to install anything
@@ -88,7 +88,7 @@ German (<span class="datei">Daten</span> = data, <span class="datei">Sicherungen
 
 <h2 class="seite">First start: setup</h2>
 <ol>
-  <li><b>Your details:</b> name, address, phone and email. They appear at the top of every export.</li>
+  <li><b>Your details:</b> name, address, phone and email. They appear at the top of every export. Only the name is required. The email address is also needed for sending by email and for “Forgot your password?” by code.</li>
   <li><b>Your vehicle:</b> name (e.g. “Ford Focus”), registration and today’s odometer reading. Here you also choose
       whether the odometer shows <b>kilometres or miles</b> and which <b>currency</b> (€, £, $, kr, CHF) an allowance
       is paid in.</li>
@@ -118,13 +118,14 @@ On first start, StreckenStick follows the language of your browser.</p>
       suggests the distance according to the map (internet needed).</li>
   <li><b>🗺 Route in Google Maps</b> shows the route in your browser.</li>
   <li><b>Return trip</b> on a saved trip fills in the form with start and destination swapped.</li>
+  <li><b>Copy</b> takes over a saved trip as a new trip with today’s date, handy for routes that come up again now and then.</li>
   <li><b>★ Favourites</b> for routes you drive often: create one with “Save as favourite”, later just tap it at the top.</li>
   <li><b>Gap check:</b> if the odometer reading does not match the previous trip, StreckenStick asks. You can still save.</li>
 </ul>
 
 <h2>Overview and export</h2>
 <p>Under <b>Overview &amp; export</b> you choose the period, vehicle and category. You see the totals by month and
-by category and all trips. You can also edit or delete trips there.</p>
+by category and all trips. You can also edit or delete trips there. The search field above the list finds trips by start, destination, purpose or note.</p>
 <table>
   <tr><th>Button</th><th>Result</th></tr>
   <tr><td><b>🖨 Print</b></td><td>prints the selection directly, laid out like the PDF</td></tr>
@@ -173,12 +174,18 @@ code; the old one is no longer valid.</p>
 <ul>
   <li>Every time it starts, StreckenStick automatically makes a backup in the folder <span class="datei">Daten/Sicherungen</span>.
       The last 10 are kept. <b>Back up now</b> makes one in between.</li>
-  <li>A USB stick can get lost or break. So now and then copy the whole <span class="datei">Daten</span> folder to your
-      computer, for example after every export.</li>
+  <li>A USB stick can get lost or break. So now and then use <b>💾 Download backup</b> under <b>Settings → Backup</b>
+      to save a backup on your computer. If the last one is more than 30 days old, StreckenStick reminds you.</li>
   <li><b>Restoring:</b> quit StreckenStick, rename the file <span class="datei">Daten/fahrtenbuch.sqlite</span>, and copy the
       backup you want from <span class="datei">Daten/Sicherungen</span> into the <span class="datei">Daten</span> folder as
-      <span class="datei">fahrtenbuch.sqlite</span>.</li>
+      <span class="datei">fahrtenbuch.sqlite</span>. A downloaded backup works the same way.</li>
 </ul>
+
+<h2>Year-end closing</h2>
+<p>Under <b>Settings → Year-end closing</b> you can close a year, e.g. once you have handed in the logbook. Trips from that year
+are marked with 🔒. Changing and deleting then ask for confirmation, and the import skips the year. The closing can be reopened.
+It protects against mistakes. StreckenStick is not an officially recognised, tamper-proof logbook as tax authorities may require
+for company cars.</p>
 
 <h2>Passing the stick on</h2>
 <p>StreckenStick is free software. You may pass it on to others free of charge.</p>
