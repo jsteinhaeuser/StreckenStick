@@ -440,6 +440,13 @@
   "📍 Adresse gewählt – darf umbenannt werden, z. B. in „Zuhause“.": "📍 Adres gekozen – mag worden hernoemd, bijv. in ‘Thuis’.",
   "📍 Ort bekannt": "📍 Plaats bekend",
   "🖨 Drucken": "🖨 Afdrukken",
-  "🗺 Route in Google Maps": "🗺 Route in Google Maps"
+  "🗺 Route in Google Maps": "🗺 Route in Google Maps",
+  "Der StreckenStick wurde direkt aus der ZIP-Datei gestartet. Dabei legt Windows": "De StreckenStick is rechtstreeks vanuit het ZIP-bestand gestart. Windows zet hem dan",
+  "ihn nur vorübergehend ab, und deine Fahrten wären später verschwunden.": "alleen tijdelijk neer, en je ritten zouden later verdwenen zijn.",
+  "Bitte die ZIP-Datei zuerst entpacken: Rechtsklick → \"Alle extrahieren …\", als Ziel": "Pak het ZIP-bestand eerst uit: rechtermuisklik → \"Alles uitpakken…\", met als doel",
+  "z. B. \"C:\\StreckenStick\" oder einen Stick. Dann von dort starten.": "bijv. \"C:\\StreckenStick\" of een stick. Start hem dan van daaruit.",
+  "Der StreckenStick liegt auf dem Schreibtisch oder in \"Dokumente\", und diese Ordner": "De StreckenStick staat op het bureaublad of in \"Documenten\", en deze mappen",
+  "gleicht iCloud ab. Der Abgleich kann die geöffnete Datenbank beschädigen. Besser den": "worden door iCloud gesynchroniseerd. Dat kan de geopende database beschadigen. Zet de",
+  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "hele map liever in je gebruikersmap (naast \"Documenten\") of op een stick."
  }
 }

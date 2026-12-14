@@ -99,7 +99,8 @@ sag();
 
 // Liegt der StreckenStick an einem ungeeigneten Ort (Programme, OneDrive, iCloud)?
 require $app . '/lib/ort.php';
-[$ortArt, $ortText] = speicherort_pruefen($stick, PHP_OS_FAMILY, getenv());
+[$ortArt, $ortText] = speicherort_pruefen($stick, PHP_OS_FAMILY, getenv(),
+    PHP_OS_FAMILY === 'Darwin' && getenv('HOME') ? icloud_ordner((string) getenv('HOME')) : []);
 if ($ortArt === 'fehler') {
     abbruch($ortText);
 }

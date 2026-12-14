@@ -440,6 +440,13 @@
   "📍 Adresse gewählt – darf umbenannt werden, z. B. in „Zuhause“.": "📍 Address chosen – you may rename it, e.g. to “Home”.",
   "📍 Ort bekannt": "📍 Known place",
   "🖨 Drucken": "🖨 Print",
-  "🗺 Route in Google Maps": "🗺 Route in Google Maps"
+  "🗺 Route in Google Maps": "🗺 Route in Google Maps",
+  "Der StreckenStick wurde direkt aus der ZIP-Datei gestartet. Dabei legt Windows": "StreckenStick was started directly from the ZIP file. Windows only puts it",
+  "ihn nur vorübergehend ab, und deine Fahrten wären später verschwunden.": "in a temporary place, and your trips would disappear later.",
+  "Bitte die ZIP-Datei zuerst entpacken: Rechtsklick → \"Alle extrahieren …\", als Ziel": "Please extract the ZIP file first: right-click → \"Extract All…\", choosing as destination",
+  "z. B. \"C:\\StreckenStick\" oder einen Stick. Dann von dort starten.": "e.g. \"C:\\StreckenStick\" or a USB stick. Then start it from there.",
+  "Der StreckenStick liegt auf dem Schreibtisch oder in \"Dokumente\", und diese Ordner": "StreckenStick is on the Desktop or in \"Documents\", and these folders",
+  "gleicht iCloud ab. Der Abgleich kann die geöffnete Datenbank beschädigen. Besser den": "are synced by iCloud. Syncing can damage the open database. Better move the",
+  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "whole folder to your home folder (next to \"Documents\") or onto a USB stick."
  }
 }

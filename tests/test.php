@@ -284,6 +284,30 @@ try {
     pruefe(speicherort_pruefen('C:\\Program Files Extra\\StreckenStick', 'Windows', $win)[0] === null, 'Ort: ähnlicher Ordnername ist kein Fehlalarm');
     pruefe(speicherort_pruefen('/Users/erika/Library/Mobile Documents/com~apple~CloudDocs/StreckenStick', 'Darwin', [])[0] === 'warnung'
         && speicherort_pruefen('/Volumes/STICK/StreckenStick', 'Darwin', [])[0] === null, 'Ort: iCloud Drive warnt, Stick am Mac ist in Ordnung');
+    $winTemp = $win + ['TEMP' => 'C:\\Users\\Erika\\AppData\\Local\\Temp', 'LOCALAPPDATA' => 'C:\\Users\\Erika\\AppData\\Local'];
+    pruefe(speicherort_pruefen('C:\\Users\\Erika\\AppData\\Local\\Temp\\Temp1_StreckenStick_1.3.1.zip\\StreckenStick', 'Windows', $winTemp)[0] === 'fehler'
+        && speicherort_pruefen('c:\\users\\erika\\appdata\\local\\temp\\7zO1234\\StreckenStick', 'Windows', ['LOCALAPPDATA' => 'C:\\Users\\Erika\\AppData\\Local'])[0] === 'fehler',
+        'Ort: Start aus dem ZIP (Temp-Ordner) wird abgewiesen');
+    pruefe(speicherort_pruefen('C:\\Users\\Erika\\Dokumente\\StreckenStick', 'Windows', $winTemp)[0] === null, 'Ort: Dokumente ohne OneDrive ist in Ordnung');
+    $icloud = ['/Users/erika/Desktop', '/Users/erika/Documents'];
+    pruefe(speicherort_pruefen('/Users/erika/Documents/StreckenStick', 'Darwin', [], $icloud)[0] === 'warnung'
+        && speicherort_pruefen('/Users/erika/Desktop/StreckenStick', 'Darwin', [], $icloud)[0] === 'warnung',
+        'Ort: Schreibtisch und Dokumente in iCloud warnen');
+    pruefe(speicherort_pruefen('/Users/erika/StreckenStick', 'Darwin', [], $icloud)[0] === null
+        && speicherort_pruefen('/Users/erika/Documents-alt/StreckenStick', 'Darwin', [], $icloud)[0] === null
+        && speicherort_pruefen('/Users/erika/Documents/StreckenStick', 'Darwin', [], [])[0] === null,
+        'Ort: Benutzerordner, ähnlicher Name und Dokumente ohne iCloud sind in Ordnung');
+    $home = sys_get_temp_dir() . '/fb_home_' . bin2hex(random_bytes(4));
+    mkdir("$home/Documents", 0777, true);
+    mkdir("$home/Desktop");
+    $ohne = icloud_ordner($home);
+    mkdir("$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", 0777, true);
+    $mit = icloud_ordner($home);
+    pruefe($ohne === [] && count($mit) === 1 && str_ends_with($mit[0], '/Documents'), 'Ort: iCloud-Abgleich von Dokumenten wird erkannt');
+    foreach (["$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", "$home/Library/Mobile Documents/com~apple~CloudDocs",
+        "$home/Library/Mobile Documents", "$home/Library", "$home/Documents", "$home/Desktop", $home] as $v) {
+        @rmdir($v);
+    }
 
     /* -------------------------------------------------------- Import und Sicherung */
     echo "Import und Sicherung\n";
