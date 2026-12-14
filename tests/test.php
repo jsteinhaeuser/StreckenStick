@@ -303,7 +303,7 @@ try {
     $ohne = icloud_ordner($home);
     mkdir("$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", 0777, true);
     $mit = icloud_ordner($home);
-    pruefe($ohne === [] && count($mit) === 1 && str_ends_with($mit[0], '/Documents'), 'Ort: iCloud-Abgleich von Dokumenten wird erkannt');
+    pruefe($ohne === [] && count($mit) === 1 && basename(str_replace('\\', '/', $mit[0])) === 'Documents', 'Ort: iCloud-Abgleich von Dokumenten wird erkannt');
     foreach (["$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", "$home/Library/Mobile Documents/com~apple~CloudDocs",
         "$home/Library/Mobile Documents", "$home/Library", "$home/Documents", "$home/Desktop", $home] as $v) {
         @rmdir($v);
