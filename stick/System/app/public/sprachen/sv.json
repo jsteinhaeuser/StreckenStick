@@ -447,6 +447,7 @@
   "z. B. \"C:\\StreckenStick\" oder einen Stick. Dann von dort starten.": "\"C:\\StreckenStick\" eller en sticka som mål. Starta den sedan därifrån.",
   "Der StreckenStick liegt auf dem Schreibtisch oder in \"Dokumente\", und diese Ordner": "StreckenStick ligger på skrivbordet eller i \"Dokument\", och de mapparna",
   "gleicht iCloud ab. Der Abgleich kann die geöffnete Datenbank beschädigen. Besser den": "synkroniseras av iCloud. Synkroniseringen kan skada den öppna databasen. Lägg hellre",
-  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "hela mappen i din hemmapp (bredvid \"Dokument\") eller på en sticka."
+  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "hela mappen i din hemmapp (bredvid \"Dokument\") eller på en sticka.",
+  "StreckenStick beenden?": "Avsluta StreckenStick?"
  }
 }

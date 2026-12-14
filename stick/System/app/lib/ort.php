@@ -67,6 +67,29 @@ function speicherort_pruefen(string $ordner, string $os, array $env, array $iclo
 }
 
 /**
+ * Laeuft der StreckenStick von einem Stick (Wechseldatentraeger) oder von der Festplatte?
+ * Windows: anderes Laufwerk als das System (meist C:); Mac: unter /Volumes; Linux: /media, /run/media, /mnt.
+ * Eine zweite eingebaute Platte gilt dabei auch als Stick; das schadet nicht (nur der Hinweis "auswerfen").
+ *
+ * @param array<string, string> $env Umgebungsvariablen (getenv())
+ */
+function auf_wechseldatentraeger(string $ordner, string $os, array $env): bool
+{
+    $env = array_change_key_case($env, CASE_LOWER);
+    if ($os === 'Windows') {
+        if (preg_match('/^([a-z]):/i', $ordner, $m) !== 1) {
+            return false; // Netzlaufwerk (\\server\...) o. Ae.
+        }
+        $system = preg_match('/^([a-z]):/i', (string) ($env['systemdrive'] ?? 'C:'), $s) === 1 ? $s[1] : 'C';
+        return strcasecmp($m[1], $system) !== 0;
+    }
+    if ($os === 'Darwin') {
+        return str_starts_with($ordner, '/Volumes/');
+    }
+    return preg_match('#^/(media|run/media|mnt)/#', $ordner) === 1;
+}
+
+/**
  * Mac: Schreibtisch und Dokumente, falls "Schreibtisch- & Dokumente-Ordner" in iCloud eingeschaltet ist.
  * Dann liegen in iCloud Drive Verweise auf ~/Desktop und ~/Documents.
  *

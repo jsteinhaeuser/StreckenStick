@@ -147,6 +147,7 @@ try {
     echo "Schutz\n";
     $r = anfrage('status');
     pruefe($r['status'] === 200 && $r['json']['eingerichtet'] === false, 'Status: noch nicht eingerichtet');
+    pruefe(is_bool($r['json']['aufStick'] ?? null), 'Status: meldet, ob der StreckenStick auf einem Stick läuft');
     pruefe(anfrage('status', null, ['host' => 'boese.example'])['status'] === 403, 'fremder Host wird abgewiesen');
     pruefe(anfrage('logout', [], ['ohne_kennung' => true])['status'] === 400, 'POST ohne Kennung wird abgewiesen');
     pruefe(anfrage('', null, ['pfad' => '/router.php'])['status'] === 404, 'router.php ist nicht abrufbar');
@@ -304,6 +305,14 @@ try {
     mkdir("$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", 0777, true);
     $mit = icloud_ordner($home);
     pruefe($ohne === [] && count($mit) === 1 && basename(str_replace('\\', '/', $mit[0])) === 'Documents', 'Ort: iCloud-Abgleich von Dokumenten wird erkannt');
+    pruefe(auf_wechseldatentraeger('E:\\StreckenStick', 'Windows', ['SystemDrive' => 'C:'])
+        && !auf_wechseldatentraeger('C:\\StreckenStick', 'Windows', ['SystemDrive' => 'C:'])
+        && !auf_wechseldatentraeger('c:\\Users\\Erika\\StreckenStick', 'Windows', [])
+        && !auf_wechseldatentraeger('\\\\server\\daten\\StreckenStick', 'Windows', ['SystemDrive' => 'C:']),
+        'Stick erkannt: Windows-Laufwerk E: ja, C: und Netzlaufwerk nein');
+    pruefe(auf_wechseldatentraeger('/Volumes/STICK/StreckenStick', 'Darwin', []) && !auf_wechseldatentraeger('/Users/erika/StreckenStick', 'Darwin', [])
+        && auf_wechseldatentraeger('/media/erika/STICK/StreckenStick', 'Linux', []) && !auf_wechseldatentraeger('/home/erika/StreckenStick', 'Linux', []),
+        'Stick erkannt: Mac /Volumes und Linux /media ja, Benutzerordner nein');
     foreach (["$home/Library/Mobile Documents/com~apple~CloudDocs/Documents", "$home/Library/Mobile Documents/com~apple~CloudDocs",
         "$home/Library/Mobile Documents", "$home/Library", "$home/Documents", "$home/Desktop", $home] as $v) {
         @rmdir($v);

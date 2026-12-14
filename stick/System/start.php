@@ -104,6 +104,9 @@ require $app . '/lib/ort.php';
 if ($ortArt === 'fehler') {
     abbruch($ortText);
 }
+// Auf einem Stick? Nur dann ist beim Beenden vom Auswerfen die Rede.
+$aufStick = auf_wechseldatentraeger($stick, PHP_OS_FAMILY, getenv());
+putenv('FB_AUF_STICK=' . ($aufStick ? '1' : '0'));
 if ($ortArt === 'warnung') {
     sag(t('ACHTUNG: {text}', ['text' => $ortText]));
     sag();
@@ -235,7 +238,9 @@ sag($grund);
 sag();
 sag('==============================================');
 sag('  ' . t('StreckenStick beendet. Alle Daten sind gespeichert.'));
-sag('  ' . t('Den Stick jetzt bitte AUSWERFEN und dann abziehen.'));
+if ($aufStick) {
+    sag('  ' . t('Den Stick jetzt bitte AUSWERFEN und dann abziehen.'));
+}
 sag('==============================================');
 sag();
 sag(t('Dieses Fenster kann jetzt geschlossen werden.'));

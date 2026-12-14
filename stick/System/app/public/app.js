@@ -942,8 +942,9 @@ $('fav-liste').addEventListener('click', async ev => {
 /* ------------------------------------------------------------ Beenden, Lebenszeichen */
 
 $('beenden').onclick = async () => {
-  if (!confirm(t('StreckenStick beenden? Danach kannst du den Stick auswerfen und abziehen.'))) return;
+  if (!confirm(status.aufStick ? t('StreckenStick beenden? Danach kannst du den Stick auswerfen und abziehen.') : t('StreckenStick beenden?'))) return;
   try { await api('beenden', {}); } catch {}
+  $('beendet-stick').classList.toggle('versteckt', !status.aufStick);
   zeige('beendet');
 };
 setInterval(() => { if (!$('v-beendet').classList.contains('versteckt')) return; fetch('api.php?a=ping').catch(() => {}); }, 30000);

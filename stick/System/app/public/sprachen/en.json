@@ -447,6 +447,7 @@
   "z. B. \"C:\\StreckenStick\" oder einen Stick. Dann von dort starten.": "e.g. \"C:\\StreckenStick\" or a USB stick. Then start it from there.",
   "Der StreckenStick liegt auf dem Schreibtisch oder in \"Dokumente\", und diese Ordner": "StreckenStick is on the Desktop or in \"Documents\", and these folders",
   "gleicht iCloud ab. Der Abgleich kann die geöffnete Datenbank beschädigen. Besser den": "are synced by iCloud. Syncing can damage the open database. Better move the",
-  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "whole folder to your home folder (next to \"Documents\") or onto a USB stick."
+  "ganzen Ordner in deinen Benutzerordner (neben \"Dokumente\") oder auf einen Stick legen.": "whole folder to your home folder (next to \"Documents\") or onto a USB stick.",
+  "StreckenStick beenden?": "Quit StreckenStick?"
  }
 }

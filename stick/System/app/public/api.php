@@ -169,6 +169,7 @@ try {
                 'mailEingerichtet' => eingerichtet() && mail_eingerichtet(),
                 'name' => APP_NAME, 'version' => APP_VERSION, 'autor' => APP_AUTOR,
                 'ortHinweis' => (string) getenv('FB_ORT_HINWEIS'),
+                'aufStick' => getenv('FB_AUF_STICK') !== '0',
                 'sprache' => einstellung('sprache'),
             ]);
 
